@@ -10,6 +10,8 @@ import addonThemes, { withThemeByDataAttribute } from "@storybook/addon-themes"
 import { GLOBALS_UPDATED } from "storybook/internal/core-events"
 import { themes } from "storybook/theming"
 
+import { TooltipProvider } from "../src/components/ui/tooltip"
+
 // The project's CSS: Tailwind, theme.css and the Inter font.
 import "../src/styles/tailwind.css"
 
@@ -57,6 +59,13 @@ function ThemedDocsContainer(
 export default definePreview({
   addons: [addonA11y(), addonDocs(), addonThemes()],
   decorators: [
+    // Tooltips need a provider around the app, as shadcn's docs ask; beat
+    // wraps its app in one too.
+    (Story) => (
+      <TooltipProvider>
+        <Story />
+      </TooltipProvider>
+    ),
     // Adds a light/dark switch to the toolbar. It sets data-theme on <html>,
     // the same marker beat uses and theme.css listens for.
     withThemeByDataAttribute<ReactRenderer>({

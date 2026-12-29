@@ -21,7 +21,7 @@ Carlos's personal design system, built from public shadcn (MIT).
 
 ```sh
 npm run storybook                    # Storybook at http://localhost:6006
-npx vitest run --project=storybook   # every story as a test, with a11y checks
+npm test                             # every story as a test, light and dark, with a11y checks
 npx tsc -b                           # type check
 npm run lint                         # ESLint
 ```

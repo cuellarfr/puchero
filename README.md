@@ -41,7 +41,8 @@ their values from the page, so they follow `theme.css`. The toolbar switch sets
 ```sh
 npm install                          # install everything
 npm run storybook                    # Storybook at http://localhost:6006
-npx vitest run --project=storybook   # run every story as a test, once
+npm test                             # every story as a test, in light and dark
+npx vitest run --project=storybook   # light only (storybook-dark for dark)
 npx tsc -b                           # type check
 npx shadcn@latest add <component>    # add a component from public shadcn
 ```
@@ -51,9 +52,18 @@ browser: `npx playwright install chromium`.
 
 ## Components
 
-| Component | Source | Stories |
-| --- | --- | --- |
-| Button | `src/components/ui/button.tsx` | `src/components/ui/button.stories.tsx` |
+Each component is `src/components/ui/<name>.tsx`, installed from public shadcn,
+with its stories in `<name>.stories.tsx`. Its usage note is at the top of its
+docs page in Storybook.
+
+| Round | Components |
+| --- | --- |
+| Step 1 | Button |
+| Step 3, round 1 | Card, Skeleton, Spinner, Empty, Progress, Alert, Separator, Tabs, Tooltip |
+
+Every story is tested twice, in light and dark, with the accessibility checks.
+A story marked `a11y: { test: "todo" }` has a known stock-color problem to fix
+in step 4; its comment says which.
 
 ### Button: usage
 

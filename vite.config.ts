@@ -15,26 +15,26 @@ export default defineConfig({
     },
   },
   test: {
-    projects: [
-      {
-        extends: true,
-        plugins: [
-          // The plugin will run tests for the stories defined in your Storybook config
-          // See options at: https://storybook.js.org/docs/next/writing-tests/integrations/vitest-addon#storybooktest
-          storybookTest({
-            configDir: resolve(import.meta.dirname, ".storybook"),
-          }),
-        ],
-        test: {
-          name: "storybook",
-          browser: {
-            enabled: true,
-            headless: true,
-            provider: playwright({}),
-            instances: [{ browser: "chromium" }],
-          },
+    // Every story runs as a test twice: once per theme, with the
+    // accessibility checks. "storybook" is light, "storybook-dark" is dark.
+    projects: (["light", "dark"] as const).map((theme) => ({
+      extends: true,
+      plugins: [
+        // See https://storybook.js.org/docs/writing-tests/integrations/vitest-addon
+        storybookTest({
+          configDir: resolve(import.meta.dirname, ".storybook"),
+          initialGlobals: { theme },
+        }),
+      ],
+      test: {
+        name: theme === "light" ? "storybook" : "storybook-dark",
+        browser: {
+          enabled: true,
+          headless: true,
+          provider: playwright({}),
+          instances: [{ browser: "chromium" as const }],
         },
       },
-    ],
+    })),
   },
 })

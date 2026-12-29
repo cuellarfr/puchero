@@ -8,7 +8,18 @@ import { Button, buttonVariants } from "./button"
 const meta = preview.meta({
   title: "Components/Button",
   component: Button,
-  parameters: { layout: "centered" },
+  parameters: {
+    layout: "centered",
+    docs: {
+      description: {
+        component: `The main way to act on a page.
+
+- Variants: \`default\` for the main action, \`outline\` and \`secondary\` for others, \`ghost\` inside toolbars and tables, \`link\` for an action that reads like a link.
+- Sizes: \`sm\`, \`default\` and \`lg\`, plus \`icon\` and \`icon-xs\` for icon-only buttons, which need \`aria-label\`.
+- For a link that looks like a button, put \`cn(buttonVariants(...))\` on a plain \`<a>\`. Don't use \`render={<a />}\`: Base UI adds \`role="button"\` to it.`,
+      },
+    },
+  },
   tags: ["autodocs"],
   args: { children: "Button" },
   argTypes: {
