@@ -60,6 +60,7 @@ docs page in Storybook.
 | --- | --- |
 | Step 1 | Button |
 | Step 3, round 1 | Card, Skeleton, Spinner, Empty, Progress, Alert, Separator, Tabs, Tooltip |
+| Step 3, round 2 | Input, Label, Field, Select, Sheet |
 
 Every story is tested twice, in light and dark, with the accessibility checks.
 A story marked `a11y: { test: "todo" }` has a known stock-color problem to fix
