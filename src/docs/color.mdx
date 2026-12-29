@@ -8,7 +8,8 @@ import { ColorGroup } from "./blocks"
 Each color is a variable in `theme.css` and a Tailwind color in
 `tailwind.css`: `--primary` gives `bg-primary`, `text-primary`,
 `border-primary` and so on. A background with text on it has a matching
-`-foreground` for that text. Values are shadcn's neutral set for now.
+`-foreground` for that text. The greys are shadcn's warm "stone" set; links
+are orange.
 
 Switch light and dark in the toolbar to see both sets.
 
@@ -65,8 +66,12 @@ Switch light and dark in the toolbar to see both sets.
 
 ## Charts
 
-beat needs `chart-1` to `chart-3` to be easy to tell apart, in light and dark.
-shadcn's neutral set doesn't do that yet; step 4 sets them.
+Five clearly different hues, so series don't need to be told apart by
+shade. Any two of `chart-1` to `chart-3` stay apart, including for color-blind
+readers, in light and dark; `chart-4` and `chart-5` stay apart from their
+neighbours. Use them in order, and keep a series on the same color when a
+filter hides others. Name each series in a legend or label too: color alone
+isn't enough.
 
 <ColorGroup
   swatches={[

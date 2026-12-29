@@ -7,7 +7,7 @@ Carlos Cuellar's personal design system, built from public
 
 - **Vite** serves and bundles the code. **React** and **TypeScript** for the components.
 - **shadcn**, Mira style (`base-mira` in `components.json`), on
-  [Base UI](https://base-ui.com), with Lucide icons, the Inter font and neutral colors.
+  [Base UI](https://base-ui.com), with Lucide icons, the Inter font and shadcn's stone colors.
 - **Tailwind 4** for styles, reading the theme through `src/styles/tailwind.css`.
 - **Storybook 11** shows each component and its docs. Its Vitest addon runs each
   story as a test in a headless Chromium, with accessibility checks (axe) that
@@ -26,8 +26,10 @@ as plain CSS, with no Tailwind syntax, so any site can load it:
 - `theme-check.html` loads only `theme.css`. Open it straight from the folder
   to check the theme on its own, in light and both dark markers.
 
-Values are shadcn's neutral defaults until step 4. `--page`, `--success` and
-`--link` are placeholders from Tailwind's palette.
+The greys are shadcn's "stone" theme. Links, red, green and the five chart
+colors are steps from Tailwind's palette; `theme.css` names each one and says
+what it was checked for. Type sizes, the 0.625rem corner and the 0.25rem
+spacing unit are Tailwind's and shadcn's defaults.
 
 ## Docs
 
@@ -68,8 +70,8 @@ docs page in Storybook.
 | Step 3, round 3 | Table, Chart, Sidebar (with `src/hooks/use-mobile.ts`), and puchero's own Sort button |
 
 Every story is tested twice, in light and dark, with the accessibility checks.
-A story marked `a11y: { test: "todo" }` has a known stock-color problem to fix
-in step 4; its comment says which.
+No story is marked `a11y: { test: "todo" }`. If one ever is, its comment says
+which color fails and why.
 
 ### Button: usage
 

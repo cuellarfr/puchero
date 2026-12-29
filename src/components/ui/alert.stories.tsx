@@ -40,10 +40,6 @@ export const Default = meta.story({
 })
 
 export const Destructive = meta.story({
-  // TODO(step 4): the description text is 90% of --destructive on white,
-  // a contrast of 4.49:1 where 4.5:1 is needed. shadcn's stock red; fix it
-  // in theme.css in step 4, then remove this 'todo'.
-  parameters: { a11y: { test: "todo" } },
   render: () => (
     <Alert variant="destructive">
       <CircleAlert aria-hidden="true" />

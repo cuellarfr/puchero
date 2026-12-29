@@ -78,15 +78,17 @@ export const Area_ = meta.story({
           dataKey="visits"
           type="monotone"
           fill="var(--color-visits)"
-          fillOpacity={0.3}
+          fillOpacity={0.1}
           stroke="var(--color-visits)"
+          strokeWidth={2}
         />
         <Area
           dataKey="visitors"
           type="monotone"
           fill="var(--color-visitors)"
-          fillOpacity={0.3}
+          fillOpacity={0.1}
           stroke="var(--color-visitors)"
+          strokeWidth={2}
         />
       </AreaChart>
     </ChartContainer>
