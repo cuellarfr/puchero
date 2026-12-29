@@ -50,6 +50,10 @@ npx shadcn@latest add <component>    # add a component from public shadcn
 The first time you run the tests on a new computer, Playwright may need its
 browser: `npx playwright install chromium`.
 
+Right after `npx shadcn add` brings in a new dependency, the first test run can
+fail with "Vitest failed to find the runner" and no tests run: Vite re-bundles
+the new dependency mid-run. Run the tests again.
+
 ## Components
 
 Each component is `src/components/ui/<name>.tsx`, installed from public shadcn,
@@ -61,6 +65,7 @@ docs page in Storybook.
 | Step 1 | Button |
 | Step 3, round 1 | Card, Skeleton, Spinner, Empty, Progress, Alert, Separator, Tabs, Tooltip |
 | Step 3, round 2 | Input, Label, Field, Select, Sheet |
+| Step 3, round 3 | Table, Chart, Sidebar (with `src/hooks/use-mobile.ts`), and puchero's own Sort button |
 
 Every story is tested twice, in light and dark, with the accessibility checks.
 A story marked `a11y: { test: "todo" }` has a known stock-color problem to fix
@@ -89,5 +94,7 @@ as `Button` does itself.
   `clsx` + `tailwind-merge`. `src/lib/utils.ts` re-exports it.
 - Storybook's `main.ts` and `preview.tsx` use the newer `defineMain` and
   `definePreview` format, and stories use `preview.meta()` and `meta.story()`.
+- ESLint skips one React rule in `src/hooks/use-mobile.ts`, which comes from
+  shadcn and isn't edited here.
 - The sidebar order is `storySorts` in `main.ts`. Storybook 11 ignores the
   older `storySort` in `preview.tsx`.

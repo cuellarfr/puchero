@@ -24,5 +24,13 @@ export default defineConfig([
       'react-refresh/only-export-components': 'off',
     },
   },
+  {
+    // Installed from shadcn and overwritten on every reinstall, so it isn't
+    // edited here. It sets state in an effect, which this rule flags.
+    files: ['src/hooks/use-mobile.ts'],
+    rules: {
+      'react-hooks/set-state-in-effect': 'off',
+    },
+  },
   ...storybook.configs['flat/recommended'],
 ])

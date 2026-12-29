@@ -31,6 +31,9 @@ export default defineConfig({
         browser: {
           enabled: true,
           headless: true,
+          // A desktop-sized window. Vitest's default is phone-sized, where the
+          // sidebar turns into a sheet.
+          viewport: { width: 1280, height: 800 },
           provider: playwright({}),
           instances: [{ browser: "chromium" as const }],
         },

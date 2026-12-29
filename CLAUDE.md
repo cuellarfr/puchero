@@ -5,6 +5,11 @@ Carlos's personal design system, built from public shadcn (MIT).
 ## Rules
 
 - Start every component from public shadcn: `npx shadcn@latest add <name>`.
+- Keep installed shadcn files (`src/components/ui/*.tsx`, `src/hooks/`) as
+  shadcn ships them; Prettier skips them. Change behaviour in stories or with
+  props. `sort-button.tsx` is puchero's own.
+- Test every story in light and dark. Mark a stock-color failure
+  `a11y: { test: "todo" }` with a comment, to fix in the theme.
 - Never open, search or copy files, values, names or documentation from an
   employer's project or any other design system on this computer.
 - Every component has a story, a usage note and passing accessibility tests.
