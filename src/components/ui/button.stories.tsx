@@ -1,0 +1,92 @@
+import { ArrowRight, Plus, RefreshCw } from 'lucide-react'
+import { expect } from 'storybook/test'
+
+import preview from '../../../.storybook/preview'
+import { cn } from '@/lib/utils'
+import { Button, buttonVariants } from './button'
+
+const meta = preview.meta({
+  title: 'Components/Button',
+  component: Button,
+  parameters: { layout: 'centered' },
+  tags: ['autodocs'],
+  args: { children: 'Button' },
+  argTypes: {
+    variant: {
+      control: 'select',
+      options: ['default', 'outline', 'secondary', 'ghost', 'destructive', 'link'],
+    },
+    size: {
+      control: 'select',
+      options: ['default', 'xs', 'sm', 'lg', 'icon', 'icon-xs', 'icon-sm', 'icon-lg'],
+    },
+  },
+})
+
+// Variants that beat uses
+
+export const Default = meta.story({})
+
+export const Outline = meta.story({ args: { variant: 'outline' } })
+
+export const Secondary = meta.story({ args: { variant: 'secondary' } })
+
+export const Ghost = meta.story({ args: { variant: 'ghost' } })
+
+export const Link = meta.story({ args: { variant: 'link' } })
+
+// Sizes that beat uses
+
+export const Small = meta.story({ args: { size: 'sm' } })
+
+export const Large = meta.story({ args: { size: 'lg' } })
+
+export const Icon = meta.story({
+  args: {
+    size: 'icon',
+    variant: 'outline',
+    'aria-label': 'Refresh',
+    children: <RefreshCw aria-hidden="true" />,
+  },
+})
+
+export const IconExtraSmall = meta.story({
+  name: 'Icon XS',
+  args: {
+    size: 'icon-xs',
+    variant: 'ghost',
+    'aria-label': 'Add',
+    children: <Plus aria-hidden="true" />,
+  },
+})
+
+// A Lucide icon next to the text. data-icon tells the button which side
+// the icon is on, so it can tighten the padding on that side.
+export const WithIcon = meta.story({
+  args: {
+    children: (
+      <>
+        Next
+        <ArrowRight data-icon="inline-end" aria-hidden="true" />
+      </>
+    ),
+  },
+})
+
+// A link that looks like a button. Use buttonVariants on a plain <a>, as
+// shadcn's docs say. Don't use <Button render={<a />} nativeButton={false}>:
+// Base UI's Button always adds role="button", so screen readers would
+// announce a button that actually goes to another page.
+// Wrap it in cn() so clashing classes are removed, as Button does itself;
+// without it, the outline's border loses to border-transparent.
+export const AsLink = meta.story({
+  render: () => (
+    <a href="https://ui.shadcn.com" className={cn(buttonVariants({ variant: 'outline' }))}>
+      Open shadcn
+    </a>
+  ),
+  play: async ({ canvas }) => {
+    const link = canvas.getByRole('link', { name: 'Open shadcn' })
+    await expect(link).toHaveAttribute('href', 'https://ui.shadcn.com')
+  },
+})
