@@ -1,0 +1,18 @@
+# Netlify builds Storybook from this repo and serves it at puchero.cuellar.fr.
+
+[build]
+  command = "npm run build-storybook"
+  publish = "storybook-static"
+
+[build.environment]
+  # Storybook 11 needs Node 22.12 or newer.
+  NODE_VERSION = "24"
+  # The tests' browser isn't needed to build the site.
+  PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD = "1"
+
+# While the repo is private, ask search engines to leave the site out.
+# Remove this when the repo goes public.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"

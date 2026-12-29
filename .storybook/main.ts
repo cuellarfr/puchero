@@ -15,7 +15,7 @@ export default defineMain({
       order: [
         "Introduction",
         "Foundations",
-        ["Color", "Type", "Spacing and corners", "Icons"],
+        ["Specimen", "Color", "Type", "Spacing and corners", "Icons"],
         "Components",
       ],
     },

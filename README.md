@@ -124,6 +124,18 @@ Every story is tested twice, in light and dark, with the accessibility checks.
 No story is marked `a11y: { test: "todo" }`. If one ever is, its comment says
 which color fails and why.
 
+### Changes to shadcn files
+
+The files come from public shadcn, and puchero may change them when the theme
+alone can't. Each change has a `// puchero:` comment in the file. To bring in
+a newer version from shadcn, look at it with
+`npx shadcn@latest add <name> --diff` and carry the changes over by hand:
+`--overwrite` would undo the ones below.
+
+| File     | Change | Why |
+| -------- | ------ | --- |
+| none yet |        |     |
+
 ### Button: usage
 
 ```tsx
@@ -147,7 +159,7 @@ as `Button` does itself.
   `clsx` + `tailwind-merge`. `src/lib/utils.ts` re-exports it.
 - Storybook's `main.ts` and `preview.tsx` use the newer `defineMain` and
   `definePreview` format, and stories use `preview.meta()` and `meta.story()`.
-- ESLint skips one React rule in `src/hooks/use-mobile.ts`, which comes from
-  shadcn and isn't edited here.
+- ESLint skips one React rule in `src/hooks/use-mobile.ts`, which shadcn
+  ships that way.
 - The sidebar order is `storySorts` in `main.ts`. Storybook 11 ignores the
   older `storySort` in `preview.tsx`.
