@@ -57,6 +57,10 @@
   --color-sidebar-ring: var(--sidebar-ring);
 
   --font-heading: var(--font-heading);
+  --text-xl--letter-spacing: var(--heading-tracking);
+  --text-2xl--letter-spacing: var(--heading-tracking);
+  --text-3xl--letter-spacing: var(--heading-tracking);
+  --text-4xl--letter-spacing: var(--heading-tracking);
 
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);

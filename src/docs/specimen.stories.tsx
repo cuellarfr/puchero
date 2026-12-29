@@ -186,7 +186,7 @@ function Specimen() {
         <header className="flex h-12 items-center gap-2 border-b bg-background px-4">
           <SidebarTrigger />
           <Separator orientation="vertical" className="h-4" />
-          <h1 className="text-sm font-semibold">Overview</h1>
+          <h1 className="text-xl font-semibold">Overview</h1>
           <div className="ml-auto flex items-center gap-2">
             <Select items={PERIODS} defaultValue="7d">
               <SelectTrigger aria-label="Period" className="w-36">

@@ -1,5 +1,5 @@
 import { Meta } from "@storybook/addon-docs/blocks"
-import { FontSample, TypeScale } from "./blocks"
+import { Example, FontSample, TypeScale } from "./blocks"
 
 <Meta title="Foundations/Type" />
 
@@ -26,5 +26,35 @@ classes. The sizes below are measured from the page.
 
 <TypeScale />
 
-Mira is compact: most component text is `text-xs`, and buttons use
-`text-xs/relaxed`.
+Mira sets most component text in `text-xs`, and buttons in
+`text-xs/relaxed`. puchero makes `text-xs` 13px rather than Tailwind's 12px,
+so body text, controls and tables are easier to read. `text-xl` and larger
+are set a little tighter, through `--heading-tracking`.
+
+## Levels
+
+Four levels cover a screen. Use them in this order, and don't skip one to make
+something stand out: make it bolder or move it instead.
+
+<Example>
+  <div className="flex w-full flex-col gap-4">
+    <h1 className="text-xl font-semibold">
+      Page title · text-xl font-semibold
+    </h1>
+    <h2 className="font-heading text-base font-semibold">
+      Card or section title · text-base font-semibold (CardTitle)
+    </h2>
+    <p className="text-2xl font-semibold tabular-nums">
+      1,284 · key number: text-2xl font-semibold tabular-nums
+    </p>
+    <p className="text-xs">Body text, controls and tables · text-xs (13px)</p>
+    <p className="text-xs text-muted-foreground">
+      Descriptions and labels · text-xs text-muted-foreground
+    </p>
+  </div>
+</Example>
+
+- **Numbers** that line up in a column, or change while you watch, take
+  `tabular-nums`, so each digit has the same width.
+- **Headings** keep their tags: a card title wraps an `<h2>` (see Card), so
+  screen readers can jump between them.

@@ -132,12 +132,14 @@ a newer version from shadcn, look at it with
 `npx shadcn@latest add <name> --diff` and carry the changes over by hand:
 `--overwrite` would undo the ones below.
 
-| File          | Change                                                                    | Why                                     |
-| ------------- | ------------------------------------------------------------------------- | --------------------------------------- |
-| `button.tsx`  | The `link` variant uses `text-link`                                       | Links are orange, like text links       |
-| `table.tsx`   | A selected row uses `bg-highlight`                                        | Orange marks what's current or selected |
-| `sidebar.tsx` | The current menu item uses `bg-highlight` and `text-highlight-foreground` | The same                                |
-| `tabs.tsx`    | The line under the current tab is `bg-link`                               | The same                                |
+| File          | Change                                                                    | Why                                                        |
+| ------------- | ------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| `button.tsx`  | The `link` variant uses `text-link`                                       | Links are orange, like text links                          |
+| `table.tsx`   | A selected row uses `bg-highlight`                                        | Orange marks what's current or selected                    |
+| `sidebar.tsx` | The current menu item uses `bg-highlight` and `text-highlight-foreground` | The same                                                   |
+| `tabs.tsx`    | The line under the current tab is `bg-link`                               | The same                                                   |
+| `card.tsx`    | `CardTitle` is `text-base font-semibold`, not `text-sm font-medium`       | Card titles sit a level above body text                    |
+| `button.tsx`  | Size `xs` uses `text-xs/none` and a 12px icon, not a fixed 10px           | 10px was smaller than body text; the sort button uses `xs` |
 
 ### Button: usage
 

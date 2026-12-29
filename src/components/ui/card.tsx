@@ -36,7 +36,8 @@ function CardTitle({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="card-title"
-      className={cn("font-heading text-sm font-medium", className)}
+      // puchero: card titles are a level above body text: 16px semibold.
+      className={cn("font-heading text-base font-semibold", className)}
       {...props}
     />
   )

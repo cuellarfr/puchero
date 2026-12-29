@@ -74,6 +74,16 @@
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-sans);
 
+  /*
+   * Sizes keep Tailwind's names. Mira sets almost all component text in
+   * text-xs, so making text-xs 13px makes body text, controls and tables
+   * easier to read. The other sizes are Tailwind's.
+   */
+  --text-xs: 0.8125rem; /* 13px */
+  --text-xs--line-height: 1.5;
+  /* text-xl and larger: slightly tighter, as Inter looks loose when big */
+  --heading-tracking: -0.015em;
+
   /* Corners: the smaller and larger radii are derived from this one */
   --radius: 0.625rem;
 
