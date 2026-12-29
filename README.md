@@ -70,14 +70,14 @@ Always name a version tag, so every project knows which puchero it has:
 
 ```sh
 # beat, or another React app with shadcn: Tailwind setup and theme first
-npx shadcn@latest add cuellarfr/puchero/tailwind#v0.1.0
+npx shadcn@latest add cuellarfr/puchero/tailwind#v0.2.0
 
 # then the components it uses; each one brings the others it needs
-npx shadcn@latest add cuellarfr/puchero/button#v0.1.0 cuellarfr/puchero/sidebar#v0.1.0
+npx shadcn@latest add cuellarfr/puchero/button#v0.2.0 cuellarfr/puchero/sidebar#v0.2.0
 
 # the theme alone, for projects without React
-npx shadcn@latest add cuellarfr/puchero/theme-fideo#v0.1.0   # → src/theme.css
-npx shadcn@latest add cuellarfr/puchero/theme-blog#v0.1.0    # → assets/css/theme.css
+npx shadcn@latest add cuellarfr/puchero/theme-fideo#v0.2.0   # → src/theme.css
+npx shadcn@latest add cuellarfr/puchero/theme-blog#v0.2.0    # → assets/css/theme.css
 ```
 
 To update, look at the difference first, then overwrite:
