@@ -43,11 +43,13 @@
   --destructive: oklch(0.505 0.213 27.518); /* red-700 */
   --success: oklch(0.527 0.154 150.069); /* the "online" dot, green-700 */
   --link: oklch(0.553 0.195 38.402); /* orange-700 */
+  --highlight: oklch(0.954 0.038 75.164); /* the current item, selected row: orange-100 */
+  --highlight-foreground: oklch(0.47 0.157 37.304); /* orange-800 */
 
   /* Lines and focus */
   --border: oklch(0.923 0.003 48.717);
   --input: oklch(0.923 0.003 48.717);
-  --ring: oklch(0.709 0.01 56.259);
+  --ring: oklch(0.646 0.222 41.116); /* focus outline, orange-600 */
 
   /* Charts */
   --chart-1: oklch(0.488 0.243 264.376); /* blue-700 */
@@ -64,7 +66,7 @@
   --sidebar-accent: oklch(0.97 0.001 106.424);
   --sidebar-accent-foreground: oklch(0.216 0.006 56.043);
   --sidebar-border: oklch(0.923 0.003 48.717);
-  --sidebar-ring: oklch(0.709 0.01 56.259);
+  --sidebar-ring: oklch(0.646 0.222 41.116);
 
   /* Type: each project loads the font files itself */
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
@@ -100,10 +102,12 @@
   --destructive: oklch(0.704 0.191 22.216); /* red-400 */
   --success: oklch(0.723 0.219 149.579); /* green-500 */
   --link: oklch(0.75 0.183 55.934); /* orange-400 */
+  --highlight: oklch(0.29 0.045 50); /* a muted orange-brown, between --card and orange-950 */
+  --highlight-foreground: oklch(0.837 0.128 66.29); /* orange-300 */
 
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.553 0.013 58.071);
+  --ring: oklch(0.75 0.183 55.934); /* orange-400 */
 
   --chart-1: oklch(0.546 0.245 262.881); /* blue-600 */
   --chart-2: oklch(0.705 0.213 47.604); /* orange-500 */
@@ -118,5 +122,5 @@
   --sidebar-accent: oklch(0.268 0.007 34.298);
   --sidebar-accent-foreground: oklch(0.985 0.001 106.423);
   --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.553 0.013 58.071);
+  --sidebar-ring: oklch(0.75 0.183 55.934);
 }

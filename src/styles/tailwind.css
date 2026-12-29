@@ -34,6 +34,8 @@
   --color-destructive: var(--destructive);
   --color-success: var(--success);
   --color-link: var(--link);
+  --color-highlight: var(--highlight);
+  --color-highlight-foreground: var(--highlight-foreground);
 
   --color-border: var(--border);
   --color-input: var(--input);
