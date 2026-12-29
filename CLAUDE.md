@@ -13,6 +13,9 @@ Carlos's personal design system, built from public shadcn (MIT).
 - Never open, search or copy files, values, names or documentation from an
   employer's project or any other design system on this computer.
 - Every component has a story, a usage note and passing accessibility tests.
+- After adding a component, add it to `UI` in `scripts/registry.mjs` and run
+  `npm run registry`. Never edit `registry.json` by hand.
+- Describe each change with `npx changeset`. Release with `npm run release`.
 - Use Lucide for icons and Tailwind's own text size names.
 - Every value lives in `src/styles/theme.css`, as plain CSS with no Tailwind
   syntax and no `prefers-color-scheme` rule. `src/styles/tailwind.css` maps
@@ -26,7 +29,8 @@ Carlos's personal design system, built from public shadcn (MIT).
 
 ```sh
 npm run storybook                    # Storybook at http://localhost:6006
-npm test                             # every story as a test, light and dark, with a11y checks
+npm test                             # registry check, then every story, light and dark, with a11y
+npm run registry                     # rewrite registry.json
 npx tsc -b                           # type check
 npm run lint                         # ESLint
 ```

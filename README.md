@@ -43,10 +43,13 @@ their values from the page, so they follow `theme.css`. The toolbar switch sets
 ```sh
 npm install                          # install everything
 npm run storybook                    # Storybook at http://localhost:6006
-npm test                             # every story as a test, in light and dark
+npm test                             # registry check, then every story in light and dark
 npx vitest run --project=storybook   # light only (storybook-dark for dark)
 npx tsc -b                           # type check
 npx shadcn@latest add <component>    # add a component from public shadcn
+npm run registry                     # rewrite registry.json after adding one
+npx changeset                        # describe a change, for the next version
+npm run release                      # turn those into a version and changelog
 ```
 
 The first time you run the tests on a new computer, Playwright may need its
@@ -56,17 +59,65 @@ Right after `npx shadcn add` brings in a new dependency, the first test run can
 fail with "Vitest failed to find the runner" and no tests run: Vite re-bundles
 the new dependency mid-run. Run the tests again.
 
+## Installing in a project
+
+puchero is a shadcn registry: `registry.json` lists what other projects can
+install, and `npx shadcn add` copies the source into them. The repo is
+private, so each computer needs `gh auth login` once. Netlify needs nothing,
+because the copied files are committed in the project.
+
+Always name a version tag, so every project knows which puchero it has:
+
+```sh
+# beat, or another React app with shadcn: Tailwind setup and theme first
+npx shadcn@latest add cuellarfr/puchero/tailwind#v0.1.0
+
+# then the components it uses; each one brings the others it needs
+npx shadcn@latest add cuellarfr/puchero/button#v0.1.0 cuellarfr/puchero/sidebar#v0.1.0
+
+# the theme alone, for projects without React
+npx shadcn@latest add cuellarfr/puchero/theme-fideo#v0.1.0   # → src/theme.css
+npx shadcn@latest add cuellarfr/puchero/theme-blog#v0.1.0    # → assets/css/theme.css
+```
+
+To update, look at the difference first, then overwrite:
+
+```sh
+npx shadcn@latest add cuellarfr/puchero/button#v0.2.0 --diff
+npx shadcn@latest add cuellarfr/puchero/button#v0.2.0 --overwrite
+```
+
+Don't edit installed files in a project: change them here, release, and
+install again. `npx shadcn@latest view cuellarfr/puchero/<item>` shows what an
+item would install.
+
+The `theme` item goes to `src/styles/theme.css`; the Fideo and blog items
+install the same file at their own paths, because a plain CSS file has no
+components.json alias to follow.
+
+## Releasing a version
+
+1. With each change, run `npx changeset`: pick patch, minor or major and
+   write a line about it. Commit the file it makes in `.changeset/`.
+2. When you're ready to release, run `npm run release`. Changesets sets the
+   new version in `package.json` and adds to `CHANGELOG.md`, then
+   `scripts/registry.mjs` pins every link in `registry.json` to the new tag.
+   shadcn doesn't pass a tag on to the items an item needs, so each link
+   carries its own.
+3. Commit, then `npx changeset tag` adds the tag, such as `v0.1.0`.
+4. Push the commit and the tag: `git push --follow-tags`.
+
 ## Components
 
 Each component is `src/components/ui/<name>.tsx`, installed from public shadcn,
 with its stories in `<name>.stories.tsx`. Its usage note is at the top of its
 docs page in Storybook.
 
-| Round | Components |
-| --- | --- |
-| Step 1 | Button |
-| Step 3, round 1 | Card, Skeleton, Spinner, Empty, Progress, Alert, Separator, Tabs, Tooltip |
-| Step 3, round 2 | Input, Label, Field, Select, Sheet |
+| Round           | Components                                                                            |
+| --------------- | ------------------------------------------------------------------------------------- |
+| Step 1          | Button                                                                                |
+| Step 3, round 1 | Card, Skeleton, Spinner, Empty, Progress, Alert, Separator, Tabs, Tooltip             |
+| Step 3, round 2 | Input, Label, Field, Select, Sheet                                                    |
 | Step 3, round 3 | Table, Chart, Sidebar (with `src/hooks/use-mobile.ts`), and puchero's own Sort button |
 
 Every story is tested twice, in light and dark, with the accessibility checks.

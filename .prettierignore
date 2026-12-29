@@ -12,3 +12,6 @@ src/components/ui/*.tsx
 !src/components/ui/*.stories.tsx
 !src/components/ui/sort-button.tsx
 src/hooks/
+
+# Written by scripts/registry.mjs
+registry.json

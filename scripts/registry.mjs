@@ -1,0 +1,185 @@
+// Writes registry.json, the list that `npx shadcn add cuellarfr/puchero/<item>`
+// reads. Run it with `npm run registry`; `npm run registry -- --check` only
+// says whether registry.json is up to date (the tests run that).
+//
+// It reads each component's imports to fill in two lists:
+// - registryDependencies: other puchero items it needs, as full addresses
+//   pinned to this version's tag. shadcn doesn't pass a tag on to the items
+//   an item links to, and a bare name such as "button" would install
+//   shadcn's own button instead of puchero's.
+// - dependencies: npm packages, at the versions in package.json.
+//
+// To add a component: install it, write its story, add a line to UI below,
+// and run `npm run registry`.
+
+import { readdirSync, readFileSync, writeFileSync } from "node:fs"
+import { join } from "node:path"
+
+const root = join(import.meta.dirname, "..")
+const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"))
+const versions = { ...pkg.dependencies, ...pkg.devDependencies }
+const REPO = "cuellarfr/puchero"
+const tag = `v${pkg.version}`
+const address = (name) => `${REPO}/${name}#${tag}`
+
+// One line per component: its name and what it's for.
+const UI = {
+  alert: "A short message in the page, plain or destructive.",
+  button:
+    "Buttons in five variants and five sizes, with buttonVariants for links.",
+  card: "A box that groups related content, with a title and an action.",
+  chart: "Recharts charts styled by the theme's chart colors.",
+  empty: "What a page or panel shows when it has nothing yet.",
+  field: "A form field: label, control, description and error together.",
+  input: "A one-line text field.",
+  label: "A label for a form control.",
+  progress: "A progress bar, with or without its value as text.",
+  select: "A list to pick one value from.",
+  separator: "A thin line between groups.",
+  sheet: "A panel that slides in from an edge, as a dialog.",
+  sidebar:
+    "The app's side menu, which folds to icons and is a sheet on phones.",
+  skeleton: "A placeholder shape while content loads.",
+  "sort-button":
+    "puchero's own: a table heading button that shows the sort order.",
+  spinner: "A small turning icon while something loads.",
+  table: "Rows and columns of data.",
+  tabs: "Tabs that switch between panels, or a line of filters.",
+  tooltip: "A short label shown on hover and focus.",
+}
+
+const HOOKS = { "use-mobile": "Says whether the window is phone-sized." }
+
+// The theme goes to a fixed path in each project, because a plain CSS file
+// has no components.json alias to follow.
+const THEMES = {
+  theme: ["src/styles/theme.css", "beat and other React apps"],
+  "theme-fideo": ["src/theme.css", "Fideo"],
+  "theme-blog": [
+    "assets/css/theme.css",
+    "the blog and portfolio at cuellar.fr",
+  ],
+}
+
+// Every installed component must be listed, so none is left out by mistake.
+const installed = readdirSync(join(root, "src/components/ui"))
+  .filter((f) => f.endsWith(".tsx") && !f.endsWith(".stories.tsx"))
+  .map((f) => f.replace(".tsx", ""))
+const missing = installed.filter((name) => !UI[name])
+if (missing.length) {
+  console.error(
+    `Add these to UI in scripts/registry.mjs: ${missing.join(", ")}`
+  )
+  process.exit(1)
+}
+
+function needs(file) {
+  const source = readFileSync(join(root, file), "utf8")
+  const items = new Set()
+  const packages = new Set()
+  for (const [, from] of source.matchAll(/from ["']([^"']+)["']/g)) {
+    if (from.startsWith("@/components/ui/")) items.add(from.split("/").pop())
+    else if (from.startsWith("@/hooks/")) items.add(from.split("/").pop())
+    else if (from.startsWith("@/") || from.startsWith(".")) continue
+    else {
+      const parts = from.split("/")
+      const name = from.startsWith("@") ? parts.slice(0, 2).join("/") : parts[0]
+      if (name === "react" || name === "react-dom") continue // the project's own
+      packages.add(name)
+    }
+  }
+  return {
+    ...(items.size && { registryDependencies: [...items].sort().map(address) }),
+    ...(packages.size && { dependencies: [...packages].sort().map(npm) }),
+  }
+}
+
+function npm(name) {
+  if (!versions[name]) throw new Error(`${name} isn't in package.json`)
+  return `${name}@${versions[name]}`
+}
+
+const items = [
+  ...Object.entries(THEMES).map(([name, [target, who]]) => ({
+    name,
+    type: "registry:file",
+    title: name === "theme" ? "Theme" : `Theme for ${who}`,
+    description: `puchero's colors, type, corners and spacing as plain CSS variables, for ${who}. Light on :root, dark with data-theme="dark" or the class "dark".`,
+    files: [
+      {
+        path: "src/styles/theme.css",
+        type: "registry:file",
+        target: `~/${target}`,
+      },
+    ],
+  })),
+  {
+    name: "tailwind",
+    type: "registry:file",
+    title: "Tailwind setup",
+    description:
+      "Maps the theme's variables to Tailwind classes. Install it first in a React app; it brings the theme with it.",
+    registryDependencies: [address("theme")],
+    dependencies: [
+      "tw-animate-css",
+      "shadcn",
+      "@fontsource-variable/inter",
+    ].map(npm),
+    files: [
+      {
+        path: "src/styles/tailwind.css",
+        type: "registry:file",
+        target: "~/src/styles/tailwind.css",
+      },
+    ],
+  },
+  ...Object.entries(HOOKS).map(([name, description]) => {
+    const path = `src/hooks/${name}.ts`
+    return {
+      name,
+      type: "registry:hook",
+      title: name,
+      description,
+      ...needs(path),
+      files: [{ path, type: "registry:hook" }],
+    }
+  }),
+  ...Object.entries(UI).map(([name, description]) => {
+    const path = `src/components/ui/${name}.tsx`
+    const title = name[0].toUpperCase() + name.slice(1).replace("-", " ")
+    return {
+      name,
+      type: "registry:ui",
+      title,
+      description,
+      ...needs(path),
+      files: [{ path, type: "registry:ui" }],
+    }
+  }),
+]
+
+const registry = {
+  $schema: "https://ui.shadcn.com/schema/registry.json",
+  name: "puchero",
+  homepage: `https://github.com/${REPO}`,
+  items,
+}
+const json = JSON.stringify(registry, null, 2) + "\n"
+const file = join(root, "registry.json")
+
+if (process.argv.includes("--check")) {
+  let current = ""
+  try {
+    current = readFileSync(file, "utf8")
+  } catch {
+    // missing counts as out of date
+  }
+  if (current !== json) {
+    console.error("registry.json is out of date: run `npm run registry`.")
+    process.exit(1)
+  }
+  console.log("registry.json is up to date.")
+} else {
+  writeFileSync(file, json)
+  console.log(`registry.json: ${items.length} items, pinned to ${tag}.`)
+}
