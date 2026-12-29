@@ -8,8 +8,12 @@ import { ColorGroup } from "./blocks"
 Each color is a variable in `theme.css` and a Tailwind color in
 `tailwind.css`: `--primary` gives `bg-primary`, `text-primary`,
 `border-primary` and so on. A background with text on it has a matching
-`-foreground` for that text. The greys are shadcn's warm "stone" set; links
-are orange.
+`-foreground` for that text. The look is ink on warm paper, with colors from
+[Flexoki](https://stephango.com/flexoki) (MIT).
+
+Orange marks what's current and nothing else: the current tab and page, the
+selected row, the focus outline and the main line in a chart. Links are ink
+with an underline, which turns orange on hover.
 
 Switch light and dark in the toolbar to see both sets.
 
@@ -49,10 +53,18 @@ Switch light and dark in the toolbar to see both sets.
       note: "Hover",
     },
     { name: "destructive", note: "Errors and deleting" },
-    { name: "success", note: 'The "online" dot in beat' },
+    {
+      name: "success",
+      note: 'The "online" dot in beat. Too light for small text in light mode',
+    },
     {
       name: "link",
-      note: "Text links, the link button, the current tab's line",
+      note: "Text links and the link button, always underlined",
+    },
+    { name: "link-underline", note: "The line under a link" },
+    {
+      name: "marker",
+      note: "What's current, such as the tab's line, and a link's line on hover",
     },
     {
       name: "highlight",
@@ -67,19 +79,19 @@ Switch light and dark in the toolbar to see both sets.
 <ColorGroup
   swatches={[
     { name: "border" },
-    { name: "input", note: "Field borders" },
+    { name: "input", note: "Field borders. Too dark for a fill" },
     { name: "ring", note: "Focus outline" },
   ]}
 />
 
 ## Charts
 
-Five clearly different hues, so series don't need to be told apart by
-shade. Any two of `chart-1` to `chart-3` stay apart, including for color-blind
-readers, in light and dark; `chart-4` and `chart-5` stay apart from their
-neighbours. Use them in order, and keep a series on the same color when a
-filter hides others. Name each series in a legend or label too: color alone
-isn't enough.
+`chart-1` is the orange, for the main line. `chart-2` is ink, for the line
+it's compared with. The other three are blue, green and magenta. Any two of
+`chart-1` to `chart-3` stay apart, including for color-blind readers, in light
+and dark; `chart-4` and `chart-5` stay apart from their neighbours. Use them
+in order, and keep a series on the same color when a filter hides others. Name
+each series in a legend or label too: color alone isn't enough.
 
 <ColorGroup
   swatches={[

@@ -37,7 +37,7 @@
         background: var(--card);
         color: var(--card-foreground);
         border: 1px solid var(--border);
-        border-radius: calc(var(--radius) * 1.4);
+        border-radius: var(--radius);
         padding: calc(var(--spacing) * 6);
       }
       .controls {
@@ -77,13 +77,18 @@
         height: calc(var(--spacing) * 7);
         padding: 0 calc(var(--spacing) * 2);
         border: 0;
-        border-radius: calc(var(--radius) * 0.8);
+        border-radius: var(--radius);
         background: var(--primary);
         color: var(--primary-foreground);
         font: 500 12px/1.6 var(--font-sans);
       }
       a {
         color: var(--link);
+        text-decoration: underline 1px var(--link-underline);
+        text-underline-offset: 3px;
+      }
+      a:hover {
+        text-decoration: underline 2px var(--marker);
       }
       .dot {
         display: inline-block;
@@ -149,6 +154,8 @@
         "destructive",
         "success",
         "link",
+        "link-underline",
+        "marker",
         "highlight",
         "highlight-foreground",
         "border",

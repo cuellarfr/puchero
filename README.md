@@ -7,7 +7,7 @@ Carlos Cuellar's personal design system, built from public
 
 - **Vite** serves and bundles the code. **React** and **TypeScript** for the components.
 - **shadcn**, Mira style (`base-mira` in `components.json`), on
-  [Base UI](https://base-ui.com), with Lucide icons, the Inter font and shadcn's stone colors.
+  [Base UI](https://base-ui.com), with Lucide icons, the Inter font and Flexoki colors.
 - **Tailwind 4** for styles, reading the theme through `src/styles/tailwind.css`.
 - **Storybook 11** shows each component and its docs. Its Vitest addon runs each
   story as a test in a headless Chromium, with accessibility checks (axe) that
@@ -26,10 +26,10 @@ as plain CSS, with no Tailwind syntax, so any site can load it:
 - `theme-check.html` loads only `theme.css`. Open it straight from the folder
   to check the theme on its own, in light and both dark markers.
 
-The greys are shadcn's "stone" theme. Links, red, green and the five chart
-colors are steps from Tailwind's palette; `theme.css` names each one and says
-what it was checked for. Type sizes, the 0.625rem corner and the 0.25rem
-spacing unit are Tailwind's and shadcn's defaults.
+The colors are from [Flexoki](https://stephango.com/flexoki) by Steph Ango
+(MIT). `theme.css` says what each one is for. Orange marks what's current and
+nothing else, and links are ink with an underline. Every corner is 2px. Type
+sizes and the 0.25rem spacing unit are Tailwind's and shadcn's defaults.
 
 ## Docs
 
@@ -132,16 +132,21 @@ a newer version from shadcn, look at it with
 `npx shadcn@latest add <name> --diff` and carry the changes over by hand:
 `--overwrite` would undo the ones below.
 
-| File                                    | Change                                                                    | Why                                                        |
-| --------------------------------------- | ------------------------------------------------------------------------- | ---------------------------------------------------------- |
-| `button.tsx`                            | The `link` variant uses `text-link`                                       | Links are orange, like text links                          |
-| `table.tsx`                             | A selected row uses `bg-highlight`                                        | Orange marks what's current or selected                    |
-| `sidebar.tsx`                           | The current menu item uses `bg-highlight` and `text-highlight-foreground` | The same                                                   |
-| `tabs.tsx`                              | The line under the current tab is `bg-link`                               | The same                                                   |
-| `card.tsx`                              | `CardTitle` is `text-base font-semibold`, not `text-sm font-medium`       | Card titles sit a level above body text                    |
-| `button.tsx`                            | Size `xs` uses `text-xs/none` and a 12px icon, not a fixed 10px           | 10px was smaller than body text; the sort button uses `xs` |
-| `input.tsx`, `select.tsx`               | No `bg-input/20` fill in light mode (`bg-transparent`)                    | Filled fields looked disabled on white cards               |
-| `input.tsx`, `select.tsx`, `button.tsx` | Focus glow `ring-ring/50`, not `/30`                                      | The orange glow was too pale to see                        |
+| File                                    | Change                                                                                                   | Why                                                                 |
+| --------------------------------------- | -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `button.tsx`                            | The `link` variant uses `text-link` with an underline in `link-underline`, which turns `marker` on hover | Links are ink, so the underline is what shows they're links         |
+| `button.tsx`                            | The `outline` variant uses `border-input` and `hover:bg-muted`, with no `bg-input` fill                  | `--input` is a real grey, too dark for a fill                       |
+| `button.tsx`                            | The `destructive` variant has the same `/10` and `/20` tints in dark as in light                         | The red text needs the contrast                                     |
+| `table.tsx`                             | A selected row uses `bg-highlight`                                                                       | Orange marks what's current or selected                             |
+| `sidebar.tsx`                           | The current menu item uses `bg-highlight` and `text-highlight-foreground`                                | The same                                                            |
+| `sidebar.tsx`                           | `rounded-md` in place of sums based on `--radius-sm`                                                     | Every corner is the same                                            |
+| `tabs.tsx`                              | The line under the current tab is `bg-marker`                                                            | Orange marks what's current                                         |
+| `tabs.tsx`                              | No `bg-input/30` fill on the current tab in dark                                                         | `--input` is too dark for a fill                                    |
+| `card.tsx`                              | `CardTitle` is `text-base font-semibold`, not `text-sm font-medium`                                      | Card titles sit a level above body text                             |
+| `button.tsx`                            | Size `xs` uses `text-xs/none` and a 12px icon, not a fixed 10px                                          | 10px was smaller than body text; the sort button uses `xs`          |
+| `input.tsx`, `select.tsx`               | No `bg-input` fill in light or dark; the select's dark hover is `bg-muted`                               | Filled fields looked disabled, and `--input` is too dark for a fill |
+| `field.tsx`                             | A field in a box uses `hover:bg-muted`, not `bg-input/40`                                                | `--input` is too dark for a fill                                    |
+| `input.tsx`, `select.tsx`, `button.tsx` | Focus glow `ring-ring/50`, not `/30`                                                                     | The orange glow was too pale to see                                 |
 
 ### Button: usage
 

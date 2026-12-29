@@ -125,7 +125,7 @@ export const HorizontalBar = meta.story({
           axisLine={false}
         />
         <ChartTooltip content={<ChartTooltipContent hideLabel />} />
-        <Bar dataKey="visits" fill="var(--color-visits)" radius={4} />
+        <Bar dataKey="visits" fill="var(--color-visits)" radius={2} />
       </BarChart>
     </ChartContainer>
   ),
