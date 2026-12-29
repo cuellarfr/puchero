@@ -1,0 +1,91 @@
+import { Meta } from "@storybook/addon-docs/blocks"
+import { ColorGroup } from "./blocks"
+
+<Meta title="Foundations/Color" />
+
+# Color
+
+Each color is a variable in `theme.css` and a Tailwind color in
+`tailwind.css`: `--primary` gives `bg-primary`, `text-primary`,
+`border-primary` and so on. A background with text on it has a matching
+`-foreground` for that text. Values are shadcn's neutral set for now.
+
+Switch light and dark in the toolbar to see both sets.
+
+## Surfaces
+
+<ColorGroup
+  swatches={[
+    { name: "background", foreground: "foreground", note: "The page itself" },
+    { name: "page", note: "Behind the cards, in beat" },
+    { name: "card", foreground: "card-foreground" },
+    {
+      name: "popover",
+      foreground: "popover-foreground",
+      note: "Menus, tooltips, select lists",
+    },
+  ]}
+/>
+
+## Roles
+
+<ColorGroup
+  swatches={[
+    {
+      name: "primary",
+      foreground: "primary-foreground",
+      note: "The main action",
+    },
+    { name: "secondary", foreground: "secondary-foreground" },
+    {
+      name: "muted",
+      foreground: "muted-foreground",
+      note: "Quiet backgrounds and secondary text",
+    },
+    {
+      name: "accent",
+      foreground: "accent-foreground",
+      note: "Hover and selected items",
+    },
+    { name: "destructive", note: "Errors and deleting" },
+    { name: "success", note: 'The "online" dot in beat' },
+    { name: "link", note: "Text links" },
+  ]}
+/>
+
+## Lines and focus
+
+<ColorGroup
+  swatches={[
+    { name: "border" },
+    { name: "input", note: "Field borders" },
+    { name: "ring", note: "Focus outline" },
+  ]}
+/>
+
+## Charts
+
+beat needs `chart-1` to `chart-3` to be easy to tell apart, in light and dark.
+shadcn's neutral set doesn't do that yet; step 4 sets them.
+
+<ColorGroup
+  swatches={[
+    { name: "chart-1" },
+    { name: "chart-2" },
+    { name: "chart-3" },
+    { name: "chart-4" },
+    { name: "chart-5" },
+  ]}
+/>
+
+## Sidebar
+
+<ColorGroup
+  swatches={[
+    { name: "sidebar", foreground: "sidebar-foreground" },
+    { name: "sidebar-primary", foreground: "sidebar-primary-foreground" },
+    { name: "sidebar-accent", foreground: "sidebar-accent-foreground" },
+    { name: "sidebar-border" },
+    { name: "sidebar-ring" },
+  ]}
+/>

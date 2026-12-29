@@ -1,0 +1,82 @@
+import { Meta } from "@storybook/addon-docs/blocks"
+import { Button } from "@/components/ui/button"
+import { Example } from "./blocks"
+
+<Meta title="Introduction" />
+
+# puchero
+
+puchero is Carlos Cuellar's design system. It starts from public
+[shadcn/ui](https://ui.shadcn.com) (MIT) in its compact Mira style, on Base UI,
+with Lucide icons.
+
+<Example>
+  <Button>Primary</Button>
+  <Button variant="outline">Outline</Button>
+  <Button variant="ghost">Ghost</Button>
+</Example>
+
+## Two parts
+
+**The theme**, `src/styles/theme.css`, is plain CSS: custom properties for
+color, type, corners and spacing, with no Tailwind syntax. Any site can load it.
+
+**The components**, in `src/components/ui`, are React and Tailwind. They read
+the theme through `src/styles/tailwind.css`, which turns each variable into
+classes such as `bg-primary` or `text-link`.
+
+## Light and dark
+
+Light values are on `:root`. Dark values apply when `<html>` has either marker:
+
+```html
+<!-- beat and Fideo -->
+<html data-theme="dark">
+  …
+</html>
+
+<!-- cuellar.fr and stock shadcn -->
+<html class="dark">
+  …
+</html>
+```
+
+The theme never follows the computer's setting by itself. Each project decides
+and sets the marker, so a reader who picks light on a computer set to dark
+stays in light. Use the toolbar switch at the top of Storybook to see both.
+
+## Using the theme without React
+
+```html
+<link rel="stylesheet" href="theme.css" />
+<style>
+  body {
+    background: var(--background);
+    color: var(--foreground);
+  }
+  a {
+    color: var(--link);
+  }
+</style>
+```
+
+`theme-check.html`, at the root of the repo, does exactly this. Open it
+straight from the folder to check the theme on its own.
+
+## Using it with Tailwind
+
+```css
+@import "./styles/tailwind.css";
+```
+
+```tsx
+<div className="bg-page p-4">
+  <p className="text-sm text-muted-foreground">…</p>
+</div>
+```
+
+## These pages
+
+Every sample on the Color, Type and Spacing pages is drawn with the live
+variable, and every value is read from the page. Change `theme.css` and they
+follow.

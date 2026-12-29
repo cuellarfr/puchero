@@ -1,15 +1,23 @@
-import { defineMain } from '@storybook/react-vite/node';
+import { defineMain } from "@storybook/react-vite/node"
 
 export default defineMain({
-  "stories": [
-    "../src/**/*.mdx",
-    "../src/**/*.stories.@(js|jsx|mjs|ts|tsx)"
-  ],
-  "addons": [
+  stories: ["../src/**/*.mdx", "../src/**/*.stories.@(js|jsx|mjs|ts|tsx)"],
+  addons: [
     "@storybook/addon-vitest",
     "@storybook/addon-a11y",
     "@storybook/addon-docs",
-    "@storybook/addon-themes"
+    "@storybook/addon-themes",
   ],
-  "framework": "@storybook/react-vite"
-});
+  framework: "@storybook/react-vite",
+  // Sidebar order. Storybook 11 reads it here, not from preview.tsx.
+  storySorts: [
+    {
+      order: [
+        "Introduction",
+        "Foundations",
+        ["Color", "Type", "Spacing and corners", "Icons"],
+        "Components",
+      ],
+    },
+  ],
+})

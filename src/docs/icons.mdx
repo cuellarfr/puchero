@@ -1,0 +1,86 @@
+import { Meta } from "@storybook/addon-docs/blocks"
+import {
+  ArrowDown,
+  ArrowRight,
+  ArrowUp,
+  ChevronsUpDown,
+  Globe,
+  Plus,
+  RefreshCw,
+  Search,
+  Settings,
+  User,
+  X,
+  Eye,
+} from "lucide-react"
+import { Button } from "@/components/ui/button"
+import { Example, IconGrid } from "./blocks"
+
+<Meta title="Foundations/Icons" />
+
+# Icons
+
+puchero uses [Lucide](https://lucide.dev) (`lucide-react`), set in
+`components.json` as `"iconLibrary": "lucide"`. Import each icon by name:
+
+```tsx
+import { RefreshCw } from "lucide-react"
+```
+
+<IconGrid
+  icons={[
+    { name: "ArrowUp", Icon: ArrowUp },
+    { name: "ArrowDown", Icon: ArrowDown },
+    { name: "ChevronsUpDown", Icon: ChevronsUpDown },
+    { name: "ArrowRight", Icon: ArrowRight },
+    { name: "Plus", Icon: Plus },
+    { name: "X", Icon: X },
+    { name: "RefreshCw", Icon: RefreshCw },
+    { name: "Search", Icon: Search },
+    { name: "Settings", Icon: Settings },
+    { name: "User", Icon: User },
+    { name: "Globe", Icon: Globe },
+    { name: "Eye", Icon: Eye },
+  ]}
+/>
+
+## Size and color
+
+Icons take the text color (`currentColor`). Inside a button, the button sizes
+them for you; elsewhere use `size-4` or `size-3.5`.
+
+## In buttons
+
+Mark which side the icon is on with `data-icon`, so the button tightens the
+padding on that side:
+
+<Example>
+  <Button>
+    Next
+    <ArrowRight data-icon="inline-end" aria-hidden="true" />
+  </Button>
+  <Button variant="outline">
+    <Plus data-icon="inline-start" aria-hidden="true" />
+    Add site
+  </Button>
+  <Button variant="outline" size="icon" aria-label="Refresh">
+    <RefreshCw aria-hidden="true" />
+  </Button>
+</Example>
+
+```tsx
+<Button>
+  Next
+  <ArrowRight data-icon="inline-end" aria-hidden="true" />
+</Button>
+
+<Button variant="outline" size="icon" aria-label="Refresh">
+  <RefreshCw aria-hidden="true" />
+</Button>
+```
+
+## Accessibility
+
+- An icon next to text is decoration: add `aria-hidden="true"`.
+- A button with only an icon needs a name: add `aria-label`. The accessibility
+  tests fail without it.

@@ -1,24 +1,40 @@
-import { ArrowRight, Plus, RefreshCw } from 'lucide-react'
-import { expect } from 'storybook/test'
+import { ArrowRight, Plus, RefreshCw } from "lucide-react"
+import { expect } from "storybook/test"
 
-import preview from '../../../.storybook/preview'
-import { cn } from '@/lib/utils'
-import { Button, buttonVariants } from './button'
+import preview from "../../../.storybook/preview"
+import { cn } from "@/lib/utils"
+import { Button, buttonVariants } from "./button"
 
 const meta = preview.meta({
-  title: 'Components/Button',
+  title: "Components/Button",
   component: Button,
-  parameters: { layout: 'centered' },
-  tags: ['autodocs'],
-  args: { children: 'Button' },
+  parameters: { layout: "centered" },
+  tags: ["autodocs"],
+  args: { children: "Button" },
   argTypes: {
     variant: {
-      control: 'select',
-      options: ['default', 'outline', 'secondary', 'ghost', 'destructive', 'link'],
+      control: "select",
+      options: [
+        "default",
+        "outline",
+        "secondary",
+        "ghost",
+        "destructive",
+        "link",
+      ],
     },
     size: {
-      control: 'select',
-      options: ['default', 'xs', 'sm', 'lg', 'icon', 'icon-xs', 'icon-sm', 'icon-lg'],
+      control: "select",
+      options: [
+        "default",
+        "xs",
+        "sm",
+        "lg",
+        "icon",
+        "icon-xs",
+        "icon-sm",
+        "icon-lg",
+      ],
     },
   },
 })
@@ -27,35 +43,35 @@ const meta = preview.meta({
 
 export const Default = meta.story({})
 
-export const Outline = meta.story({ args: { variant: 'outline' } })
+export const Outline = meta.story({ args: { variant: "outline" } })
 
-export const Secondary = meta.story({ args: { variant: 'secondary' } })
+export const Secondary = meta.story({ args: { variant: "secondary" } })
 
-export const Ghost = meta.story({ args: { variant: 'ghost' } })
+export const Ghost = meta.story({ args: { variant: "ghost" } })
 
-export const Link = meta.story({ args: { variant: 'link' } })
+export const Link = meta.story({ args: { variant: "link" } })
 
 // Sizes that beat uses
 
-export const Small = meta.story({ args: { size: 'sm' } })
+export const Small = meta.story({ args: { size: "sm" } })
 
-export const Large = meta.story({ args: { size: 'lg' } })
+export const Large = meta.story({ args: { size: "lg" } })
 
 export const Icon = meta.story({
   args: {
-    size: 'icon',
-    variant: 'outline',
-    'aria-label': 'Refresh',
+    size: "icon",
+    variant: "outline",
+    "aria-label": "Refresh",
     children: <RefreshCw aria-hidden="true" />,
   },
 })
 
 export const IconExtraSmall = meta.story({
-  name: 'Icon XS',
+  name: "Icon XS",
   args: {
-    size: 'icon-xs',
-    variant: 'ghost',
-    'aria-label': 'Add',
+    size: "icon-xs",
+    variant: "ghost",
+    "aria-label": "Add",
     children: <Plus aria-hidden="true" />,
   },
 })
@@ -81,12 +97,15 @@ export const WithIcon = meta.story({
 // without it, the outline's border loses to border-transparent.
 export const AsLink = meta.story({
   render: () => (
-    <a href="https://ui.shadcn.com" className={cn(buttonVariants({ variant: 'outline' }))}>
+    <a
+      href="https://ui.shadcn.com"
+      className={cn(buttonVariants({ variant: "outline" }))}
+    >
       Open shadcn
     </a>
   ),
   play: async ({ canvas }) => {
-    const link = canvas.getByRole('link', { name: 'Open shadcn' })
-    await expect(link).toHaveAttribute('href', 'https://ui.shadcn.com')
+    const link = canvas.getByRole("link", { name: "Open shadcn" })
+    await expect(link).toHaveAttribute("href", "https://ui.shadcn.com")
   },
 })

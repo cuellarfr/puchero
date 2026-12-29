@@ -1,13 +1,70 @@
-import { definePreview } from '@storybook/react-vite'
-import addonA11y from '@storybook/addon-a11y'
-import addonDocs from '@storybook/addon-docs'
-import addonThemes from '@storybook/addon-themes'
+import * as React from "react"
+import { definePreview, type ReactRenderer } from "@storybook/react-vite"
+import addonA11y from "@storybook/addon-a11y"
+import addonDocs from "@storybook/addon-docs"
+import {
+  DocsContainer,
+  type DocsContainerProps,
+} from "@storybook/addon-docs/blocks"
+import addonThemes, { withThemeByDataAttribute } from "@storybook/addon-themes"
+import { GLOBALS_UPDATED } from "storybook/internal/core-events"
+import { themes } from "storybook/theming"
 
-// The project's own CSS: Tailwind, shadcn's theme variables and the Inter font.
-import '../src/index.css'
+// The project's CSS: Tailwind, theme.css and the Inter font.
+import "../src/styles/tailwind.css"
+
+type ThemeName = "light" | "dark"
+
+function applyTheme(theme: ThemeName) {
+  document.documentElement.setAttribute("data-theme", theme)
+}
+
+// The toolbar switch only reaches stories. This wrapper makes the docs pages
+// follow it too: it reads the selected theme, listens for changes, sets
+// data-theme on <html> and gives Storybook's own docs styling the matching
+// light or dark look.
+function ThemedDocsContainer(
+  props: React.PropsWithChildren<DocsContainerProps>
+) {
+  const { context } = props
+  const [theme, setTheme] = React.useState<ThemeName>(() => {
+    // The store isn't in Storybook's public types, so it's read defensively.
+    const store = (
+      context as unknown as {
+        store?: { userGlobals?: { globals?: { theme?: string } } }
+      }
+    ).store
+    return store?.userGlobals?.globals?.theme === "dark" ? "dark" : "light"
+  })
+
+  React.useEffect(() => {
+    const onGlobals = ({ globals }: { globals: { theme?: string } }) =>
+      setTheme(globals.theme === "dark" ? "dark" : "light")
+    context.channel.on(GLOBALS_UPDATED, onGlobals)
+    return () => context.channel.off(GLOBALS_UPDATED, onGlobals)
+  }, [context.channel])
+
+  React.useEffect(() => applyTheme(theme), [theme])
+
+  return (
+    <DocsContainer
+      {...props}
+      theme={theme === "dark" ? themes.dark : themes.light}
+    />
+  )
+}
 
 export default definePreview({
   addons: [addonA11y(), addonDocs(), addonThemes()],
+  decorators: [
+    // Adds a light/dark switch to the toolbar. It sets data-theme on <html>,
+    // the same marker beat uses and theme.css listens for.
+    withThemeByDataAttribute<ReactRenderer>({
+      themes: { light: "light", dark: "dark" },
+      defaultTheme: "light",
+      attributeName: "data-theme",
+    }),
+  ],
   parameters: {
     controls: {
       matchers: {
@@ -15,10 +72,13 @@ export default definePreview({
         date: /Date$/i,
       },
     },
+    docs: {
+      container: ThemedDocsContainer,
+    },
     // 'error' makes any accessibility violation fail the story's test,
     // in Storybook and in `npx vitest run --project=storybook`.
     a11y: {
-      test: 'error',
+      test: "error",
     },
   },
 })

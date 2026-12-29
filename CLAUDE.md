@@ -9,6 +9,11 @@ Carlos's personal design system, built from public shadcn (MIT).
   employer's project or any other design system on this computer.
 - Every component has a story, a usage note and passing accessibility tests.
 - Use Lucide for icons and Tailwind's own text size names.
+- Every value lives in `src/styles/theme.css`, as plain CSS with no Tailwind
+  syntax and no `prefers-color-scheme` rule. `src/styles/tailwind.css` maps
+  each variable to Tailwind; add a line there for every new variable.
+- Docs samples read the live variables (`src/docs/blocks.tsx`); never type a
+  value into a docs page.
 - For a link that looks like a button, use `cn(buttonVariants(...))` on a plain
   `<a>`, never `<Button render={<a />}>`.
 

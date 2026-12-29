@@ -1,0 +1,30 @@
+import { Meta } from "@storybook/addon-docs/blocks"
+import { FontSample, TypeScale } from "./blocks"
+
+<Meta title="Foundations/Type" />
+
+# Type
+
+## Typefaces
+
+`theme.css` names the fonts in `--font-sans` and `--font-heading`. Each project
+loads the font files itself; here `tailwind.css` imports Inter from
+`@fontsource-variable/inter`.
+
+<FontSample variable="font-sans" label="Text" />
+<FontSample variable="font-heading" label="Headings" />
+
+Use `font-sans` and `font-heading` in Tailwind, or `var(--font-sans)` in
+plain CSS.
+
+## Sizes
+
+These are Tailwind's own size names. To change a size, change what the name
+means (for example `--text-sm`) rather than inventing a new one: the `cn`
+helper treats an unknown `text-something` as a color and can drop one of two
+classes. The sizes below are measured from the page.
+
+<TypeScale />
+
+Mira is compact: most component text is `text-xs`, and buttons use
+`text-xs/relaxed`.

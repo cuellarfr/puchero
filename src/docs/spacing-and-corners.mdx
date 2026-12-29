@@ -1,0 +1,25 @@
+import { Meta } from "@storybook/addon-docs/blocks"
+import { RadiusScale, SpacingScale } from "./blocks"
+
+<Meta title="Foundations/Spacing and corners" />
+
+# Spacing and corners
+
+## Spacing
+
+`--spacing` is Tailwind's unit. Every spacing class multiplies it: `p-4` is
+4 × `--spacing`, `h-7` is 7 × `--spacing`. Changing it makes every gap,
+padding and height tighter or looser at once. The widths below are measured
+from the page.
+
+<SpacingScale />
+
+In plain CSS, use `calc(var(--spacing) * 4)`.
+
+## Corners
+
+`--radius` is the base corner, used by `rounded-lg`. The smaller and larger
+ones follow from it, from 0.6× for `rounded-sm` to 2.6× for `rounded-4xl`.
+Buttons use `rounded-md`.
+
+<RadiusScale />

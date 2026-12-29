@@ -8,10 +8,33 @@ Carlos Cuellar's personal design system, built from public
 - **Vite** serves and bundles the code. **React** and **TypeScript** for the components.
 - **shadcn**, Mira style (`base-mira` in `components.json`), on
   [Base UI](https://base-ui.com), with Lucide icons, the Inter font and neutral colors.
-- **Tailwind 4** for styles. The theme variables are in `src/index.css` for now.
+- **Tailwind 4** for styles, reading the theme through `src/styles/tailwind.css`.
 - **Storybook 11** shows each component and its docs. Its Vitest addon runs each
   story as a test in a headless Chromium, with accessibility checks (axe) that
   fail the test on any violation.
+
+## Theme
+
+`src/styles/theme.css` holds every variable (color, fonts, corners, spacing)
+as plain CSS, with no Tailwind syntax, so any site can load it:
+
+- Light values are on `:root`. Dark values apply with `data-theme="dark"` or
+  `class="dark"` on `<html>`. There's no `prefers-color-scheme` rule: each
+  project sets the marker itself.
+- `src/styles/tailwind.css` imports the theme and turns each variable into
+  Tailwind classes (`--page` → `bg-page`). React projects import this file.
+- `theme-check.html` loads only `theme.css`. Open it straight from the folder
+  to check the theme on its own, in light and both dark markers.
+
+Values are shadcn's neutral defaults until step 4. `--page`, `--success` and
+`--link` are placeholders from Tailwind's palette.
+
+## Docs
+
+Storybook has an Introduction and pages for Color, Type, Spacing and corners,
+and Icons (`src/docs/*.mdx`). Their samples use the live variables and read
+their values from the page, so they follow `theme.css`. The toolbar switch sets
+`data-theme` on stories and docs pages alike.
 
 ## Commands
 
@@ -55,3 +78,5 @@ as `Button` does itself.
   `clsx` + `tailwind-merge`. `src/lib/utils.ts` re-exports it.
 - Storybook's `main.ts` and `preview.tsx` use the newer `defineMain` and
   `definePreview` format, and stories use `preview.meta()` and `meta.story()`.
+- The sidebar order is `storySorts` in `main.ts`. Storybook 11 ignores the
+  older `storySort` in `preview.tsx`.
