@@ -67,21 +67,21 @@ Always name a version tag, so every project knows which puchero it has:
 
 ```sh
 # pilota, or another React app with shadcn: Tailwind setup and theme first
-npx shadcn@latest add cuellarfr/puchero/tailwind#v0.4.0
+npx shadcn@latest add cuellarfr/puchero/tailwind#v0.5.0
 
 # then the components it uses; each one brings the others it needs
-npx shadcn@latest add cuellarfr/puchero/button#v0.4.0 cuellarfr/puchero/sidebar#v0.4.0
+npx shadcn@latest add cuellarfr/puchero/button#v0.5.0 cuellarfr/puchero/sidebar#v0.5.0
 
 # the theme alone, for projects without React
-npx shadcn@latest add cuellarfr/puchero/theme-fideo#v0.4.0   # → src/theme.css
-npx shadcn@latest add cuellarfr/puchero/theme-blog#v0.4.0    # → assets/css/theme.css
+npx shadcn@latest add cuellarfr/puchero/theme-fideo#v0.5.0   # → src/theme.css
+npx shadcn@latest add cuellarfr/puchero/theme-blog#v0.5.0    # → assets/css/theme.css
 ```
 
 To update, look at the difference first, then overwrite:
 
 ```sh
-npx shadcn@latest add cuellarfr/puchero/button#v0.4.0 --diff
-npx shadcn@latest add cuellarfr/puchero/button#v0.4.0 --overwrite
+npx shadcn@latest add cuellarfr/puchero/button#v0.5.0 --diff
+npx shadcn@latest add cuellarfr/puchero/button#v0.5.0 --overwrite
 ```
 
 Don't edit installed files in a project: change them here, release, and
