@@ -35,7 +35,13 @@ function useCssVar(name: string) {
 
 /* One computed style property of an element, e.g. its font size in px.
    Pass the element from useState's setter used as a ref. */
-type Measured = "fontSize" | "lineHeight" | "width" | "borderTopLeftRadius"
+type Measured =
+  | "fontSize"
+  | "fontWeight"
+  | "lineHeight"
+  | "width"
+  | "columnGap"
+  | "borderTopLeftRadius"
 
 function useComputedOf(element: HTMLElement | null, property: Measured) {
   return React.useSyncExternalStore(
@@ -51,6 +57,25 @@ function useComputed<T extends HTMLElement>(property: Measured) {
 }
 
 const mono = "font-mono text-xs text-muted-foreground"
+
+/* One line of a <dl>: a part's name and its measured value. */
+export function Measurement({
+  label,
+  of,
+  property,
+}: {
+  label: string
+  of: HTMLElement | null
+  property: Measured
+}) {
+  const value = useComputedOf(of, property)
+  return (
+    <>
+      <dt>{label}</dt>
+      <dd className={mono}>{value}</dd>
+    </>
+  )
+}
 
 /* Colors */
 

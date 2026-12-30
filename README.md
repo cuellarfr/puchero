@@ -34,8 +34,8 @@ and page title in the top bar, in Tailwind's size names with larger values. The 
 
 ## Docs
 
-Storybook has an Introduction and pages for Color, Type, Spacing and corners,
-and Icons (`src/docs/*.mdx`). Their samples use the live variables and read
+Storybook has an Introduction and pages for Brand, Color, Type, Spacing and
+corners, and Icons (`src/docs/*.mdx`). Their samples use the live variables and read
 their values from the page, so they follow `theme.css`. The toolbar switch sets
 `data-theme` on stories and docs pages alike.
 

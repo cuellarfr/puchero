@@ -1,0 +1,72 @@
+import { Meta } from "@storybook/addon-docs/blocks"
+import { LogoParts, Logos, LogosInBothThemes, Marks } from "./logos"
+
+<Meta title="Foundations/Brand" />
+
+# Brand
+
+puchero, pilota, fideo and cuellar.fr have logos with the same two parts: a
+drawing in an ink circle, and the name beside it. The circle and the lettering
+show that they belong together, and the drawing tells them apart.
+
+<Logos />
+
+- **puchero** is a cooking pot, which is what the word means in Spanish. The
+  drawing is `CookingPot` from Lucide.
+- **pilota** is a circle with eight soft waves, drawn for the app.
+- **fideo** is a noodle, which is what the word means in Spanish. The drawing is
+  `LineSquiggle` from Lucide.
+- **cuellar.fr** is a pair of glasses, for a personal site. The drawing is
+  `Glasses` from Lucide.
+
+## The parts
+
+<LogoParts />
+
+- **The circle** is ink, with the drawing in the color of the page.
+- **The drawing** is an outline in one weight, with no fill, like the icons.
+- **The name** is in Newsreader at its heaviest, always in lowercase. It's the
+  only text this heavy.
+
+## In light and dark
+
+The two colors change places, so the circle always stands out from the page.
+Use `bg-foreground` for the circle and `text-background` for the drawing, and
+it happens by itself.
+
+<LogosInBothThemes />
+
+There's no orange. It marks what's current, and a logo is always there.
+
+## The mark alone
+
+Use the circle without the name where there's no room for both, such as a
+browser tab. Everywhere else, keep them together.
+
+<Marks />
+
+At the size of a browser tab, draw the lines a little thicker, or they fade.
+
+## How to use it
+
+- **Put it once on each page,** at the top of the sidebar, above the sign-in
+  form, or in a site's header.
+- **Leave space around it,** at least half the width of the circle.
+- **Keep it as it is.** Don't add a color, a line or a shadow, and don't set
+  the name in another font.
+- **In a sentence, write the name as plain text,** in lowercase: puchero,
+  pilota, fideo, cuellar.fr.
+
+## A new logo
+
+1. Pick one simple thing the name makes people think of.
+2. Find it in [Lucide](https://lucide.dev), or draw it on a 24 × 24 grid with
+   2px lines and round corners.
+3. Put it in the circle, and check that people can still tell what it is.
+4. Compare it with the others side by side. If it looks bigger or smaller,
+   change the drawing by a pixel or two, not the circle.
+
+## Accessibility
+
+- With the name beside it, the mark is decoration: add `aria-hidden="true"`.
+- On its own, give it a name: `role="img"` and an `aria-label`.

@@ -21,3 +21,8 @@
   background: var(--muted);
   color: var(--foreground);
 }
+
+/* Tailwind takes the numbers off lists, and Storybook only brings back dots. */
+.sbdocs-content ol:not(.sb-story *, .sb-unstyled *) {
+  list-style: decimal;
+}
