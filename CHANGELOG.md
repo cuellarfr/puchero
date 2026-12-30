@@ -1,5 +1,15 @@
 # puchero
 
+## 0.4.0
+
+### Minor Changes
+
+- 40fb72a: Four components from shadcn: `toggle`, `toggle-group`, `button-group` and `navigation-menu`.
+- 3e6ecec: Five components from shadcn: `breadcrumb`, `pagination`, `accordion`, `avatar` and `drawer`.
+- 03481aa: Five components: `badge` and `dropdown-menu` from shadcn, and puchero's own `filter-chip`, `detail-list` and `status-dot`.
+- d4699ad: Seven form elements from shadcn: `checkbox`, `radio-group`, `switch`, `textarea`, `input-group`, `combobox` and `slider`.
+- 4da77fc: Five components from shadcn: `dialog`, `alert-dialog`, `popover`, `calendar` (which brings React DayPicker) and `sonner`, for toasts.
+
 ## 0.3.1
 
 ### Patch Changes

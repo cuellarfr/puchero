@@ -56,10 +56,6 @@ npm run release                      # turn those into a version and changelog
 The first time you run the tests on a new computer, Playwright may need its
 browser: `npx playwright install chromium`.
 
-Right after `npx shadcn add` brings in a new dependency, the first test run can
-fail with "Vitest failed to find the runner" and no tests run: Vite re-bundles
-the new dependency mid-run. Run the tests again.
-
 ## Installing in a project
 
 puchero is a shadcn registry: `registry.json` lists what other projects can
@@ -71,21 +67,21 @@ Always name a version tag, so every project knows which puchero it has:
 
 ```sh
 # beat, or another React app with shadcn: Tailwind setup and theme first
-npx shadcn@latest add cuellarfr/puchero/tailwind#v0.3.1
+npx shadcn@latest add cuellarfr/puchero/tailwind#v0.4.0
 
 # then the components it uses; each one brings the others it needs
-npx shadcn@latest add cuellarfr/puchero/button#v0.3.1 cuellarfr/puchero/sidebar#v0.3.1
+npx shadcn@latest add cuellarfr/puchero/button#v0.4.0 cuellarfr/puchero/sidebar#v0.4.0
 
 # the theme alone, for projects without React
-npx shadcn@latest add cuellarfr/puchero/theme-fideo#v0.3.1   # → src/theme.css
-npx shadcn@latest add cuellarfr/puchero/theme-blog#v0.3.1    # → assets/css/theme.css
+npx shadcn@latest add cuellarfr/puchero/theme-fideo#v0.4.0   # → src/theme.css
+npx shadcn@latest add cuellarfr/puchero/theme-blog#v0.4.0    # → assets/css/theme.css
 ```
 
 To update, look at the difference first, then overwrite:
 
 ```sh
-npx shadcn@latest add cuellarfr/puchero/button#v0.3.1 --diff
-npx shadcn@latest add cuellarfr/puchero/button#v0.3.1 --overwrite
+npx shadcn@latest add cuellarfr/puchero/button#v0.4.0 --diff
+npx shadcn@latest add cuellarfr/puchero/button#v0.4.0 --overwrite
 ```
 
 Don't edit installed files in a project: change them here, release, and
