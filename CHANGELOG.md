@@ -6,7 +6,7 @@
 
 - Ink and paper colors from Flexoki, and one 2px corner. Orange (`--marker`) now marks only what's current, and links are ink with an underline (`--link-underline`). `--input` is a real grey for field borders, so don't use it as a fill.
 - Source Sans for text and Source Serif for titles, in place of Inter, and larger sizes under the same names: `text-xs` is 15px, not 13px. Text takes more room, so look at your screens before updating. New `--reading-size`, `--reading-leading` and `--reading-measure` for articles.
-- Fewer boxes. A plain `Card` has no background, outline or side padding, so layouts change: use `<Card variant="box">` where you need the box, and more space between plain cards. Alerts have a line above and below, the current tab and menu item are semibold with an orange line, and nothing has a shadow.
+- Fewer boxes. A plain `Card` has no background, outline or side padding, so layouts change: use `<Card variant="box">` where you need the box, and more space between plain cards. Alerts have a line above and below, the current tab and menu item are semibold with an orange line, and nothing has a shadow. The sidebar's button has a menu icon and goes inside the menu, so move it there and keep one in the page header for phones.
 - Three components of puchero's own: `table-bar`, `stat-strip` and `margin-note`. Tables have an ink line under quieter headings and line up with their title. Chart axis labels follow the theme in dark, and charts show a focus outline.
 
   Upgrading: larger text and plain cards change layouts, so look at every screen before you update a project. Look at each component with `--diff` before `--overwrite`.

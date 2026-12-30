@@ -36,11 +36,11 @@ const meta = preview.meta({
 
 - Wrap the page in \`SidebarProvider\`, put the menu in \`Sidebar\` and the page in \`SidebarInset\`. \`SidebarInset\` is the page's \`<main>\`: don't add another inside it.
 - \`collapsible="icon"\` folds it to a strip of icons; give each \`SidebarMenuButton\` a \`tooltip\` so the names still show.
-- \`SidebarTrigger\` folds and unfolds it, and so does ⌘B or Ctrl+B. The state is kept in a cookie.
-- Below 768px wide it becomes a sheet that the trigger opens.
+- \`SidebarTrigger\` folds and unfolds it, and so does ⌘B or Ctrl+B. The state is kept in a cookie. Put it first in \`SidebarHeader\`: when the menu folds, hide the mark and the name, and keep the button.
+- Below 768px wide it becomes a sheet, so put a second \`SidebarTrigger\` with \`md:hidden\` in the page header to open it.
 - Name the menu for screen readers: \`role="navigation"\` and \`aria-label\` on \`SidebarContent\`.
 - The app's name and the page title are sans: \`text-lg font-semibold\`. To line them up, give \`SidebarHeader\` the page header's height, as in the example.
-- Put a mark beside the name: a 16px Lucide icon in a 24px ink square, one per app. It stays when the menu folds, and it's \`aria-hidden\` because the name is next to it.
+- Put a mark beside the name: a 16px Lucide icon in a 24px ink square, one per app. It's \`aria-hidden\` because the name is next to it.
 - Use \`isActive\` on the current page's button; for links, use \`render={<a href="…" />}\`.`,
       },
       story: { inline: false, height: "420px" },
@@ -61,10 +61,11 @@ function Example({ defaultOpen = true }: { defaultOpen?: boolean }) {
         {/* As tall as the page header, so the name and the title line up. */}
         <SidebarHeader className="h-12 justify-center border-b border-transparent">
           <div className="flex items-center gap-2 px-1">
-            {/* The app's mark. It stays when the menu folds. */}
+            <SidebarTrigger />
+            {/* The app's mark. Folded, only the menu button fits. */}
             <span
               aria-hidden="true"
-              className="flex size-6 shrink-0 items-center justify-center rounded-md bg-foreground text-background"
+              className="flex size-6 shrink-0 items-center justify-center rounded-md bg-foreground text-background group-data-[collapsible=icon]:hidden"
             >
               <Activity className="size-4" />
             </span>
@@ -107,7 +108,8 @@ function Example({ defaultOpen = true }: { defaultOpen?: boolean }) {
       </Sidebar>
       <SidebarInset>
         <header className="flex h-12 items-center gap-2 border-b px-4">
-          <SidebarTrigger />
+          {/* On a phone the menu is closed, so the page needs a button too. */}
+          <SidebarTrigger className="md:hidden" />
           <h1 className="text-lg font-semibold">Overview</h1>
         </header>
         <div className="p-4 text-xs text-muted-foreground">
@@ -162,5 +164,16 @@ export const OnPhone = meta.story({
     // It slides in, so wait until the menu is fully shown.
     const link = within(sheet).getByRole("link", { name: "Pages" })
     await waitFor(() => expect(link).toBeVisible())
+    // The button inside the menu closes it.
+    await userEvent.click(
+      within(sheet).getByRole("button", { name: "Toggle Sidebar" })
+    )
+    await waitFor(() =>
+      expect(body.queryByRole("dialog")).not.toBeInTheDocument()
+    )
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Toggle Sidebar" })
+    )
+    await body.findByRole("dialog")
   },
 })

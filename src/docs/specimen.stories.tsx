@@ -57,7 +57,6 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { MarginNote } from "@/components/ui/margin-note"
-import { Separator } from "@/components/ui/separator"
 import {
   Sidebar,
   SidebarContent,
@@ -94,7 +93,7 @@ const meta = preview.meta({
     layout: "fullscreen",
     docs: {
       description: {
-        component: `Every component on one screen, laid out like beat's overview. Use it to judge a change to the theme: switch light and dark, and compare it with the screenshot from before the change.`,
+        component: `The components on one screen, laid out like beat's overview. Use it to judge a change to the theme: switch light and dark, and compare it with the screenshot from before the change.`,
       },
     },
   },
@@ -161,10 +160,11 @@ function Specimen() {
         {/* As tall as the page header, so the name and the title line up. */}
         <SidebarHeader className="h-12 justify-center border-b border-transparent">
           <div className="flex items-center gap-2 px-1">
-            {/* The app's mark. It stays when the menu folds. */}
+            <SidebarTrigger />
+            {/* The app's mark. Folded, only the menu button fits. */}
             <span
               aria-hidden="true"
-              className="flex size-6 shrink-0 items-center justify-center rounded-md bg-foreground text-background"
+              className="flex size-6 shrink-0 items-center justify-center rounded-md bg-foreground text-background group-data-[collapsible=icon]:hidden"
             >
               <CookingPot className="size-4" />
             </span>
@@ -208,11 +208,8 @@ function Specimen() {
 
       <SidebarInset className="bg-page">
         <header className="flex min-h-12 flex-wrap items-center gap-2 border-b bg-background px-4 py-1.5 md:px-7">
-          <SidebarTrigger />
-          <Separator
-            orientation="vertical"
-            className="h-4 data-vertical:self-center"
-          />
+          {/* On a phone the menu is closed, so the page needs a button too. */}
+          <SidebarTrigger className="md:hidden" />
           <h1 className="text-lg font-semibold">Overview</h1>
           <div className="ml-auto flex items-center gap-2">
             <Select items={PERIODS} defaultValue="7d">
