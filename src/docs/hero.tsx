@@ -5,7 +5,7 @@ import { Unstyled } from "@storybook/addon-docs/blocks"
 import { Pause, Play } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
-import { Logo, type App } from "../templates/logo"
+import { Logo, Mark, type App } from "../templates/logo"
 
 const APPS: App[] = ["puchero", "pilota", "fideo", "cuellar.fr"]
 // Enough lines for a screen 4000px wide. Narrower ones hide the rest.
@@ -67,5 +67,18 @@ export function Hero() {
         </Button>
       </div>
     </Unstyled>
+  )
+}
+
+/* The pot before the Introduction's title, which makes the two a large logo:
+   the circle grows as much as the name does. */
+export function TitleMark() {
+  return (
+    <span
+      aria-hidden="true"
+      className="title-mark mr-1 inline-block [zoom:1.55] align-middle"
+    >
+      <Mark app="puchero" />
+    </span>
   )
 }

@@ -60,6 +60,7 @@ npx tsc -b                           # type check
 npx shadcn@latest add <component>    # add a component from public shadcn
 npm run registry                     # rewrite registry.json after adding one
 npm run design                       # rewrite DESIGN.md's values after changing the theme
+npm run icons                        # refresh the Icons page's search words after updating Lucide
 npx changeset                        # describe a change, for the next version
 npm run release                      # turn those into a version and changelog
 ```

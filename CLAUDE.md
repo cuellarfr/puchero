@@ -52,6 +52,7 @@ npm run storybook                    # Storybook at http://localhost:6006
 npm test                             # registry and DESIGN.md checks, then every story, light and dark, with a11y
 npm run registry                     # rewrite registry.json
 npm run design                       # rewrite DESIGN.md's values
+npm run icons                        # refresh the icon search words, after updating lucide-react
 npx tsc -b                           # type check
 npm run lint                         # ESLint
 ```

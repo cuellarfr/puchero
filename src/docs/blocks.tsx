@@ -334,33 +334,6 @@ export function Corners() {
   )
 }
 
-/* Icons */
-
-export function IconGrid({
-  icons,
-}: {
-  icons: {
-    name: string
-    Icon: React.ComponentType<{ className?: string; "aria-hidden"?: boolean }>
-  }[]
-}) {
-  return (
-    <Unstyled>
-      <div className="my-4 grid grid-cols-3 gap-3 sm:grid-cols-6">
-        {icons.map(({ name, Icon }) => (
-          <div
-            key={name}
-            className="flex flex-col items-center gap-2 rounded-lg border border-border bg-background p-3 text-foreground"
-          >
-            <Icon className="size-4" aria-hidden />
-            <code className={mono}>{name}</code>
-          </div>
-        ))}
-      </div>
-    </Unstyled>
-  )
-}
-
 /* A framed area for live examples, in the theme's own colors.
    Each block is wrapped in Storybook's Unstyled, so its docs typography
    doesn't override the theme's sizes. */

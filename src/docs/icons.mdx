@@ -1,20 +1,8 @@
 import { Meta } from "@storybook/addon-docs/blocks"
-import {
-  ArrowDown,
-  ArrowRight,
-  ArrowUp,
-  ChevronsUpDown,
-  Globe,
-  Plus,
-  RefreshCw,
-  Search,
-  Settings,
-  User,
-  X,
-  Eye,
-} from "lucide-react"
+import { ArrowRight, Plus, RefreshCw } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { Example, IconGrid } from "./blocks"
+import { Example } from "./blocks"
+import { IconSearch } from "./icon-search"
 
 <Meta title="Foundations/Icons" />
 
@@ -27,22 +15,12 @@ puchero uses [Lucide](https://lucide.dev) (`lucide-react`), set in
 import { RefreshCw } from "lucide-react"
 ```
 
-<IconGrid
-  icons={[
-    { name: "ArrowUp", Icon: ArrowUp },
-    { name: "ArrowDown", Icon: ArrowDown },
-    { name: "ChevronsUpDown", Icon: ChevronsUpDown },
-    { name: "ArrowRight", Icon: ArrowRight },
-    { name: "Plus", Icon: Plus },
-    { name: "X", Icon: X },
-    { name: "RefreshCw", Icon: RefreshCw },
-    { name: "Search", Icon: Search },
-    { name: "Settings", Icon: Settings },
-    { name: "User", Icon: User },
-    { name: "Globe", Icon: Globe },
-    { name: "Eye", Icon: Eye },
-  ]}
-/>
+## Find an icon
+
+Search by name or by meaning: "delete" finds `Trash`. Press an icon to copy its
+import line.
+
+<IconSearch />
 
 ## Size and color
 

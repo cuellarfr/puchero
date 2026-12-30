@@ -7,6 +7,15 @@
   font-weight: 700;
 }
 
+/* With the pot before it, the Introduction's title is the logo. */
+.sbdocs-content h1:has(.title-mark) {
+  font-weight: 800;
+}
+/* Storybook hides the icons in a title, for its link icon that shows on hover. */
+.sbdocs-content .title-mark svg {
+  visibility: visible;
+}
+
 .sbdocs-content a:not(.sb-story *, .sb-unstyled *) {
   color: var(--link);
   text-decoration: underline 1px var(--link-underline);

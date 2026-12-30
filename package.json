@@ -15,6 +15,7 @@
     "test": "node scripts/registry.mjs --check && node scripts/design.mjs --check && vitest run",
     "registry": "node scripts/registry.mjs",
     "design": "node scripts/design.mjs",
+    "icons": "node scripts/icon-words.mjs",
     "release": "changeset version && node scripts/registry.mjs"
   },
   "dependencies": {

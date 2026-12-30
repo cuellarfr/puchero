@@ -3,6 +3,7 @@ import * as React from "react"
 import { Markdown, Unstyled } from "@storybook/addon-docs/blocks"
 
 import { Button, buttonVariants } from "@/components/ui/button"
+import { copy } from "./copy"
 import { cn } from "cn"
 
 import changelog from "../../CHANGELOG.md?raw"
@@ -12,28 +13,6 @@ import { version } from "../../package.json"
 /* Markdown with VERSION replaced by the latest released version. */
 export function WithVersion({ children }: { children: string }) {
   return <Markdown>{children.replaceAll("VERSION", `v${version}`)}</Markdown>
-}
-
-/* Copies text, and says whether it worked. Some browsers refuse the clipboard
-   to a page inside another one, as Storybook's are. The older way, copying a
-   selected field, still works there. */
-async function copy(text: string) {
-  try {
-    await navigator.clipboard.writeText(text)
-    return true
-  } catch {
-    const focused = document.activeElement
-    const field = document.createElement("textarea")
-    field.value = text
-    field.style.position = "fixed"
-    field.style.opacity = "0"
-    document.body.append(field)
-    field.select()
-    const copied = document.execCommand("copy")
-    field.remove()
-    if (focused instanceof HTMLElement) focused.focus({ preventScroll: true })
-    return copied
-  }
 }
 
 /* Opens DESIGN.md on its own, or copies it. */
