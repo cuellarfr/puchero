@@ -62,7 +62,7 @@ function PopoverTitle({ className, ...props }: PopoverPrimitive.Title.Props) {
     <PopoverPrimitive.Title
       data-slot="popover-title"
       // puchero: a serif title.
-      className={cn("font-heading text-base font-semibold", className)}
+      className={cn("font-heading text-base font-bold", className)}
       {...props}
     />
   )

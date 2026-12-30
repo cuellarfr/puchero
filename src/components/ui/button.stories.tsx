@@ -50,7 +50,7 @@ const meta = preview.meta({
   },
 })
 
-// Variants that beat uses
+// Variants that pilota uses
 
 export const Default = meta.story({})
 
@@ -62,7 +62,7 @@ export const Ghost = meta.story({ args: { variant: "ghost" } })
 
 export const Link = meta.story({ args: { variant: "link" } })
 
-// Sizes that beat uses
+// Sizes that pilota uses
 
 export const Small = meta.story({ args: { size: "sm" } })
 

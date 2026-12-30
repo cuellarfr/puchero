@@ -98,6 +98,56 @@ export function ColorGroup({ swatches }: { swatches: Swatch[] }) {
   )
 }
 
+const HUES = [
+  "base",
+  "red",
+  "orange",
+  "yellow",
+  "green",
+  "cyan",
+  "blue",
+  "purple",
+  "magenta",
+]
+const STEPS = [
+  50, 100, 150, 200, 300, 400, 500, 600, 700, 800, 850, 900, 950,
+].map(String)
+
+function PaletteStep({ name, label }: { name: string; label: string }) {
+  const value = useCssVar(name)
+  return (
+    <div>
+      <div
+        className="h-10 rounded-lg border border-border"
+        style={{ background: `var(--${name})` }}
+      />
+      <div className="mt-1 text-xs font-medium">{label}</div>
+      <div className={mono}>{value}</div>
+    </div>
+  )
+}
+
+export function Palette() {
+  return (
+    <Unstyled>
+      <div className="my-4 flex flex-col gap-6 text-foreground">
+        {HUES.map((hue) => (
+          <div key={hue}>
+            <div className="mb-2 text-sm font-medium">--{hue}-*</div>
+            <div className="grid grid-cols-[repeat(auto-fill,minmax(4.25rem,1fr))] gap-x-2 gap-y-3">
+              {hue === "base" && <PaletteStep name="paper" label="--paper" />}
+              {STEPS.map((step) => (
+                <PaletteStep key={step} name={`${hue}-${step}`} label={step} />
+              ))}
+              {hue === "base" && <PaletteStep name="ink" label="--ink" />}
+            </div>
+          </div>
+        ))}
+      </div>
+    </Unstyled>
+  )
+}
+
 /* Type */
 
 export function FontSample({
@@ -111,7 +161,10 @@ export function FontSample({
   return (
     <Unstyled>
       <div className="my-4 rounded-lg border border-border bg-background p-4 text-foreground">
-        <div className="text-2xl" style={{ fontFamily: `var(--${variable})` }}>
+        <div
+          className={`text-2xl ${variable === "font-heading" ? "font-bold" : ""}`}
+          style={{ fontFamily: `var(--${variable})` }}
+        >
           {label}: The quick brown fox jumps over the lazy dog
         </div>
         <div className={mono}>

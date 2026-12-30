@@ -34,7 +34,7 @@ const meta = preview.meta({
   ],
 })
 
-// The way beat uses it: the sign-in password field.
+// The way pilota uses it: the sign-in password field.
 export const Password = meta.story({
   render: () => (
     <form onSubmit={(e) => e.preventDefault()}>

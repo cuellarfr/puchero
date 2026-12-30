@@ -86,7 +86,7 @@ function PageMenu({ defaultOpen }: { defaultOpen?: boolean }) {
   )
 }
 
-// What beat could use on a phone: the header's controls in one menu.
+// What pilota could use on a phone: the header's controls in one menu.
 export const Options = meta.story({
   render: () => <PageMenu />,
   play: async ({ canvas, canvasElement }) => {

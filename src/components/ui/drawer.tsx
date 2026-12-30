@@ -193,7 +193,7 @@ function DrawerTitle({ className, ...props }: DrawerPrimitive.Title.Props) {
       data-slot="drawer-title"
       className={cn(
         // puchero: a serif title, the same size as a sheet's.
-        "font-heading text-lg font-semibold text-foreground",
+        "font-heading text-lg font-bold text-foreground",
         className
       )}
       {...props}

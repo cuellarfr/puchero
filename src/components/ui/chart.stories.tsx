@@ -129,7 +129,7 @@ export const Lines = meta.story({
           padding={{ left: 24, right: 24 }}
         />
         <YAxis
-          width={32}
+          width={36}
           tickLine={false}
           axisLine={false}
           ticks={[0, 100, 200, 300]}
@@ -172,7 +172,7 @@ const barConfig = {
   visits: { label: "Visits", color: "var(--chart-3)" },
 } satisfies ChartConfig
 
-// The way beat uses it: one horizontal bar chart with tooltips.
+// The way pilota uses it: one horizontal bar chart with tooltips.
 export const HorizontalBar = meta.story({
   render: () => (
     <ChartContainer
@@ -215,7 +215,7 @@ export const Areas = meta.story({
           padding={{ left: 24, right: 24 }}
         />
         <YAxis
-          width={32}
+          width={36}
           tickLine={false}
           axisLine={false}
           ticks={[0, 100, 200, 300]}
@@ -260,7 +260,7 @@ export const VerticalBars = meta.story({
         <CartesianGrid vertical={false} />
         <XAxis dataKey="day" tickLine={false} axisLine={false} />
         <YAxis
-          width={32}
+          width={36}
           tickLine={false}
           axisLine={false}
           ticks={[0, 100, 200, 300]}
@@ -309,7 +309,7 @@ export const StackedBars = meta.story({
         <CartesianGrid vertical={false} />
         <XAxis dataKey="day" tickLine={false} axisLine={false} />
         <YAxis
-          width={32}
+          width={36}
           tickLine={false}
           axisLine={false}
           ticks={[0, 100, 200, 300]}

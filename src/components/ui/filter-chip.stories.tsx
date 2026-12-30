@@ -71,7 +71,7 @@ function Filters() {
   )
 }
 
-// The way beat uses it: the active filters in a row, under the page header.
+// The way pilota uses it: the active filters in a row, under the page header.
 export const Group = meta.story({
   render: () => <Filters />,
 })

@@ -20,7 +20,7 @@ const meta = preview.meta({
   },
 })
 
-// The way beat uses it: the line variant, with no panels.
+// The way pilota uses it: the line variant, with no panels.
 export const Line = meta.story({
   render: () => (
     <Tabs defaultValue="7d">

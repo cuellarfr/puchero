@@ -27,9 +27,11 @@ Carlos's personal design system, built from public shadcn (MIT).
   each variable to Tailwind; add a line there for every new variable.
 - Orange (`--marker`) marks what's current and nothing else. Links are ink
   with an underline.
-- Serif (`font-heading`) is for titles, intros and margin notes. The app's name
-  and the page title in the top bar are sans, `text-lg font-semibold`. Numbers,
-  controls and reading text are sans.
+- Newsreader bold (`font-heading font-bold`) is for titles. Everything else is
+  Inter, and so are numbers, notes and the top bar's app name and page title
+  (`text-base font-semibold`).
+- Colors: use a role first (`primary`, `success`, `blue-subtle`), and a palette
+  step (`blue-600`) only when no role fits. Palette steps don't change in dark.
 - No shadows, and no box around a section unless it needs one
   (`<Card variant="box">`).
 - Docs samples read the live variables (`src/docs/blocks.tsx`); never type a

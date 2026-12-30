@@ -42,7 +42,7 @@ function VisitDetails() {
   )
 }
 
-// The way beat uses it: one visit, from the right, made wider.
+// The way pilota uses it: one visit, from the right, made wider.
 export const Visit = meta.story({
   render: () => (
     <Sheet>

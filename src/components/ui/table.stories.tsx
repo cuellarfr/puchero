@@ -130,7 +130,7 @@ function SortableTable() {
   )
 }
 
-// Sortable headings, the way beat sorts its tables. The sorting itself is
+// Sortable headings, the way pilota sorts its tables. The sorting itself is
 // plain code in the story; the table only shows the result.
 export const Sortable = meta.story({
   render: () => <SortableTable />,

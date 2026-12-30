@@ -39,7 +39,7 @@ export function Stat({
       {...props}
     >
       <dt className="text-muted-foreground">{label}</dt>
-      <dd className="mt-0.5 font-sans text-3xl font-semibold tabular-nums">
+      <dd className="mt-0.5 font-sans text-2xl font-semibold tabular-nums">
         {value}
       </dd>
       {comparison && (

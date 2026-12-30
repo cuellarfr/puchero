@@ -93,7 +93,7 @@ const meta = preview.meta({
     layout: "fullscreen",
     docs: {
       description: {
-        component: `The components on one screen, laid out like beat's overview. Use it to judge a change to the theme: switch light and dark, and compare it with the screenshot from before the change.`,
+        component: `The components on one screen, laid out like pilota's overview. Use it to judge a change to the theme: switch light and dark, and compare it with the screenshot from before the change.`,
       },
     },
   },
@@ -168,7 +168,7 @@ function Specimen() {
             >
               <CookingPot className="size-4" />
             </span>
-            <span className="text-lg font-semibold group-data-[collapsible=icon]:hidden">
+            <span className="text-base font-semibold group-data-[collapsible=icon]:hidden">
               puchero
             </span>
           </div>
@@ -210,7 +210,7 @@ function Specimen() {
         <header className="flex min-h-12 flex-wrap items-center gap-2 border-b bg-background px-4 py-1.5 md:px-7">
           {/* On a phone the menu is closed, so the page needs a button too. */}
           <SidebarTrigger className="md:hidden" />
-          <h1 className="text-lg font-semibold">Overview</h1>
+          <h1 className="text-base font-semibold">Overview</h1>
           <div className="ml-auto flex items-center gap-2">
             <Select items={PERIODS} defaultValue="7d">
               <SelectTrigger aria-label="Period" className="w-36">
@@ -292,7 +292,7 @@ function Specimen() {
                       padding={{ left: 24, right: 24 }}
                     />
                     <YAxis
-                      width={32}
+                      width={36}
                       tickLine={false}
                       axisLine={false}
                       ticks={[0, 100, 200, 300]}

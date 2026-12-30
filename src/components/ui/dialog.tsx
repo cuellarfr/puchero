@@ -120,7 +120,7 @@ function DialogTitle({ className, ...props }: DialogPrimitive.Title.Props) {
     <DialogPrimitive.Title
       data-slot="dialog-title"
       // puchero: a serif title, the same size as a sheet's.
-      className={cn("pr-8 font-heading text-lg font-semibold", className)}
+      className={cn("pr-8 font-heading text-lg font-bold", className)}
       {...props}
     />
   )

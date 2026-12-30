@@ -59,7 +59,7 @@ function ThemedDocsContainer(
 export default definePreview({
   addons: [addonA11y(), addonDocs(), addonThemes()],
   decorators: [
-    // Tooltips need a provider around the app, as shadcn's docs ask; beat
+    // Tooltips need a provider around the app, as shadcn's docs ask; pilota
     // wraps its app in one too.
     (Story) => (
       <TooltipProvider>
@@ -67,7 +67,7 @@ export default definePreview({
       </TooltipProvider>
     ),
     // Adds a light/dark switch to the toolbar. It sets data-theme on <html>,
-    // the same marker beat uses and theme.css listens for.
+    // the same marker pilota uses and theme.css listens for.
     withThemeByDataAttribute<ReactRenderer>({
       themes: { light: "light", dark: "dark" },
       defaultTheme: "light",

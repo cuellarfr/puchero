@@ -106,7 +106,7 @@ function SheetTitle({ className, ...props }: SheetPrimitive.Title.Props) {
       data-slot="sheet-title"
       className={cn(
         // puchero: the same title as a card.
-        "font-heading text-lg font-semibold text-foreground",
+        "font-heading text-lg font-bold text-foreground",
         className
       )}
       {...props}

@@ -46,7 +46,7 @@ function CardTitle({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="card-title"
       // puchero: card titles are serif, a level above body text.
-      className={cn("font-heading text-lg font-semibold", className)}
+      className={cn("font-heading text-lg font-bold", className)}
       {...props}
     />
   )

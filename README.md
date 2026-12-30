@@ -1,13 +1,13 @@
 # puchero
 
 Carlos Cuellar's personal design system, built from public
-[shadcn/ui](https://ui.shadcn.com) (MIT). Its first user is the stats app, beat.
+[shadcn/ui](https://ui.shadcn.com) (MIT). Its first user is the stats app, pilota.
 
 ## Stack
 
 - **Vite** serves and bundles the code. **React** and **TypeScript** for the components.
 - **shadcn**, Mira style (`base-mira` in `components.json`), on
-  [Base UI](https://base-ui.com), with Lucide icons, the Source Sans 3 and Source Serif 4 fonts, and Flexoki colors.
+  [Base UI](https://base-ui.com), with Lucide icons, the Inter and Newsreader fonts, and Flexoki colors.
 - **Tailwind 4** for styles, reading the theme through `src/styles/tailwind.css`.
 - **Storybook 11** shows each component and its docs. Its Vitest addon runs each
   story as a test in a headless Chromium, with accessibility checks (axe) that
@@ -27,9 +27,9 @@ as plain CSS, with no Tailwind syntax, so any site can load it:
   to check the theme on its own, in light and both dark markers.
 
 The colors are from [Flexoki](https://stephango.com/flexoki) by Steph Ango
-(MIT). `theme.css` says what each one is for. Orange marks what's current and
+(MIT). `theme.css` starts with its full palette, then says what each role uses. Orange marks what's current and
 nothing else, and links are ink with an underline. Every corner is 2px. Titles
-are Source Serif and everything else is Source Sans, including the app's name
+are Newsreader in bold and everything else is Inter, including the app's name
 and page title in the top bar, in Tailwind's size names with larger values. The 0.25rem spacing unit is Tailwind's default.
 
 ## Docs
@@ -66,7 +66,7 @@ because the copied files are committed in the project.
 Always name a version tag, so every project knows which puchero it has:
 
 ```sh
-# beat, or another React app with shadcn: Tailwind setup and theme first
+# pilota, or another React app with shadcn: Tailwind setup and theme first
 npx shadcn@latest add cuellarfr/puchero/tailwind#v0.4.0
 
 # then the components it uses; each one brings the others it needs
@@ -145,10 +145,10 @@ a newer version from shadcn, look at it with
 | `sidebar.tsx`                                                                                      | `rounded-md` in place of sums based on `--radius-sm`                                                                                         | Every corner is the same                                                                                               |
 | `tabs.tsx`                                                                                         | The line under the current tab is `bg-marker`                                                                                                | Orange marks what's current                                                                                            |
 | `tabs.tsx`                                                                                         | No `bg-input/30` fill on the current tab in dark                                                                                             | `--input` is too dark for a fill                                                                                       |
-| `card.tsx`, `sheet.tsx`                                                                            | `CardTitle` and `SheetTitle` are `font-heading text-lg font-semibold`, not `text-sm font-medium`                                             | Titles are serif, a level above body text                                                                              |
+| `card.tsx`, `sheet.tsx`                                                                            | `CardTitle` and `SheetTitle` are `font-heading text-lg font-bold`, not `text-sm font-medium`                                                 | Titles are serif, a level above body text                                                                              |
 | `card.tsx`                                                                                         | A `variant`: `plain` (the default) has no background, outline or side padding, `box` has a line. No `overflow-hidden`                        | Few boxes; `overflow-hidden` cut off focus outlines                                                                    |
 | `alert.tsx`                                                                                        | A line above and below in place of a box. An error's description is ink                                                                      | Few boxes; only the title needs the red                                                                                |
-| `empty.tsx`                                                                                        | Serif title (`text-base font-semibold`), serif italic description, no grey square behind the icon                                            | It reads like a margin note                                                                                            |
+| `empty.tsx`                                                                                        | Serif title (`text-base font-bold`), no grey square behind the icon                                                                          | The same look as the other titles                                                                                      |
 | `tabs.tsx`                                                                                         | The current tab is `font-semibold`                                                                                                           | Easier to see without color                                                                                            |
 | `select.tsx`, `sheet.tsx`, `chart.tsx`                                                             | An ink line and no shadow on the list, the sheet and the tooltip                                                                             | Nothing has a shadow                                                                                                   |
 | `sidebar.tsx`                                                                                      | No shadow on the `floating` and `inset` variants                                                                                             | The same                                                                                                               |

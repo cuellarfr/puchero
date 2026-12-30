@@ -51,7 +51,7 @@ const UI = {
   "input-group": "A text field with an icon, a word or a button inside it.",
   label: "A label for a form control.",
   "margin-note":
-    "puchero's own: a short remark in serif italic, beside a chart or below it.",
+    "puchero's own: a short remark in grey, beside a chart or below it.",
   "navigation-menu": "A site's main links, some with a panel of more links.",
   pagination: "Links to the pages of a long list.",
   popover: "A small panel next to its button.",
@@ -88,7 +88,7 @@ const HOOKS = { "use-mobile": "Says whether the window is phone-sized." }
 // The theme goes to a fixed path in each project, because a plain CSS file
 // has no components.json alias to follow.
 const THEMES = {
-  theme: ["src/styles/theme.css", "beat and other React apps"],
+  theme: ["src/styles/theme.css", "pilota and other React apps"],
   "theme-fideo": ["src/theme.css", "Fideo"],
   "theme-blog": [
     "assets/css/theme.css",
@@ -158,8 +158,8 @@ const items = [
     dependencies: [
       "tw-animate-css",
       "shadcn",
-      "@fontsource-variable/source-sans-3",
-      "@fontsource-variable/source-serif-4",
+      "@fontsource-variable/inter",
+      "@fontsource-variable/newsreader",
     ].map(npm),
     files: [
       {

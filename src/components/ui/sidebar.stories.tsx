@@ -39,7 +39,7 @@ const meta = preview.meta({
 - \`SidebarTrigger\` folds and unfolds it, and so does ⌘B or Ctrl+B. The state is kept in a cookie. Put it first in \`SidebarHeader\`: when the menu folds, hide the mark and the name, and keep the button.
 - Below 768px wide it becomes a sheet, so put a second \`SidebarTrigger\` with \`md:hidden\` in the page header to open it.
 - Name the menu for screen readers: \`role="navigation"\` and \`aria-label\` on \`SidebarContent\`.
-- The app's name and the page title are sans: \`text-lg font-semibold\`. To line them up, give \`SidebarHeader\` the page header's height, as in the example.
+- The app's name and the page title are sans: \`text-base font-semibold\`. To line them up, give \`SidebarHeader\` the page header's height, as in the example.
 - Put a mark beside the name: a 16px Lucide icon in a 24px ink square, one per app. It's \`aria-hidden\` because the name is next to it.
 - Use \`isActive\` on the current page's button; for links, use \`render={<a href="…" />}\`.`,
       },
@@ -69,8 +69,8 @@ function Example({ defaultOpen = true }: { defaultOpen?: boolean }) {
             >
               <Activity className="size-4" />
             </span>
-            <span className="text-lg font-semibold group-data-[collapsible=icon]:hidden">
-              beat
+            <span className="text-base font-semibold group-data-[collapsible=icon]:hidden">
+              pilota
             </span>
           </div>
         </SidebarHeader>
@@ -110,7 +110,7 @@ function Example({ defaultOpen = true }: { defaultOpen?: boolean }) {
         <header className="flex h-12 items-center gap-2 border-b px-4">
           {/* On a phone the menu is closed, so the page needs a button too. */}
           <SidebarTrigger className="md:hidden" />
-          <h1 className="text-lg font-semibold">Overview</h1>
+          <h1 className="text-base font-semibold">Overview</h1>
         </header>
         <div className="p-4 text-xs text-muted-foreground">
           The page goes here.
@@ -120,7 +120,7 @@ function Example({ defaultOpen = true }: { defaultOpen?: boolean }) {
   )
 }
 
-// The way beat uses it: folds to icons, with tooltips. The test folds and
+// The way pilota uses it: folds to icons, with tooltips. The test folds and
 // unfolds it with the trigger.
 export const CollapsesToIcons = meta.story({
   render: () => <Example />,

@@ -1,5 +1,5 @@
 import { Meta } from "@storybook/addon-docs/blocks"
-import { ColorGroup } from "./blocks"
+import { ColorGroup, Palette } from "./blocks"
 
 <Meta title="Foundations/Color" />
 
@@ -17,6 +17,14 @@ with an underline, which turns orange on hover.
 
 Switch light and dark in the toolbar to see both sets.
 
+There are two layers:
+
+1. **Roles**, such as `primary`, `success` or `chart-1`, say what a color is
+   for, and change between light and dark by themselves. Use these first.
+2. **The palette**, at the end of this page, is every Flexoki color by hue and
+   step. Those stay the same in light and dark, so a palette color needs its
+   own `dark:` class next to it.
+
 ## Surfaces
 
 <ColorGroup
@@ -24,7 +32,7 @@ Switch light and dark in the toolbar to see both sets.
     { name: "background", foreground: "foreground", note: "The page itself" },
     {
       name: "page",
-      note: "Behind the cards, in beat. The same as background for now",
+      note: "Behind the cards, in pilota. The same as background for now",
     },
     { name: "card", foreground: "card-foreground" },
     {
@@ -58,8 +66,10 @@ Switch light and dark in the toolbar to see both sets.
     { name: "destructive", note: "Errors and deleting" },
     {
       name: "success",
-      note: 'The "online" dot in beat. Too light for small text in light mode',
+      note: 'The "online" dot in pilota. Too light for small text in light mode',
     },
+    { name: "warning", note: "Dots and icons, like success" },
+    { name: "info", note: "Dots and icons, like success" },
     {
       name: "link",
       note: "Text links and the link button, always underlined",
@@ -77,6 +87,26 @@ Switch light and dark in the toolbar to see both sets.
   ]}
 />
 
+## Tints
+
+A quiet background with text on it, to tell groups or states apart: tags,
+notes, calendar entries. `bg-green-subtle text-green-subtle-foreground` reads
+well in light and dark with no `dark:` class. For a state, use green for done,
+yellow for a warning, red for an error and blue for information, and say it in
+words too. There's no orange, because orange means "current".
+
+<ColorGroup
+  swatches={[
+    { name: "red-subtle", foreground: "red-subtle-foreground" },
+    { name: "yellow-subtle", foreground: "yellow-subtle-foreground" },
+    { name: "green-subtle", foreground: "green-subtle-foreground" },
+    { name: "cyan-subtle", foreground: "cyan-subtle-foreground" },
+    { name: "blue-subtle", foreground: "blue-subtle-foreground" },
+    { name: "purple-subtle", foreground: "purple-subtle-foreground" },
+    { name: "magenta-subtle", foreground: "magenta-subtle-foreground" },
+  ]}
+/>
+
 ## Lines and focus
 
 <ColorGroup
@@ -90,11 +120,13 @@ Switch light and dark in the toolbar to see both sets.
 ## Charts
 
 `chart-1` is the orange, for the main line. `chart-2` is ink, for the line
-it's compared with. The other three are blue, green and magenta. Any two of
+it's compared with. Then come blue, green, magenta, yellow, cyan and purple.
+Any two of
 `chart-1` to `chart-3` stay apart, including for color-blind readers, in light
-and dark; `chart-4` and `chart-5` stay apart from their neighbours. Use them
+and dark; `chart-4` to `chart-8` stay apart from their neighbours. Use them
 in order, and keep a series on the same color when a filter hides others. Name
-each series in a legend or label too: color alone isn't enough.
+each series in a legend or label too: color alone isn't enough. Past five
+series, a chart is usually easier to read split in two.
 
 <ColorGroup
   swatches={[
@@ -103,6 +135,9 @@ each series in a legend or label too: color alone isn't enough.
     { name: "chart-3" },
     { name: "chart-4" },
     { name: "chart-5" },
+    { name: "chart-6" },
+    { name: "chart-7" },
+    { name: "chart-8" },
   ]}
 />
 
@@ -117,3 +152,13 @@ each series in a legend or label too: color alone isn't enough.
     { name: "sidebar-ring" },
   ]}
 />
+
+## Palette
+
+All of [Flexoki](https://stephango.com/flexoki): the greys and eight hues, in
+13 steps from light to dark. `--blue-600` gives `bg-blue-600`, `text-blue-600`
+and so on, in place of Tailwind's own blue. Flexoki's main colors are step 600
+on paper and step 400 on ink. Before putting text on a color, check that the
+pair reaches 4.5:1.
+
+<Palette />

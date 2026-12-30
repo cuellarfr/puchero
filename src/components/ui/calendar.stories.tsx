@@ -78,7 +78,7 @@ export const RangeOfDays = meta.story({
   render: () => <Range />,
 })
 
-// What beat could use for its own dates: a calendar in a popover.
+// What pilota could use for its own dates: a calendar in a popover.
 export const InPopover = meta.story({
   render: () => (
     <Popover defaultOpen>

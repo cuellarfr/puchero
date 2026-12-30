@@ -60,7 +60,7 @@ function EmptyTitle({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="empty-title"
       // puchero: a serif title like the others, one size smaller.
-      className={cn("font-heading text-base font-semibold", className)}
+      className={cn("font-heading text-base font-bold", className)}
       {...props}
     />
   )
@@ -71,8 +71,7 @@ function EmptyDescription({ className, ...props }: React.ComponentProps<"p">) {
     <div
       data-slot="empty-description"
       className={cn(
-        // puchero: serif italic, like a margin note.
-        "font-heading text-sm text-muted-foreground italic [&>a]:underline [&>a]:underline-offset-4 [&>a:hover]:text-primary",
+        "text-xs text-muted-foreground [&>a]:underline [&>a]:underline-offset-4 [&>a:hover]:text-primary",
         className
       )}
       {...props}

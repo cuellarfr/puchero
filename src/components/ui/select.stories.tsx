@@ -39,7 +39,7 @@ const SITES = {
   fideo: "Fideo",
 }
 
-// The way beat uses it: the period picker, with an interaction test.
+// The way pilota uses it: the period picker, with an interaction test.
 export const Period = meta.story({
   render: () => (
     <Select items={PERIODS} defaultValue="7d">
