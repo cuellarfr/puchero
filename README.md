@@ -121,6 +121,7 @@ docs page in Storybook.
 | Step 3, round 2 | Input, Label, Field, Select, Sheet                                                    |
 | Step 3, round 3 | Table, Chart, Sidebar (with `src/hooks/use-mobile.ts`), and puchero's own Sort button |
 | Ink and paper   | puchero's own Table bar, Stat strip and Margin note                                   |
+| Step 7, round 1 | Badge, Dropdown menu, and puchero's own Filter chip, Detail list and Status dot       |
 
 Every story is tested twice, in light and dark, with the accessibility checks.
 No story is marked `a11y: { test: "todo" }`. If one ever is, its comment says
@@ -157,6 +158,9 @@ a newer version from shadcn, look at it with
 | `chart.tsx`                             | Axis labels use the class `recharts-cartesian-axis-tick-label`, the radar's use `recharts-polar-angle-axis-tick`, both with `!`              | shadcn's class name is from an older Recharts, and newer ones set a fixed grey inline, so the labels ignored the theme |
 | `chart.tsx`                             | No outline on the band behind a hovered bar                                                                                                  | Newer Recharts versions draw a fixed grey one                                                                          |
 | `chart.tsx`                             | A focus outline on the chart                                                                                                                 | It can be reached with the keyboard, but shadcn hides the outline                                                      |
+| `badge.tsx`                             | `text-xs`, a 2px corner and a 12px icon                                                                                                      | It was 10px, in a pill; every corner is the same                                                                       |
+| `badge.tsx`                             | `outline`, `destructive` and `link` changed as in `button.tsx`                                                                               | The same reasons                                                                                                       |
+| `dropdown-menu.tsx`                     | An ink line and no shadow; shortcuts in `text-xs`                                                                                            | Nothing has a shadow; 10px is too small                                                                                |
 | `button.tsx`                            | Size `xs` uses `text-xs/none` and a 12px icon, not a fixed 10px                                                                              | 10px was smaller than body text; the sort button uses `xs`                                                             |
 | `input.tsx`, `select.tsx`               | No `bg-input` fill in light or dark; the select's dark hover is `bg-muted`                                                                   | Filled fields looked disabled, and `--input` is too dark for a fill                                                    |
 | `field.tsx`                             | A field in a box uses `hover:bg-muted`, not `bg-input/40`                                                                                    | `--input` is too dark for a fill                                                                                       |

@@ -25,12 +25,18 @@ const address = (name) => `${REPO}/${name}#${tag}`
 // One line per component: its name and what it's for.
 const UI = {
   alert: "A short message in the page, plain or destructive.",
+  badge: "A one- or two-word label, such as New or Draft.",
   button:
     "Buttons in five variants and five sizes, with buttonVariants for links.",
   card: "A box that groups related content, with a title and an action.",
   chart: "Recharts charts styled by the theme's chart colors.",
+  "detail-list":
+    "puchero's own: labels and values about one thing, one pair per line.",
+  "dropdown-menu": "A list of actions or options that opens from a button.",
   empty: "What a page or panel shows when it has nothing yet.",
   field: "A form field: label, control, description and error together.",
+  "filter-chip":
+    "puchero's own: one active filter, as a button that removes it.",
   input: "A one-line text field.",
   label: "A label for a form control.",
   "margin-note":
@@ -47,6 +53,8 @@ const UI = {
   spinner: "A small turning icon while something loads.",
   "stat-strip":
     "puchero's own: key numbers in one strip, each with a label and a comparison.",
+  "status-dot":
+    "puchero's own: a small dot with a few words, such as 3 online.",
   table: "Rows and columns of data.",
   "table-bar":
     "puchero's own: the line under a table row, drawn as a bar for its number.",

@@ -2,6 +2,7 @@ import { expect, userEvent, waitFor, within } from "storybook/test"
 
 import preview from "../../../.storybook/preview"
 import { Button } from "./button"
+import { Detail, DetailList } from "./detail-list"
 import {
   Sheet,
   SheetClose,
@@ -33,14 +34,11 @@ const meta = preview.meta({
 
 function VisitDetails() {
   return (
-    <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 px-6">
-      <dt className="text-muted-foreground">Page</dt>
-      <dd>/blog/design-systems</dd>
-      <dt className="text-muted-foreground">Source</dt>
-      <dd>Newsletter</dd>
-      <dt className="text-muted-foreground">Device</dt>
-      <dd>Phone</dd>
-    </dl>
+    <DetailList className="mx-6">
+      <Detail label="Page">/blog/design-systems</Detail>
+      <Detail label="Source">Newsletter</Detail>
+      <Detail label="Device">Phone</Detail>
+    </DetailList>
   )
 }
 

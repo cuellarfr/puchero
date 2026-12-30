@@ -11,7 +11,8 @@ Carlos's personal design system, built from public shadcn (MIT).
   README. To update one from shadcn, use `npx shadcn@latest add <name> --diff`
   and carry the changes over by hand; never `--overwrite`, which would undo
   the edits. `sort-button.tsx`, `table-bar.tsx`,
-  `stat-strip.tsx` and `margin-note.tsx` are puchero's own.
+  `stat-strip.tsx`, `margin-note.tsx`, `filter-chip.tsx`, `detail-list.tsx` and
+  `status-dot.tsx` are puchero's own.
 - Test every story in light and dark. Mark a stock-color failure
   `a11y: { test: "todo" }` with a comment, to fix in the theme.
 - Never open, search or copy files, values, names or documentation from an

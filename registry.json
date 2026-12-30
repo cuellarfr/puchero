@@ -93,6 +93,23 @@
       ]
     },
     {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "A one- or two-word label, such as New or Draft.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "class-variance-authority@^0.7.1",
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/badge.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
@@ -141,6 +158,38 @@
       ]
     },
     {
+      "name": "detail-list",
+      "type": "registry:ui",
+      "title": "Detail list",
+      "description": "puchero's own: labels and values about one thing, one pair per line.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/detail-list.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "Dropdown menu",
+      "description": "A list of actions or options that opens from a button.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "cn@^0.5.2",
+        "lucide-react@^1.96.0"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/dropdown-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "empty",
       "type": "registry:ui",
       "title": "Empty",
@@ -172,6 +221,24 @@
       "files": [
         {
           "path": "src/components/ui/field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "filter-chip",
+      "type": "registry:ui",
+      "title": "Filter chip",
+      "description": "puchero's own: one active filter, as a button that removes it.",
+      "registryDependencies": [
+        "cuellarfr/puchero/button#v0.3.1"
+      ],
+      "dependencies": [
+        "lucide-react@^1.96.0"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/filter-chip.tsx",
           "type": "registry:ui"
         }
       ]
@@ -379,6 +446,21 @@
       "files": [
         {
           "path": "src/components/ui/stat-strip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "status-dot",
+      "type": "registry:ui",
+      "title": "Status dot",
+      "description": "puchero's own: a small dot with a few words, such as 3 online.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/status-dot.tsx",
           "type": "registry:ui"
         }
       ]
