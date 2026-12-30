@@ -12,8 +12,9 @@
     "preview": "vite preview",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
-    "test": "node scripts/registry.mjs --check && vitest run",
+    "test": "node scripts/registry.mjs --check && node scripts/design.mjs --check && vitest run",
     "registry": "node scripts/registry.mjs",
+    "design": "node scripts/design.mjs",
     "release": "changeset version && node scripts/registry.mjs"
   },
   "dependencies": {

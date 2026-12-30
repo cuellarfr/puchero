@@ -1,12 +1,15 @@
 import { Meta } from "@storybook/addon-docs/blocks"
 import { Button } from "@/components/ui/button"
 import { Example } from "./blocks"
+import { Hero } from "./hero"
 
-<Meta title="Introduction" />
+<Meta title="Get started/Introduction" />
+
+<Hero />
 
 # puchero
 
-puchero is Carlos Cuellar's design system. It starts from public
+**puchero** is [Carlos Cuellar](https://cuellar.fr)'s design system. It starts from public
 [shadcn/ui](https://ui.shadcn.com) (MIT) in its compact Mira style, on Base UI,
 with Lucide icons. The look is ink and paper: warm paper, dark ink, thin rules
 and few boxes, with orange only for what's current.
@@ -46,40 +49,16 @@ The theme never follows the computer's setting by itself. Each project decides
 and sets the marker, so a reader who picks light on a computer set to dark
 stays in light. Use the toolbar switch at the top of Storybook to see both.
 
-## Using the theme without React
+## Where to go next
 
-```html
-<link rel="stylesheet" href="theme.css" />
-<style>
-  body {
-    background: var(--background);
-    color: var(--foreground);
-  }
-  a {
-    color: var(--link);
-    text-decoration: underline 1px var(--link-underline);
-    text-underline-offset: 3px;
-  }
-  a:hover {
-    text-decoration: underline 2px var(--marker);
-  }
-</style>
-```
-
-`theme-check.html`, at the root of the repo, does exactly this. Open it
-straight from the folder to check the theme on its own.
-
-## Using it with Tailwind
-
-```css
-@import "./styles/tailwind.css";
-```
-
-```tsx
-<div className="bg-page p-4">
-  <p className="text-sm text-muted-foreground">…</p>
-</div>
-```
+- [Install](?path=/docs/get-started-install--docs) puts puchero in a project.
+- [DESIGN.md](?path=/docs/get-started-design-md--docs) explains the look in one
+  file, for AI tools.
+- [Changelog](?path=/docs/get-started-changelog--docs) says what changed in each
+  version.
+- [Templates](?path=/docs/templates-dashboard--docs) are whole pages to copy.
+- [GitHub](https://github.com/cuellarfr/puchero) has the code. The repo is
+  private for now, so the link only works if you have access.
 
 ## These pages
 

@@ -26,3 +26,39 @@
 .sbdocs-content ol:not(.sb-story *, .sb-unstyled *) {
   list-style: decimal;
 }
+
+/* The Introduction's ticker (src/docs/hero.tsx). It stands still for people
+   who ask their computer for less motion.
+   It's placed at the top of the whole page, not in the text's column, so it
+   reaches the edges. The page leaves room for it above the text. */
+.sbdocs-wrapper:has(.hero) {
+  --hero-height: 16rem;
+  position: relative;
+  padding-top: calc(var(--hero-height) + 3rem);
+}
+@media (min-width: 40rem) {
+  .sbdocs-wrapper:has(.hero) {
+    --hero-height: 20rem;
+  }
+}
+.hero {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--hero-height);
+}
+@keyframes hero-line {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.hero-line {
+  animation: hero-line 60s linear infinite;
+}
+.hero[data-paused] .hero-line {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-line {
+    animation-play-state: paused;
+  }
+}

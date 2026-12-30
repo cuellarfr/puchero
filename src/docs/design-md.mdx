@@ -1,0 +1,21 @@
+import { Meta } from "@storybook/addon-docs/blocks"
+import { DesignActions, DesignText } from "./files"
+
+<Meta title="Get started/DESIGN.md" />
+
+# DESIGN.md
+
+Everything about how puchero looks, in one file. Give it to an AI tool before
+asking for a new screen, so what it makes looks like the rest. It follows a
+[public format](https://github.com/google-labs-code/design.md) that several
+tools read.
+
+<DesignActions />
+
+To use it in a project, save it as `DESIGN.md` in the project's folder, and
+mention it in `CLAUDE.md` if there is one. For a chat, paste the text or give
+the address of the file.
+
+The values come from `theme.css`, so they always match it.
+
+<DesignText />

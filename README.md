@@ -34,7 +34,8 @@ Inter, including the page title in the top bar, in Tailwind's size names with la
 
 ## Docs
 
-Storybook has an Introduction and pages for Brand, Color, Type, Spacing and
+Storybook starts with an Introduction, Install, DESIGN.md and the Changelog,
+then has pages for Brand, Color, Type, Spacing and
 corners, and Icons (`src/docs/*.mdx`). Their samples use the live variables and read
 their values from the page, so they follow `theme.css`. The toolbar switch sets
 `data-theme` on stories and docs pages alike.
@@ -43,16 +44,22 @@ Templates (`src/templates/`) are whole pages to copy into a project and change:
 a dashboard, a blog post, a gallery, a sign-in page and error pages. They aren't in the
 registry, so copy the file.
 
+[DESIGN.md](DESIGN.md) explains the look in one file, for AI tools, in a
+[public format](https://github.com/google-labs-code/design.md). `npm run design`
+fills in its values from `theme.css`; the text is written by hand. It's also at
+puchero.cuellar.fr/files/DESIGN.md.
+
 ## Commands
 
 ```sh
 npm install                          # install everything
 npm run storybook                    # Storybook at http://localhost:6006
-npm test                             # registry check, then every story in light and dark
+npm test                             # registry and DESIGN.md checks, then every story in light and dark
 npx vitest run --project=storybook   # light only (storybook-dark for dark)
 npx tsc -b                           # type check
 npx shadcn@latest add <component>    # add a component from public shadcn
 npm run registry                     # rewrite registry.json after adding one
+npm run design                       # rewrite DESIGN.md's values after changing the theme
 npx changeset                        # describe a change, for the next version
 npm run release                      # turn those into a version and changelog
 ```
