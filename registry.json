@@ -77,6 +77,23 @@
       ]
     },
     {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "description": "Headings that open and close the text under them.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "cn@^0.5.2",
+        "lucide-react@^1.96.0"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/accordion.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "alert",
       "type": "registry:ui",
       "title": "Alert",
@@ -112,6 +129,22 @@
       ]
     },
     {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "A small round picture of a person, or their initials.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/avatar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "badge",
       "type": "registry:ui",
       "title": "Badge",
@@ -124,6 +157,23 @@
       "files": [
         {
           "path": "src/components/ui/badge.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "breadcrumb",
+      "type": "registry:ui",
+      "title": "Breadcrumb",
+      "description": "Links to the pages above this one.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "cn@^0.5.2",
+        "lucide-react@^1.96.0"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/breadcrumb.tsx",
           "type": "registry:ui"
         }
       ]
@@ -270,6 +320,22 @@
       ]
     },
     {
+      "name": "drawer",
+      "type": "registry:ui",
+      "title": "Drawer",
+      "description": "A panel from the edge that people can swipe away, for phones.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/drawer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "dropdown-menu",
       "type": "registry:ui",
       "title": "Dropdown menu",
@@ -403,6 +469,25 @@
       "files": [
         {
           "path": "src/components/ui/margin-note.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "description": "Links to the pages of a long list.",
+      "registryDependencies": [
+        "cuellarfr/puchero/button#v0.3.1"
+      ],
+      "dependencies": [
+        "cn@^0.5.2",
+        "lucide-react@^1.96.0"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/pagination.tsx",
           "type": "registry:ui"
         }
       ]

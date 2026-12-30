@@ -24,9 +24,12 @@ const address = (name) => `${REPO}/${name}#${tag}`
 
 // One line per component: its name and what it's for.
 const UI = {
+  accordion: "Headings that open and close the text under them.",
   alert: "A short message in the page, plain or destructive.",
   "alert-dialog": "A question to answer before something that can't be undone.",
+  avatar: "A small round picture of a person, or their initials.",
   badge: "A one- or two-word label, such as New or Draft.",
+  breadcrumb: "Links to the pages above this one.",
   button:
     "Buttons in five variants and five sizes, with buttonVariants for links.",
   calendar: "A month to pick a day or a range of days from.",
@@ -37,6 +40,7 @@ const UI = {
   "detail-list":
     "puchero's own: labels and values about one thing, one pair per line.",
   dialog: "A small window over the page, for a short task.",
+  drawer: "A panel from the edge that people can swipe away, for phones.",
   "dropdown-menu": "A list of actions or options that opens from a button.",
   empty: "What a page or panel shows when it has nothing yet.",
   field: "A form field: label, control, description and error together.",
@@ -47,6 +51,7 @@ const UI = {
   label: "A label for a form control.",
   "margin-note":
     "puchero's own: a short remark in serif italic, beside a chart or below it.",
+  pagination: "Links to the pages of a long list.",
   popover: "A small panel next to its button.",
   progress: "A progress bar, with or without its value as text.",
   "radio-group": "A few choices, all in view, to pick one from.",
