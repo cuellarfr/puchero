@@ -7,7 +7,7 @@ Carlos Cuellar's personal design system, built from public
 
 - **Vite** serves and bundles the code. **React** and **TypeScript** for the components.
 - **shadcn**, Mira style (`base-mira` in `components.json`), on
-  [Base UI](https://base-ui.com), with Lucide icons, the Inter and Newsreader fonts, and Flexoki colors.
+  [Base UI](https://base-ui.com), with Lucide icons, the Inter, Newsreader and Lilex fonts, and Flexoki colors.
 - **Tailwind 4** for styles, reading the theme through `src/styles/tailwind.css`.
 - **Storybook 11** shows each component and its docs. Its Vitest addon runs each
   story as a test in a headless Chromium, with accessibility checks (axe) that
@@ -30,7 +30,7 @@ The colors are from [Flexoki](https://stephango.com/flexoki) by Steph Ango
 (MIT). `theme.css` starts with its full palette, then says what each role uses. Orange marks what's current and
 nothing else, and links are ink with an underline. Every corner is 2px. Titles
 are Newsreader in bold, app logos are heavier still, and everything else is
-Inter, including the page title in the top bar, in Tailwind's size names with larger values. The 0.25rem spacing unit is Tailwind's default.
+Inter, including the page title in the top bar. Code is Lilex. Sizes have Tailwind's names with larger values. The 0.25rem spacing unit is Tailwind's default.
 
 ## Docs
 
@@ -164,6 +164,7 @@ a newer version from shadcn, look at it with
 | `empty.tsx`                                                                                        | Serif title (`text-base font-bold`), no grey square behind the icon                                                                          | The same look as the other titles                                                                                      |
 | `tabs.tsx`                                                                                         | The current tab is `font-semibold`                                                                                                           | Easier to see without color                                                                                            |
 | `select.tsx`, `sheet.tsx`, `chart.tsx`                                                             | No shadow: an ink line on the list and the tooltip, a thin grey one on the sheet                                                             | Nothing has a shadow                                                                                                   |
+| `chart.tsx`                                                                                        | The tooltip's numbers have no `font-mono`                                                                                                    | The mono font is only for code                                                                                         |
 | `sidebar.tsx`                                                                                      | No shadow on the `floating` and `inset` variants                                                                                             | The same                                                                                                               |
 | `sidebar.tsx`                                                                                      | `SidebarTrigger` has a 16px menu icon                                                                                                        | It sits in the menu, in line with the icons below it                                                                   |
 | `table.tsx`                                                                                        | Ink line under the headings, which are regular weight in `text-muted-foreground`; the last row keeps its line; no padding on the outer edges | The table lines up with its title                                                                                      |

@@ -1,8 +1,8 @@
 /*
  * Tailwind entry for React projects. Other sites load theme.css alone.
  *
- * theme.css is imported unlayered, so its --font-sans and --spacing win
- * over Tailwind's defaults, which live in @layer theme.
+ * theme.css is imported unlayered, so its --font-sans, --font-mono and
+ * --spacing win over Tailwind's defaults, which live in @layer theme.
  */
 @import "tailwindcss";
 @import "tw-animate-css";
@@ -11,6 +11,8 @@
 @import "@fontsource-variable/inter/opsz-italic.css";
 @import "@fontsource-variable/newsreader/opsz.css";
 @import "@fontsource-variable/newsreader/opsz-italic.css";
+@import "@fontsource-variable/lilex/wght.css";
+@import "@fontsource-variable/lilex/wght-italic.css";
 @import "./theme.css";
 
 /* dark: classes follow either marker on <html>, like theme.css */

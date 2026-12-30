@@ -22,6 +22,15 @@
     format("woff2");
 }
 
+@font-face {
+  font-family: "Lilex Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 700;
+  src: url("@fontsource-variable/lilex/files/lilex-latin-wght-normal.woff2")
+    format("woff2");
+}
+
 /*
  * "body" makes these win over the class names Storybook generates.
  *

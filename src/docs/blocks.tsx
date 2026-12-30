@@ -6,6 +6,8 @@
 import * as React from "react"
 import { Unstyled } from "@storybook/addon-docs/blocks"
 
+import { cn } from "cn"
+
 /* Tells React to read the values again when the theme marker on <html>
    changes, or when Vite reloads a CSS file during development. */
 function subscribeToTheme(onChange: () => void) {
@@ -178,19 +180,26 @@ export function Palette() {
 export function FontSample({
   variable,
   label,
+  text = `${label}: The quick brown fox jumps over the lazy dog`,
 }: {
   variable: string
   label: string
+  text?: string
 }) {
   const value = useCssVar(variable)
   return (
     <Unstyled>
       <div className="my-4 rounded-lg border border-border bg-background p-4 text-foreground">
         <div
-          className={`text-2xl ${variable === "font-heading" ? "font-bold" : ""}`}
+          className={cn(
+            "text-2xl",
+            variable === "font-heading" && "font-bold",
+            // The tighter spacing of large text would turn Lilex's joined signs off.
+            variable === "font-mono" && "text-lg"
+          )}
           style={{ fontFamily: `var(--${variable})` }}
         >
-          {label}: The quick brown fox jumps over the lazy dog
+          {text}
         </div>
         <div className={mono}>
           --{variable}: {value}

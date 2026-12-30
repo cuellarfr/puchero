@@ -7,20 +7,34 @@ import { Example, FontSample, TypeScale } from "./blocks"
 
 ## Typefaces
 
-`theme.css` names the fonts in `--font-sans` and `--font-heading`. Each project
-loads the font files itself; here `tailwind.css` imports Inter and
-Newsreader from their `@fontsource-variable` packages.
+`theme.css` names the fonts in `--font-sans`, `--font-heading` and `--font-mono`.
+Each project loads the font files itself; here `tailwind.css` imports Inter,
+Newsreader and Lilex from their `@fontsource-variable` packages.
 
 - **Newsreader** (`font-heading`, with `font-bold`) is for titles, but not for
   the page title in the top bar. An app's name in its [logo](?path=/docs/foundations-brand--docs)
   is Newsreader too, and heavier.
 - **Inter** (`font-sans`, the default) is for everything else: reading text,
   controls, labels, notes and every number.
+- **[Lilex](https://lilex.myrt.co/)** (`font-mono`) is only for code: file names,
+  commands, class names and code samples. Numbers in a table or a chart are
+  Inter, with `tabular-nums`. Tailwind gives `<code>`, `<pre>` and `<kbd>`
+  this font by itself.
 
 <FontSample variable="font-sans" label="Text" />
 <FontSample variable="font-heading" label="Headings" />
+<FontSample
+  variable="font-mono"
+  label="Code"
+  text="rows.filter((row) => row.id !== current)"
+/>
 
-Use `font-sans` and `font-heading` in Tailwind, or `var(--font-sans)` in
+Lilex draws some pairs of signs as one, such as the arrow above. The text is
+still what was typed, so it copies as `=` and `>`. To see every sign on its own,
+add `font-variant-ligatures: none`. Changing the letter spacing does it too, so
+code stays at `text-lg` or smaller.
+
+Use `font-sans`, `font-heading` and `font-mono` in Tailwind, or `var(--font-sans)` in
 plain CSS.
 
 ## Sizes

@@ -160,6 +160,7 @@ const items = [
       "shadcn",
       "@fontsource-variable/inter",
       "@fontsource-variable/newsreader",
+      "@fontsource-variable/lilex",
     ].map(npm),
     files: [
       {

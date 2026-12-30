@@ -20,6 +20,7 @@ export function pucheroTheme(name: ThemeName) {
     base: name,
     brandTitle: "puchero",
     fontBase: get("--font-sans"),
+    fontCode: get("--font-mono"),
 
     // Ink for what can be pressed. Orange is only for what's current, and
     // manager.css adds it there.

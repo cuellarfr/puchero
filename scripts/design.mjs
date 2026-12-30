@@ -52,6 +52,7 @@ const TYPE = {
   "top-bar-title": ["base", "sans", 600],
   "key-number": ["2xl", "sans", 600],
   body: ["xs", "sans", 400],
+  code: ["xs", "mono", 400],
 }
 
 const px = (rem) => `${parseFloat(rem) * 16}px`

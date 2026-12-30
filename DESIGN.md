@@ -136,6 +136,11 @@ typography:
     fontSize: 14px
     fontWeight: 400
     lineHeight: 1.5
+  code:
+    fontFamily: Lilex
+    fontSize: 14px
+    fontWeight: 400
+    lineHeight: 1.5
 rounded:
   md: 2px
 spacing:
@@ -216,7 +221,7 @@ follows the computer's setting by itself.
 ## Typography
 
 Newsreader, in bold, is for titles. Inter is for everything else: text,
-controls, labels and every number.
+controls, labels and every number. Lilex is only for code.
 
 - `article-title` and `page-title` are for the one title of a page.
 - `section-title` is for sections, cards and dialogs.
@@ -225,6 +230,7 @@ controls, labels and every number.
   columns the same width (`tabular-nums`).
 - `body` is for interface text, tables and labels. Articles are larger, in lines
   of about 65 characters.
+- `code` is for commands, file names and code samples. Never use it for numbers.
 - `logo` is only for an app's name in its logo, always in lowercase.
 
 To make something stand out, make it bolder or move it. Don't add a size.
@@ -281,5 +287,6 @@ something that stands apart, such as a sign-in form.
 - Do keep text at 4.5:1 contrast or more, and show where the focus is.
 - Do say a state in words too. Don't rely on color alone.
 - Don't use shadows, gradients or larger corners.
-- Don't use Newsreader for buttons, labels or numbers.
+- Don't use Newsreader for buttons, labels or numbers, or Lilex for anything but
+  code.
 - Don't center long text, or write it in capitals.
