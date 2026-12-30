@@ -2,6 +2,7 @@ import * as React from "react"
 import {
   ChartNoAxesColumn,
   CircleAlert,
+  CookingPot,
   FileText,
   Globe,
   Inbox,
@@ -159,9 +160,18 @@ function Specimen() {
       <Sidebar collapsible="icon">
         {/* As tall as the page header, so the name and the title line up. */}
         <SidebarHeader className="h-12 justify-center border-b border-transparent">
-          <span className="px-2 font-heading text-lg font-semibold group-data-[collapsible=icon]:hidden">
-            puchero
-          </span>
+          <div className="flex items-center gap-2 px-1">
+            {/* The app's mark. It stays when the menu folds. */}
+            <span
+              aria-hidden="true"
+              className="flex size-6 shrink-0 items-center justify-center rounded-md bg-foreground text-background"
+            >
+              <CookingPot className="size-4" />
+            </span>
+            <span className="text-lg font-semibold group-data-[collapsible=icon]:hidden">
+              puchero
+            </span>
+          </div>
         </SidebarHeader>
         <SidebarContent role="navigation" aria-label="Main">
           <SidebarGroup>
@@ -197,13 +207,13 @@ function Specimen() {
       </Sidebar>
 
       <SidebarInset className="bg-page">
-        <header className="flex min-h-12 flex-wrap items-center gap-2 border-b bg-background px-4 py-2 md:px-7">
+        <header className="flex min-h-12 flex-wrap items-center gap-2 border-b bg-background px-4 py-1.5 md:px-7">
           <SidebarTrigger />
           <Separator
             orientation="vertical"
             className="h-4 data-vertical:self-center"
           />
-          <h1 className="font-heading text-lg font-semibold">Overview</h1>
+          <h1 className="text-lg font-semibold">Overview</h1>
           <div className="ml-auto flex items-center gap-2">
             <Select items={PERIODS} defaultValue="7d">
               <SelectTrigger aria-label="Period" className="w-36">

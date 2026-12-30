@@ -1,4 +1,10 @@
-import { ChartNoAxesColumn, FileText, Globe, Settings } from "lucide-react"
+import {
+  Activity,
+  ChartNoAxesColumn,
+  FileText,
+  Globe,
+  Settings,
+} from "lucide-react"
 import { expect, userEvent, waitFor, within } from "storybook/test"
 
 import preview from "../../../.storybook/preview"
@@ -33,6 +39,8 @@ const meta = preview.meta({
 - \`SidebarTrigger\` folds and unfolds it, and so does ⌘B or Ctrl+B. The state is kept in a cookie.
 - Below 768px wide it becomes a sheet that the trigger opens.
 - Name the menu for screen readers: \`role="navigation"\` and \`aria-label\` on \`SidebarContent\`.
+- The app's name and the page title are sans: \`text-lg font-semibold\`. To line them up, give \`SidebarHeader\` the page header's height, as in the example.
+- Put a mark beside the name: a 16px Lucide icon in a 24px ink square, one per app. It stays when the menu folds, and it's \`aria-hidden\` because the name is next to it.
 - Use \`isActive\` on the current page's button; for links, use \`render={<a href="…" />}\`.`,
       },
       story: { inline: false, height: "420px" },
@@ -50,10 +58,20 @@ function Example({ defaultOpen = true }: { defaultOpen?: boolean }) {
   return (
     <SidebarProvider defaultOpen={defaultOpen} className="min-h-[420px]">
       <Sidebar collapsible="icon">
-        <SidebarHeader>
-          <span className="px-2 text-sm font-semibold group-data-[collapsible=icon]:hidden">
-            beat
-          </span>
+        {/* As tall as the page header, so the name and the title line up. */}
+        <SidebarHeader className="h-12 justify-center border-b border-transparent">
+          <div className="flex items-center gap-2 px-1">
+            {/* The app's mark. It stays when the menu folds. */}
+            <span
+              aria-hidden="true"
+              className="flex size-6 shrink-0 items-center justify-center rounded-md bg-foreground text-background"
+            >
+              <Activity className="size-4" />
+            </span>
+            <span className="text-lg font-semibold group-data-[collapsible=icon]:hidden">
+              beat
+            </span>
+          </div>
         </SidebarHeader>
         <SidebarContent role="navigation" aria-label="Main">
           <SidebarGroup>
@@ -90,7 +108,7 @@ function Example({ defaultOpen = true }: { defaultOpen?: boolean }) {
       <SidebarInset>
         <header className="flex h-12 items-center gap-2 border-b px-4">
           <SidebarTrigger />
-          <h1 className="text-sm font-semibold">Overview</h1>
+          <h1 className="text-lg font-semibold">Overview</h1>
         </header>
         <div className="p-4 text-xs text-muted-foreground">
           The page goes here.

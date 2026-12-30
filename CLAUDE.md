@@ -26,7 +26,8 @@ Carlos's personal design system, built from public shadcn (MIT).
   each variable to Tailwind; add a line there for every new variable.
 - Orange (`--marker`) marks what's current and nothing else. Links are ink
   with an underline.
-- Serif (`font-heading`) is for titles, intros and margin notes. Numbers,
+- Serif (`font-heading`) is for titles, intros and margin notes. The app's name
+  and the page title in the top bar are sans, `text-lg font-semibold`. Numbers,
   controls and reading text are sans.
 - No shadows, and no box around a section unless it needs one
   (`<Card variant="box">`).

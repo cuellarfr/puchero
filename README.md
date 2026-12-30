@@ -29,8 +29,8 @@ as plain CSS, with no Tailwind syntax, so any site can load it:
 The colors are from [Flexoki](https://stephango.com/flexoki) by Steph Ango
 (MIT). `theme.css` says what each one is for. Orange marks what's current and
 nothing else, and links are ink with an underline. Every corner is 2px. Titles
-are Source Serif and everything else is Source Sans, in Tailwind's size names
-with larger values. The 0.25rem spacing unit is Tailwind's default.
+are Source Serif and everything else is Source Sans, including the app's name
+and page title in the top bar, in Tailwind's size names with larger values. The 0.25rem spacing unit is Tailwind's default.
 
 ## Docs
 

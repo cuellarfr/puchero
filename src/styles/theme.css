@@ -75,7 +75,8 @@
 
   /*
    * Type: names only. Each project loads the font files itself.
-   * Serif is for titles, intros and margin notes; everything else is sans.
+   * Serif is for titles, intros and margin notes; everything else is sans,
+   * and so are the app's name and page title in the top bar.
    */
   --font-sans:
     "Source Sans 3 Variable", "Source Sans 3", ui-sans-serif, system-ui,
@@ -92,7 +93,7 @@
   --text-sm--line-height: 1.5;
   --text-base: 1.125rem; /* 18px: longer text */
   --text-base--line-height: 1.5;
-  --text-lg: 1.3125rem; /* 21px: card and section titles, serif */
+  --text-lg: 1.3125rem; /* 21px: card and section titles, serif; the top bar's, sans */
   --text-lg--line-height: 1.25;
   --text-xl: 1.625rem; /* 26px: smaller page titles, serif */
   --text-xl--line-height: 1.2;

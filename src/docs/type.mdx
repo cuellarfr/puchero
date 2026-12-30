@@ -11,7 +11,8 @@ import { Example, FontSample, TypeScale } from "./blocks"
 loads the font files itself; here `tailwind.css` imports Source Sans 3 and
 Source Serif 4 from their `@fontsource-variable` packages.
 
-- **Serif** (`font-heading`) is for titles, intros and margin notes.
+- **Serif** (`font-heading`) is for titles, intros and margin notes, but not
+  for the app's name and the page title in the top bar.
 - **Sans** (`font-sans`, the default) is for reading text, controls, labels
   and every number. A number inside a serif title needs `font-sans`.
 
@@ -37,14 +38,18 @@ tighter, through `--heading-tracking`.
 
 ## Levels
 
-Four levels cover a screen. Use them in this order, and don't skip one to make
-something stand out: make it bolder or move it instead.
+Five levels cover a screen. Use them in this order, and don't skip one to make
+something stand out: make it bolder or move it instead. A page has
+one title: in the top bar, or larger and serif in the page itself.
 
 <Example>
   <div className="flex w-full flex-col gap-4">
     <h1 className="font-heading text-2xl font-semibold">
-      {"Page title · font-heading text-2xl font-semibold"}
+      {"Page title, in the page · font-heading text-2xl font-semibold"}
     </h1>
+    <p className="text-lg font-semibold">
+      {"App name, and page title in the top bar · text-lg font-semibold"}
+    </p>
     <h2 className="font-heading text-lg font-semibold">
       {"Card or section title · font-heading text-lg font-semibold (CardTitle)"}
     </h2>
