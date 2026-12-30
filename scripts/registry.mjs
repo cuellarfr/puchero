@@ -32,6 +32,7 @@ const UI = {
   breadcrumb: "Links to the pages above this one.",
   button:
     "Buttons in five variants and five sizes, with buttonVariants for links.",
+  "button-group": "Buttons that belong together, joined in a row.",
   calendar: "A month to pick a day or a range of days from.",
   card: "A box that groups related content, with a title and an action.",
   chart: "Recharts charts styled by the theme's chart colors.",
@@ -51,6 +52,7 @@ const UI = {
   label: "A label for a form control.",
   "margin-note":
     "puchero's own: a short remark in serif italic, beside a chart or below it.",
+  "navigation-menu": "A site's main links, some with a panel of more links.",
   pagination: "Links to the pages of a long list.",
   popover: "A small panel next to its button.",
   progress: "A progress bar, with or without its value as text.",
@@ -76,6 +78,8 @@ const UI = {
     "puchero's own: the line under a table row, drawn as a bar for its number.",
   tabs: "Tabs that switch between panels, or a line of filters.",
   textarea: "A text field with several lines.",
+  toggle: "A button that stays on until it's pressed again.",
+  "toggle-group": "Toggles in a row, to pick one or several.",
   tooltip: "A short label shown on hover and focus.",
 }
 

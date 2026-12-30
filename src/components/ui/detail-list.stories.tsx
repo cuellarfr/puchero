@@ -22,7 +22,7 @@ const meta = preview.meta({
 
 export const Default = meta.story({
   render: () => (
-    <DetailList className="w-96">
+    <DetailList className="w-96 max-w-full">
       <Detail label="Page">/blog/design-systems</Detail>
       <Detail label="Source">Newsletter</Detail>
       <Detail label="Place">
