@@ -1,6 +1,7 @@
 import { expect } from "storybook/test"
 
 import preview from "../../../.storybook/preview"
+import { note } from "@/docs/controls"
 import {
   Pagination,
   PaginationContent,
@@ -16,21 +17,38 @@ const meta = preview.meta({
   component: Pagination,
   tags: ["autodocs"],
   parameters: {
+    usage: `
+## When to use it
+
+- **Good for** a long list where people look for something, compare, or come back to the same place.
+- **Not for** a list that fits on one page. Leave it out.
+- **Not for** the steps of a form. Those need "Back" and "Continue" [buttons](?path=/docs/components-button--docs).
+- If most people only read the newest, a "Show more" button is simpler.
+
+## How to use it
+
+- **Give each page its own address,** so people can bookmark it, share it and go back.
+- **Mark the current page** with \`isActive\`, which draws the orange line.
+- **Leave out "Previous" on the first page** and "Next" on the last.
+- **Show the first, the last and the ones nearby,** with a \`PaginationEllipsis\` for the rest.
+- **Go back to the top** of the list when the page changes.
+
+## Accessibility
+
+It's a \`<nav>\`, and the current page gets \`aria-current="page"\`. With two on one page, above and below the list, give each its own \`aria-label\`. On phones "Previous" and "Next" show only arrows, but keep their names for screen readers.
+`,
     docs: {
       description: {
-        component: `Links to the pages of a long list, such as every visit.
-
-- Each page is a link with its own address, so people can bookmark it and go back.
-- \`isActive\` marks the current page, with an orange line and \`aria-current="page"\`.
-- Leave out "Previous" on the first page and "Next" on the last.
-- On phones, "Previous" and "Next" are only arrows. Show few numbers, with a \`PaginationEllipsis\` for the rest.
-- With two pages on screen, give each \`Pagination\` its own \`aria-label\`.`,
+        component: `Links to the pages of a long list, such as every visit.`,
       },
     },
   },
 })
 
 export const Default = meta.story({
+  parameters: note(
+    `Page 2 of 24. On a phone, the words beside the arrows go away.`
+  ),
   render: () => (
     <Pagination>
       <PaginationContent>

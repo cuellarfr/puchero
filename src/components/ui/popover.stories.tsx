@@ -1,7 +1,7 @@
 import { expect, userEvent, waitFor, within } from "storybook/test"
 
 import preview from "../../../.storybook/preview"
-import { ALIGN, SIDES, controls } from "@/docs/controls"
+import { ALIGN, SIDES, controls, note } from "@/docs/controls"
 import { Button } from "./button"
 import {
   Popover,
@@ -24,14 +24,28 @@ const meta = preview
     component: Popover,
     tags: ["autodocs"],
     parameters: {
+      usage: `
+## When to use it
+
+- **Good for** one control that needs some room, such as a [calendar](?path=/docs/components-calendar--docs), or an explanation of two or three sentences.
+- **Not for** a list of actions. Use a [dropdown menu](?path=/docs/components-dropdown-menu--docs).
+- **Not for** a few words about a button. Use a [tooltip](?path=/docs/components-tooltip--docs).
+- **Not for** a task with several fields. Use a [dialog](?path=/docs/components-dialog--docs), which people don't close by accident.
+
+## How to use it
+
+- **Say on the button what's inside,** so nobody has to open it to find out.
+- **Keep it small.** If it needs to scroll, it's too much for a popover.
+- **Set the width if you need to.** It's 288px, and \`className="w-auto"\` fits it to its content.
+- **Choose where it opens** with \`side\` and \`align\`. It moves by itself when there's no room.
+
+## Accessibility
+
+Give it a name: a \`PopoverTitle\`, or an \`aria-label\` on \`PopoverContent\`. Escape and a press outside close it, and focus goes back to the button. It opens on a press, so it works on touch screens, unlike a tooltip.
+`,
       docs: {
         description: {
-          component: `A small panel next to its button, for a control or a short explanation. The page behind stays usable.
-
-- Give it a name: a \`PopoverTitle\`, or \`aria-label\` on \`PopoverContent\`.
-- For a list of actions, use a dropdown menu. For a few words about a button, use a tooltip. For a task with several fields, use a dialog.
-- It's 288px wide. To fit its content, use \`className="w-auto"\`.
-- Escape and a click outside close it, and focus goes back to the button.`,
+          component: `A small panel next to its button, for a control or a short explanation. The page behind it stays usable.`,
         },
       },
     },
@@ -68,7 +82,13 @@ export const Default = meta.story({
   args: { side: "bottom", align: "start" },
   argTypes: { side: SIDES, align: ALIGN },
   // In the middle, so there is room on every side.
-  parameters: { layout: "centered", ...controls("side", "align") },
+  parameters: {
+    ...note(
+      `A short explanation that people can open when they need it. The controls move it around the button.`
+    ),
+    layout: "centered",
+    ...controls("side", "align"),
+  },
   render: ({ side, align }) => <AboutVisitors side={side} align={align} />,
   play: async ({ canvas, canvasElement }) => {
     const trigger = canvas.getByRole("button")

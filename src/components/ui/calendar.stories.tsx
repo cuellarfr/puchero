@@ -4,7 +4,7 @@ import type { DateRange } from "react-day-picker"
 import { expect, userEvent, within } from "storybook/test"
 
 import preview from "../../../.storybook/preview"
-import { controls, number, oneOf, toggle } from "@/docs/controls"
+import { controls, note, number, oneOf, toggle } from "@/docs/controls"
 import { Button } from "./button"
 import { Calendar } from "./calendar"
 import { Popover, PopoverContent, PopoverTrigger } from "./popover"
@@ -24,16 +24,28 @@ const meta = preview
     component: Calendar as React.ComponentType<object>,
     tags: ["autodocs"],
     parameters: {
+      usage: `
+## When to use it
+
+- **Good for** dates people choose by looking at them: a period in a report, or a day next week.
+- **Not for** a date people know by heart, such as a birthday. Typing it in an [input](?path=/docs/components-input--docs) is faster.
+- **Not for** common periods, such as "Last 7 days". Use a [select](?path=/docs/components-select--docs), and offer the calendar for the rest.
+
+## How to use it
+
+- **Pick a \`mode\`:** \`"single"\` for one day and \`"range"\` for a period.
+- **Open it from a button** when there's no room for a month on the page. Put it in a [popover](?path=/docs/components-popover--docs) with \`className="w-auto p-0"\`, and write the chosen dates on the button.
+- **Turn off days that make no sense** with \`disabled\`, such as \`{ after: new Date() }\` for past visits.
+- **Set the first day of the week.** It's Sunday unless you use \`weekStartsOn={1}\` for Monday, or a \`locale\` from \`react-day-picker/locale\`.
+- **Add dropdowns for far dates** with \`captionLayout="dropdown"\`, so nobody presses the arrow 40 times.
+
+## Accessibility
+
+The arrow keys move by day, and Page Up and Page Down by month. In a popover, give \`PopoverContent\` an \`aria-label\`, such as "Dates".
+`,
       docs: {
         description: {
-          component: `A month to pick a day or a range of days from, made with [React DayPicker](https://daypicker.dev).
-
-- \`mode="single"\` for one day and \`mode="range"\` for a period.
-- To open it from a button, put it in a popover with \`className="w-auto p-0"\`, and give the popover an \`aria-label\`.
-- Turn off days that make no sense with \`disabled\`, such as \`{ after: new Date() }\` for past visits.
-- Weeks start on Sunday. For Monday, use \`weekStartsOn={1}\` or a \`locale\` from \`react-day-picker/locale\`.
-- Arrow keys move by day and Page Up and Page Down by month.
-- For a date people know by heart, such as a birthday, a text field is faster.`,
+          component: `A month to pick a day or a range of days from, made with [React DayPicker](https://daypicker.dev).`,
         },
       },
     },
@@ -81,7 +93,12 @@ export const Default = meta.story({
     outsideDays: toggle,
     dropdowns: toggle,
   },
-  parameters: controls("months", "weekStartsOn", "outsideDays", "dropdowns"),
+  parameters: {
+    ...controls("months", "weekStartsOn", "outsideDays", "dropdowns"),
+    ...note(
+      `One day. The controls show more months, change the first day of the week, and add dropdowns for the month and year.`
+    ),
+  },
   render: ({ months, weekStartsOn, outsideDays, dropdowns }) => (
     <Single
       months={months}
@@ -118,6 +135,9 @@ function Range() {
 
 // A period, with the days after today turned off.
 export const RangeOfDays = meta.story({
+  parameters: note(
+    `Press the first day, then the last. The days after today are turned off, because they have no visits yet.`
+  ),
   name: "Range",
   render: () => <Range />,
 })

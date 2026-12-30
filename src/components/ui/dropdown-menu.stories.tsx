@@ -9,7 +9,7 @@ import {
 import { expect, userEvent, waitFor, within } from "storybook/test"
 
 import preview from "../../../.storybook/preview"
-import { ALIGN, SIDES, controls } from "@/docs/controls"
+import { ALIGN, SIDES, controls, note } from "@/docs/controls"
 import { Button } from "./button"
 import {
   DropdownMenu,
@@ -37,16 +37,29 @@ const meta = preview
     component: DropdownMenu,
     tags: ["autodocs"],
     parameters: {
+      usage: `
+## When to use it
+
+- **Good for** actions that don't need to be in view all the time, such as export, copy link or sign out.
+- **Not for** the main action of a page. Show it as a [button](?path=/docs/components-button--docs).
+- **Not for** picking a value in a form. Use a [select](?path=/docs/components-select--docs).
+- **Not for** a site's links. Use a [navigation menu](?path=/docs/components-navigation-menu--docs) or a [sidebar](?path=/docs/components-sidebar--docs).
+
+## How to use it
+
+- **Group what belongs together** and separate the groups with a \`DropdownMenuSeparator\`. Past eight or so items, split the menu.
+- **Put the most used first,** and an action that deletes last, with \`variant="destructive"\`. Ask first with an [alert dialog](?path=/docs/components-alert-dialog--docs).
+- **Name a group** with a \`DropdownMenuLabel\`, inside the \`DropdownMenuGroup\` or \`DropdownMenuRadioGroup\` it names.
+- **Set a width from an icon button.** The menu is as wide as its button, and at least 128px, so use a class such as \`w-48\`. At the right edge of the page, add \`align="end"\`.
+- **Use radio items to pick one, and checkbox items for on and off.** The menu stays open while people choose.
+
+## Accessibility
+
+The button needs a name, so give an icon button an \`aria-label\`. The arrow keys move, typing a letter jumps to an item, Enter picks and Escape closes the menu, with focus back on the button.
+`,
       docs: {
         description: {
-          component: `A list of actions or options that opens from a button.
-
-- Use it for actions, such as export or sign out. To pick one value in a form, use a select.
-- The button needs a name. For an icon button, use \`aria-label\`.
-- The menu is as wide as its button, and at least 128px. From an icon button, give \`DropdownMenuContent\` a width, such as \`w-48\`, and \`align="end"\` at the right edge of the page.
-- Put \`DropdownMenuLabel\` inside a \`DropdownMenuGroup\` or \`DropdownMenuRadioGroup\`, which it names.
-- \`variant="destructive"\` is for an action that deletes something. Put it last, after a separator, and ask first with an alert dialog.
-- Arrow keys move, typing a letter jumps, Enter chooses and Escape closes.`,
+          component: `A list of actions or options that opens from a button.`,
         },
       },
     },
@@ -107,7 +120,13 @@ export const Options = meta.story({
   args: { side: "bottom", align: "start" },
   argTypes: { side: SIDES, align: ALIGN },
   // In the middle, so there is room on every side.
-  parameters: { layout: "centered", ...controls("side", "align") },
+  parameters: {
+    ...note(
+      `All kinds of items in one menu: a period to pick, an option to turn on, and actions. This is how a page's controls could fit on a phone.`
+    ),
+    layout: "centered",
+    ...controls("side", "align"),
+  },
   render: ({ side, align }) => <PageMenu side={side} align={align} />,
   play: async ({ canvas, canvasElement }) => {
     const body = within(canvasElement.ownerDocument.body)

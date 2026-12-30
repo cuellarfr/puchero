@@ -9,6 +9,11 @@ export const controls = (...names: string[]) => ({
   controls: { include: names },
 })
 
+/** What a story shows and when to pick it, for the component's docs page. */
+export const note = (story: string) => ({
+  docs: { description: { story } },
+})
+
 export const oneOf = (...options: string[]) => ({
   control: "select" as const,
   options,

@@ -2,6 +2,7 @@ import * as React from "react"
 import { expect, userEvent } from "storybook/test"
 
 import preview from "../../../.storybook/preview"
+import { note } from "@/docs/controls"
 import { Button } from "./button"
 import { ARIA_SORT, SortButton, type SortDirection } from "./sort-button"
 import {
@@ -19,16 +20,30 @@ const meta = preview.meta({
   component: Table,
   tags: ["autodocs"],
   parameters: {
+    usage: `
+## When to use it
+
+- **Good for** several things with the same facts, when people compare them or look one up.
+- **Not for** one thing. Use a [detail list](?path=/docs/components-detail-list--docs).
+- **Not for** a trend. Use a [chart](?path=/docs/components-chart--docs), with the table under it if people need the numbers.
+- **Not for** layout.
+
+## How to use it
+
+- **Put the name in the first column,** and then the numbers people compare.
+- **Align numbers to the right** with \`text-right tabular-nums\`, heading included. The digits line up, and sizes are easy to compare.
+- **Show the most useful order first,** and use a [sort button](?path=/docs/components-sort-button--docs) for the columns people want to sort.
+- **Leave out columns** that are empty or the same in every row.
+- **Mark a selected row** with \`data-state="selected"\`.
+- **Add a bar under each row** with [table bar](?path=/docs/components-table-bar--docs), to show size at a glance.
+
+## Accessibility
+
+Name the table with a \`TableCaption\`, or an \`aria-label\`. For a sorted column, set \`aria-sort\` on its \`TableHead\`. If a whole row can be pressed, also put a real button or link in its first cell. Keyboard users can't reach the row itself.
+`,
     docs: {
       description: {
-        component: `Rows and columns of data, as a real \`<table>\`.
-
-- Mira's table is already compact: there's no density option to set.
-- For a sortable column, put a \`SortButton\` in the \`TableHead\` and set \`aria-sort\` on the \`TableHead\` itself (\`ARIA_SORT[direction]\`), so screen readers announce the order.
-- For a bar under each row, see Table bar.
-- Mark a selected row with \`data-state="selected"\`.
-- For a clickable row, also put a real button or link in its first cell, so keyboard users can reach it; the row's \`onClick\` is a shortcut for the mouse.
-- A \`TableCaption\`, or \`aria-label\` on the table, names it.`,
+        component: `Rows and columns of data, as a real \`<table>\`.`,
       },
     },
   },
@@ -44,6 +59,9 @@ const PAGES: Page[] = [
 ]
 
 export const Default = meta.story({
+  parameters: note(
+    `A name, two numbers and a caption that says what the table shows.`
+  ),
   render: () => (
     <Table>
       <TableCaption>Top pages, last 7 days</TableCaption>
@@ -133,6 +151,9 @@ function SortableTable() {
 // Sortable headings, the way pilota sorts its tables. The sorting itself is
 // plain code in the story; the table only shows the result.
 export const Sortable = meta.story({
+  parameters: note(
+    `Press a heading to sort by it, and again to turn it around. The sorting is plain code in the example, and the table only shows the result.`
+  ),
   render: () => <SortableTable />,
   play: async ({ canvas }) => {
     const pageHead = canvas.getByRole("columnheader", { name: "Page" })
@@ -195,5 +216,8 @@ function ClickableTable() {
 
 // A selected row, and rows you can click; each also has a real button.
 export const SelectedAndClickable = meta.story({
+  parameters: note(
+    `Press anywhere on a row to select it. The name in the first cell is a real button, so it works with the keyboard too.`
+  ),
   render: () => <ClickableTable />,
 })

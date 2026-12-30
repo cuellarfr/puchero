@@ -1,7 +1,7 @@
 import { expect, fn, userEvent, waitFor, within } from "storybook/test"
 
 import preview from "../../../.storybook/preview"
-import { controls, oneOf, text } from "@/docs/controls"
+import { controls, note, oneOf, text } from "@/docs/controls"
 import {
   AlertDialog,
   AlertDialogAction,
@@ -24,15 +24,29 @@ const meta = preview
     component: AlertDialog,
     tags: ["autodocs"],
     parameters: {
+      usage: `
+## When to use it
+
+- **Good for** the few actions that lose something for good.
+- **Not for** something people can undo. Do it right away, and offer "Undo" in a [toast](?path=/docs/components-toast--docs). It's faster, and safer too.
+- **Not for** messages with nothing to decide. Use an [alert](?path=/docs/components-alert--docs).
+- **Not for** a task with fields. Use a [dialog](?path=/docs/components-dialog--docs).
+- If people see it every day, they stop reading it. Save it for what matters.
+
+## How to use it
+
+- **Ask the question in the title,** with the name of the thing: "Delete cuellar.fr?", not "Are you sure?".
+- **Say what will be lost** in the description, with numbers if you have them.
+- **Name the buttons after what they do:** "Delete site" and "Keep it", not "Yes" and "No".
+- **Close it yourself when the work is done,** with \`open\` and \`onOpenChange\`. \`AlertDialogAction\` doesn't close it, so you can show an error if the work fails.
+
+## Accessibility
+
+It has the \`alertdialog\` role, and is named by its title. Focus moves inside, and goes back to the button when it closes. A press outside doesn't close it, so nobody skips the question by accident. Escape cancels.
+`,
       docs: {
         description: {
-          component: `A question to answer before something that can't be undone, such as deleting a site.
-
-- The title asks the question, and the description says what will be lost.
-- The buttons say what they do: "Delete site" and "Keep it", not "Yes" and "No".
-- A click outside doesn't close it, so nobody skips the question by accident. Escape cancels.
-- \`AlertDialogAction\` doesn't close the dialog. Close it yourself with \`open\` and \`onOpenChange\` once the work is done.
-- Don't use it for things people can undo. Do them right away, and offer "Undo" in a toast.`,
+          component: `A question people have to answer before something that can't be undone, such as deleting a site.`,
         },
       },
     },
@@ -79,7 +93,12 @@ export const Default = meta.story({
     description: "This deletes its 1,284 visits too. You can't undo it.",
   },
   argTypes: { size: oneOf("default", "sm"), title: text, description: text },
-  parameters: controls("size", "title", "description"),
+  parameters: {
+    ...controls("size", "title", "description"),
+    ...note(
+      `Press the button to open it. "Keep it" closes it and changes nothing. The controls change the size and the words.`
+    ),
+  },
   render: ({ size, title, description }) => (
     <DeleteSite size={size} title={title} description={description} />
   ),

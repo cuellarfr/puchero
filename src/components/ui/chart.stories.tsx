@@ -24,7 +24,7 @@ import {
 import { expect, waitFor } from "storybook/test"
 
 import preview from "../../../.storybook/preview"
-import { controls, oneOf, toggle } from "@/docs/controls"
+import { controls, note, oneOf, toggle } from "@/docs/controls"
 import {
   Card,
   CardContent,
@@ -56,21 +56,41 @@ const meta = preview
     component: ChartContainer as React.ComponentType<object>,
     tags: ["autodocs"],
     parameters: {
+      usage: `
+## When to use it
+
+- **Good for** a shape people should see at once: a trend, a comparison or a share.
+- **Not for** exact values. Use a [table](?path=/docs/components-table--docs).
+- **Not for** one number. Use a [stat strip](?path=/docs/components-stat-strip--docs), or a sentence.
+- With fewer than four or five values, a list is often quicker to read.
+
+## Which chart to use
+
+- **Lines** for change over time, and to compare two periods or two measures.
+- **Horizontal bars** to compare named things, such as sources. Long names fit.
+- **Vertical bars** to compare days or months one by one.
+- **An area** for one amount over time, when the size matters as much as the change.
+- **Stacked bars** for the parts of a total that changes over time.
+- **A pie** for five parts of a whole or fewer. Bars are easier to compare.
+- **A radial chart** for one share, and **a radar** for the same few measures of two things.
+
+## How to use it
+
+- **Describe each series in \`config\`,** with its label and its color. Inside the chart, use \`var(--color-<key>)\`.
+- **Set colors with \`color: "var(--chart-1)"\`** and so on. Don't use the config's \`theme\` option: it only looks for the \`.dark\` class, while \`theme.css\` follows \`data-theme\` too.
+- **Keep to \`--chart-1\`, \`--chart-2\` and \`--chart-3\`.** Any two of them are easy to tell apart. With \`--chart-4\` or \`--chart-5\`, write the names on the chart.
+- **Make the main line thicker:** \`--chart-1\` at 2.5px, and \`--chart-2\` at 1.5px for the one it's compared with. Draw both straight, with \`type="linear"\`.
+- **Fill an area very lightly,** with \`fillOpacity={0.12}\`. Between stacked bars and slices, leave a line of \`--background\`.
+- **Set round steps on the axis** with \`ticks\`, \`domain\` and \`interval={0}\`, or Recharts may skip a label. Without a legend on top, add \`margin={{ top: 12 }}\` so the highest label isn't cut.
+- **Give \`ChartContainer\` a height,** such as \`h-48\`. Otherwise it's 16:9.
+
+## Accessibility
+
+Name the chart with \`role="figure"\` and an \`aria-label\` on \`ChartContainer\`. Say the main point in text too, such as "Thursday was the busiest day", so nobody has to find it in the shape.
+`,
       docs: {
         description: {
-          component: `Charts from [Recharts](https://recharts.org), styled by the theme.
-
-- \`ChartContainer\` takes a \`config\`: one entry per series, with its label and color. Inside the chart, use \`var(--color-<key>)\`.
-- Set colors with \`color: "var(--chart-1)"\` and so on. Don't use the config's \`theme\` option: it only looks for the \`.dark\` class, while \`theme.css\` follows \`data-theme\` too.
-- \`ChartTooltip\` with \`ChartTooltipContent\` and \`ChartLegend\` with \`ChartLegendContent\` match the theme.
-- Draw lines straight (\`type="linear"\`) with no fill. The main line is \`--chart-1\` at 2.5px, and the one it's compared with is \`--chart-2\` at 1.5px.
-- An area has a very pale fill (\`fillOpacity={0.12}\`) under the same lines. Use it for one amount over time; for a comparison, lines are clearer.
-- Bars are easier to compare than slices or rings. Keep a pie to five slices or fewer and write the name and value beside each one. Use a radial chart for one share of a whole, and a radar for the same few measures of two things.
-- Any two of \`--chart-1\` to \`--chart-3\` are easy to tell apart. Keep to those three, or add labels when you need \`--chart-4\` and \`--chart-5\`.
-- Leave a line of \`--background\` between stacked bars and slices (\`stroke="var(--background)"\`).
-- Set round steps on the axis with \`ticks\`, \`domain\` and \`interval={0}\`, or Recharts may skip a label. Without a legend on top, add \`margin={{ top: 12 }}\` so the highest label isn't cut.
-- Give \`ChartContainer\` a height, such as \`h-48\`, or it takes the width's 16:9.
-- Name the chart: \`role="figure"\` and \`aria-label\` on \`ChartContainer\` (a plain \`<div>\` can't take a name), and say what it shows in text near it too.`,
+          component: `Charts made with [Recharts](https://recharts.org), in puchero's colors and type.`,
         },
       },
     },
@@ -131,7 +151,12 @@ export const Lines = meta.story({
     legend: toggle,
     tooltip: oneOf("dot", "line", "dashed"),
   },
-  parameters: controls("curve", "grid", "legend", "tooltip"),
+  parameters: {
+    ...controls("curve", "grid", "legend", "tooltip"),
+    ...note(
+      `Two measures over a week. The main one is thicker and orange, and the other is thin and in ink. The controls change the curve, the grid, the legend and the tooltip.`
+    ),
+  },
   play: expectThemedLabels,
   render: ({ curve, grid, legend, tooltip }) => (
     <ChartContainer
@@ -196,6 +221,9 @@ const barConfig = {
 
 // The way pilota uses it: one horizontal bar chart with tooltips.
 export const HorizontalBar = meta.story({
+  parameters: note(
+    `How pilota uses it: visits by source, with the longest bar first. The names sit on the left, where people start reading.`
+  ),
   render: () => (
     <ChartContainer
       config={barConfig}
@@ -221,6 +249,9 @@ export const HorizontalBar = meta.story({
 
 // One amount over time, with a pale fill. The comparison line has none.
 export const Areas = meta.story({
+  parameters: note(
+    `The pale fill makes the amount easy to see. Only the main series has one, or the two colors would mix.`
+  ),
   render: () => (
     <ChartContainer
       config={lineConfig}
@@ -271,6 +302,9 @@ export const Areas = meta.story({
 })
 
 export const VerticalBars = meta.story({
+  parameters: note(
+    `One bar for each day, starting at zero. If the bars started higher, small differences would look big.`
+  ),
   render: () => (
     <ChartContainer
       config={barConfig}
@@ -320,6 +354,9 @@ const deviceConfig = {
 // Parts of a total. The first series is at the bottom, where it's easiest to
 // compare, so put the main one there.
 export const StackedBars = meta.story({
+  parameters: note(
+    `The parts of each day's total. The first series is at the bottom, where it's easiest to compare, so put the main one there.`
+  ),
   render: () => (
     <ChartContainer
       config={deviceConfig}
@@ -416,6 +453,9 @@ const shareConfig = {
 // All five colors. Each slice has its name and value beside it, so nobody has
 // to match colors with a legend.
 export const PieWithLabels = meta.story({
+  parameters: note(
+    `All five colors, with the name and value beside each slice, so nobody has to match colors with a legend. The total goes in the middle.`
+  ),
   render: () => (
     <ChartContainer
       config={shareConfig}
@@ -474,6 +514,9 @@ const hoursConfig = {
 // The same few measures of two things. Like the lines: the main one is thicker,
 // with a pale fill.
 export const RadarComparison = meta.story({
+  parameters: note(
+    `The same five measures for two weeks. Use it for the overall shape: exact differences are hard to read here.`
+  ),
   play: expectThemedLabels,
   render: () => (
     <ChartContainer
@@ -516,6 +559,9 @@ const mobileConfig = {
 
 // One share of a whole, with the number in the middle.
 export const RadialShare = meta.story({
+  parameters: note(
+    `One share of a whole, with the number in the middle. If there's no room for a chart, "38% on mobile" says the same.`
+  ),
   render: () => (
     <ChartContainer
       config={mobileConfig}
@@ -553,6 +599,9 @@ export const RadialShare = meta.story({
 // The tooltip's three markers, shown open: \`dot\` (the default), \`line\` and
 // \`dashed\`, set with \`indicator\`.
 export const TooltipStyles = meta.story({
+  parameters: note(
+    `The tooltip's three markers, shown open: \`dot\` (the default), \`line\` and \`dashed\`. Set them with \`indicator\` on \`ChartTooltipContent\`, and use one across the app.`
+  ),
   render: () => (
     <div className="flex flex-col gap-6">
       {(["dot", "line", "dashed"] as const).map((indicator) => (
@@ -579,6 +628,9 @@ export const TooltipStyles = meta.story({
 })
 
 export const InCard = meta.story({
+  parameters: note(
+    `In a [card](?path=/docs/components-card--docs), the title says what the chart measures and the description says what to notice.`
+  ),
   render: () => (
     <Card variant="box">
       <CardHeader>

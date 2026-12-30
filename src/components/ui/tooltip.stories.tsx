@@ -2,7 +2,7 @@ import { RefreshCw } from "lucide-react"
 import { expect, userEvent, waitFor, within } from "storybook/test"
 
 import preview from "../../../.storybook/preview"
-import { SIDES, controls, text } from "@/docs/controls"
+import { SIDES, controls, note, text } from "@/docs/controls"
 import { Button } from "./button"
 import { Tooltip, TooltipContent, TooltipTrigger } from "./tooltip"
 
@@ -15,14 +15,29 @@ const meta = preview
     component: Tooltip,
     tags: ["autodocs"],
     parameters: {
+      usage: `
+## When to use it
+
+- **Good for** the name of an icon button, or a keyboard shortcut.
+- **Not for** anything people need to finish a task. Touch screens can't hover, so many people never see it.
+- **Not for** more than a short sentence, a link or a button. Use a [popover](?path=/docs/components-popover--docs).
+- **Not for** repeating a label that's already in view.
+
+## How to use it
+
+- **Wrap the app once in \`TooltipProvider\`.** Storybook already does.
+- **Attach it to your own button** with \`render\` on \`TooltipTrigger\`, so there's only one thing to focus.
+- **Say what the button does,** in two to four words, with no full stop.
+- **Don't put one on a \`disabled\` button.** It can't be focused, so keyboard users never see why it's off. Write the reason on the page.
+
+## Accessibility
+
+It adds to a name and doesn't replace it: an icon button still needs an \`aria-label\`. It opens on keyboard focus too, and Escape closes it.
+`,
       layout: "centered",
       docs: {
         description: {
-          component: `A short label that appears on hover or keyboard focus.
-
-- Wrap the app once in \`TooltipProvider\`; Storybook already does.
-- Use \`render\` on \`TooltipTrigger\` to attach the tooltip to your own button, so there's only one focusable element.
-- A tooltip adds to a name, it doesn't replace it: an icon-only button still needs \`aria-label\`.`,
+          component: `A few words that appear when people point at something, or reach it with the keyboard.`,
         },
       },
     },
@@ -31,7 +46,12 @@ const meta = preview
 export const Default = meta.story({
   args: { label: "Refresh the data", side: "top" },
   argTypes: { label: text, side: SIDES },
-  parameters: controls("label", "side"),
+  parameters: {
+    ...controls("label", "side"),
+    ...note(
+      `Point at the button, or press Tab to reach it. The controls change the words and the side.`
+    ),
+  },
   render: ({ label, side }) => (
     <Tooltip>
       <TooltipTrigger

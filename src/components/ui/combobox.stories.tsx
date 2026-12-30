@@ -1,7 +1,7 @@
 import { expect, userEvent, waitFor, within } from "storybook/test"
 
 import preview from "../../../.storybook/preview"
-import { controls, toggle } from "@/docs/controls"
+import { controls, note, toggle } from "@/docs/controls"
 import {
   Combobox,
   ComboboxChip,
@@ -30,17 +30,28 @@ const meta = preview
     component: Combobox,
     tags: ["autodocs"],
     parameters: {
+      usage: `
+## When to use it
+
+- **Good for** a long list where people know what they're looking for, such as countries or pages.
+- **Not for** a short list. Up to about ten choices, a [select](?path=/docs/components-select--docs) needs no typing.
+- **Not for** free text. People have to pick from the list. To let them write anything, use an [input](?path=/docs/components-input--docs).
+
+## How to use it
+
+- **Pass the list as \`items\`,** and give \`ComboboxList\` a function that draws each one.
+- **Always include a \`ComboboxEmpty\`** that says nothing matched. Without it, the list just disappears.
+- **Add \`showClear\` when it can be empty,** so people can go back to "any".
+- **To pick several, use \`multiple\`** with \`ComboboxChips\`. Pass \`useComboboxAnchor()\` to both the chips and the list, so the list opens under the whole field.
+- **Use the placeholder for a hint,** such as "Any country", and never as the label.
+
+## Accessibility
+
+Label the field with a \`FieldLabel\`, or an \`aria-label\` on \`ComboboxInput\`, and name the list with an \`aria-label\` on \`ComboboxList\`. The arrow keys move through the list, Enter picks and Escape closes it.
+`,
       docs: {
         description: {
-          component: `A text field with a list: type to search, then pick.
-
-- Use it for a long list, such as countries. For up to about ten values, use a select.
-- Give \`Combobox\` the \`items\`, and \`ComboboxList\` a function that draws each one.
-- Always include a \`ComboboxEmpty\`, for when nothing matches.
-- Label it with a \`FieldLabel\`, with \`htmlFor\` and the same \`id\` on \`ComboboxInput\`.
-- Name the list with \`aria-label\` on \`ComboboxList\`.
-- \`showClear\` adds a button that empties it.
-- To pick several, use \`multiple\` with \`ComboboxChips\`, and pass \`useComboboxAnchor()\` to both the chips and the list.`,
+          component: `A text field with a list under it: type to search, then pick.`,
         },
       },
     },
@@ -105,7 +116,12 @@ export const Default = meta.story({
     showClear: toggle,
     disabled: toggle,
   },
-  parameters: controls("showTrigger", "showClear", "disabled"),
+  parameters: {
+    ...controls("showTrigger", "showClear", "disabled"),
+    ...note(
+      `Type "mor" to see the list get shorter. The controls add a clear button and hide the arrow.`
+    ),
+  },
   render: ({ showTrigger, showClear, disabled }) => (
     <Country
       showTrigger={showTrigger}
@@ -135,6 +151,9 @@ export const Open = meta.story({
 })
 
 export const WithClear = meta.story({
+  parameters: note(
+    `The × empties the field in one press. Use it for a filter, where "none" is a normal answer.`
+  ),
   render: () => (
     <Combobox items={COUNTRIES} defaultValue="France">
       <ComboboxInput aria-label="Country" showClear />
@@ -183,6 +202,9 @@ function Several() {
 }
 
 export const Multiple = meta.story({
+  parameters: note(
+    `Each choice becomes a chip with its own remove button. Past five or six the field gets tall, so show the choices somewhere else.`
+  ),
   render: () => <Several />,
   play: async ({ canvas }) => {
     await userEvent.click(canvas.getByRole("button", { name: "Remove France" }))

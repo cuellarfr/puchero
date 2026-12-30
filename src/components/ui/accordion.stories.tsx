@@ -1,7 +1,7 @@
 import { expect, userEvent, waitFor } from "storybook/test"
 
 import preview from "../../../.storybook/preview"
-import { controls, toggle } from "@/docs/controls"
+import { controls, note, toggle } from "@/docs/controls"
 import {
   Accordion,
   AccordionContent,
@@ -16,15 +16,30 @@ const meta = preview
     component: Accordion,
     tags: ["autodocs"],
     parameters: {
+      usage: `
+## When to use it
+
+- **Good for** questions and answers, extra details and settings most people skip: anything where each person needs one or two sections.
+- **Not for** something everyone has to read. Closed text is easy to miss, so leave it on the page.
+- **Not for** two or three short paragraphs. Opening them takes longer than reading them.
+- To switch between views of the same thing, use [tabs](?path=/docs/components-tabs--docs).
+
+## How to use it
+
+- **Write headings that stand alone.** People choose by the heading, so say what's inside: "Does it use cookies?", not "More information".
+- **Start with one section open** if most people come for it: \`defaultValue={["visitors"]}\`. The value is always a list, even for one section.
+- **One section is open at a time.** Add \`multiple\` when people may want to compare sections.
+- **Let the browser's search find closed text** with \`hiddenUntilFound\`. Without it, ⌘F skips every closed section.
+- **Use \`disabled\` rarely.** The last heading in the example shows how it looks: grey, with no reason why. If there's nothing to show yet, it's usually better to leave the section out.
+
+## Accessibility
+
+Each heading is an \`<h3>\` with a button inside, so put the accordion under an \`<h2>\`. Tab moves between headings, and Enter or Space opens one. Screen readers say whether each section is open.
+`,
       docs: {
         description: {
-          component: `Headings that open and close the text under them, such as a list of questions.
-
-- Use it when people need only one or two of the sections. If they'll read most of it, show it all.
-- One section is open at a time. For several, use \`multiple\`.
-- \`defaultValue={["visitors"]}\` opens a section at the start. The value is always a list.
-- Each heading is an \`<h3>\`. The arrow turns when the section is open.
-- For views of the same thing, use tabs.`,
+          component:
+            "A list of headings that open to show the text under them. It keeps a long page short, and lets people go straight to the part they came for.",
         },
       },
     },
@@ -80,7 +95,12 @@ function Questions({
 export const Default = meta.story({
   args: { multiple: false, disabled: false },
   argTypes: { multiple: toggle, disabled: toggle },
-  parameters: controls("multiple", "disabled"),
+  parameters: {
+    ...controls("multiple", "disabled"),
+    ...note(
+      "Three questions, with the first one open. Open another, and the first closes."
+    ),
+  },
   render: ({ multiple, disabled }) => (
     <Questions multiple={multiple} disabled={disabled} />
   ),
@@ -101,5 +121,8 @@ export const Default = meta.story({
 })
 
 export const SeveralOpen = meta.story({
+  parameters: note(
+    "With `multiple`, opening a section leaves the others open. Use it when people compare answers or read several in a row. The page gets longer as they go, so keep each section short."
+  ),
   render: () => <Questions multiple />,
 })

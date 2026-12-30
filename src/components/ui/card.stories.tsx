@@ -1,7 +1,7 @@
 import { MoreHorizontal } from "lucide-react"
 
 import preview from "../../../.storybook/preview"
-import { controls, oneOf, text } from "@/docs/controls"
+import { controls, note, oneOf, text } from "@/docs/controls"
 import { Button } from "./button"
 import {
   Card,
@@ -20,15 +20,29 @@ const meta = preview
     component: Card,
     tags: ["autodocs"],
     parameters: {
+      usage: `
+## When to use it
+
+- **Good for** the parts of a dashboard, where each one answers one question.
+- **Not for** every part of a page. A heading and some space are often enough.
+- **Not for** key numbers in a row. Use a [stat strip](?path=/docs/components-stat-strip--docs).
+- **Don't put a card in a card.** Use a heading or a [separator](?path=/docs/components-separator--docs) inside.
+
+## How to use it
+
+- **Leave it without a box.** The default, \`variant="plain"\`, lines up with the page around it. No line separates plain cards, so leave more space between them, such as \`gap-8\`.
+- **Use \`variant="box"\` for what stands apart,** such as a sign-in form.
+- **Put one small button in \`CardAction\`,** at the top right. More than one goes in a [dropdown menu](?path=/docs/components-dropdown-menu--docs).
+- **Use \`size="sm"\` for tighter spacing,** and one size for all the cards in a grid.
+- **Let the title name the topic,** and use the description for the period or the unit.
+
+## Accessibility
+
+\`CardTitle\` is a \`<div>\`, so put a real heading inside: \`<CardTitle><h2>Visitors</h2></CardTitle>\`. Screen readers can then jump from card to card.
+`,
       docs: {
         description: {
-          component: `Groups one topic: a header with title, description and an optional action, then content and an optional footer.
-
-- A card has no box by default (\`variant="plain"\`), and lines up with the page around it. Leave more space between plain cards, such as \`gap-8\`, because no line separates them.
-- Use \`variant="box"\` when something needs to stand apart, such as a sign-in form.
-- Use \`size="sm"\` for tighter padding, for example in a grid of stats.
-- \`CardTitle\` is a \`<div>\`. Put a real heading inside it, such as \`<CardTitle><h2>Visitors</h2></CardTitle>\`, so screen readers can jump between cards.
-- \`CardAction\` sits at the top right of the header: use it for one small button.`,
+          component: `Groups one topic: a title, what goes with it, and sometimes an action.`,
         },
       },
     },
@@ -55,7 +69,12 @@ export const Default = meta.story({
     title: text,
     description: text,
   },
-  parameters: controls("variant", "size", "title", "description"),
+  parameters: {
+    ...controls("variant", "size", "title", "description"),
+    ...note(
+      `A plain card with every part: header, action, content and footer. The controls add the box.`
+    ),
+  },
   render: ({ variant, size, title, description }) => (
     <Card variant={variant} size={size}>
       <CardHeader>
@@ -80,6 +99,7 @@ export const Default = meta.story({
 })
 
 export const Small = meta.story({
+  parameters: note(`Tighter spacing, for a grid of small facts.`),
   render: () => (
     <Card size="sm">
       <CardHeader>
@@ -96,6 +116,9 @@ export const Small = meta.story({
 })
 
 export const WithAction = meta.story({
+  parameters: note(
+    `A button with a word at the top right, for the one thing people do most with this card.`
+  ),
   render: () => (
     <Card>
       <CardHeader>
@@ -118,6 +141,9 @@ export const WithAction = meta.story({
 
 // With a line around it, for something that stands apart from the page.
 export const Box = meta.story({
+  parameters: note(
+    `With a line around it, for something that stands apart from the page.`
+  ),
   render: () => (
     <Card variant="box">
       <CardHeader>

@@ -107,8 +107,10 @@ components.json alias to follow.
 ## Components
 
 Each component is `src/components/ui/<name>.tsx`, installed from public shadcn,
-with its stories in `<name>.stories.tsx`. Its usage note is at the top of its
-docs page in Storybook.
+with its stories in `<name>.stories.tsx`. Its docs page in
+Storybook says what it is, when and how to use it, and what each story shows.
+That text is in the stories file: `description.component`, `usage` and a
+`note()` on each story. The layout is `src/docs/page.tsx`.
 
 | Round           | Components                                                                            |
 | --------------- | ------------------------------------------------------------------------------------- |

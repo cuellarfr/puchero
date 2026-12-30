@@ -1,4 +1,5 @@
 import preview from "../../../.storybook/preview"
+import { note } from "@/docs/controls"
 import { Detail, DetailList } from "./detail-list"
 
 const meta = preview.meta({
@@ -6,21 +7,37 @@ const meta = preview.meta({
   component: DetailList,
   tags: ["autodocs"],
   parameters: {
+    usage: `
+## When to use it
+
+- **Good for** the detail of one item, in a [sheet](?path=/docs/components-sheet--docs), a [drawer](?path=/docs/components-drawer--docs) or a page.
+- **Not for** several items with the same facts. A [table](?path=/docs/components-table--docs) lets people compare them.
+- **Not for** key numbers. Use a [stat strip](?path=/docs/components-stat-strip--docs).
+- **Not for** values people edit. Use a [field](?path=/docs/components-field--docs) for each one.
+
+## How to use it
+
+- **Put each fact in a \`Detail\`,** with a \`label\` and the value inside. The value can hold a link.
+- **Keep labels to one or two words.** Their column is as wide as the longest one, up to 40%.
+- **Put what people look for first,** and keep the same order for every item.
+- **Say when something is missing:** leave the pair out, or write "Unknown". An empty value looks like a mistake.
+
+## Accessibility
+
+It's a \`<dl>\`, so screen readers read each value with its label. Put only \`Detail\` inside.
+`,
     docs: {
       description: {
-        component: `puchero's own component: facts about one thing, each with a label, such as a visit's page, source and device.
-
-- Each \`Detail\` has a \`label\`, and its value as children. A value can hold a link.
-- The label column is as wide as the longest label, up to 40%. Long values wrap.
-- Leave out a pair with no value, or write "Unknown". Don't leave the value empty.
-- For several things with the same facts, use a table. For key numbers, use a stat strip.
-- It's a \`<dl>\`, so put only \`Detail\` inside.`,
+        component: `puchero's own component. It lists facts about one thing, each with a label, such as a visit's page, source and device.`,
       },
     },
   },
 })
 
 export const Default = meta.story({
+  parameters: note(
+    `One visit. Values can hold a link, and numbers use \`tabular-nums\`.`
+  ),
   render: () => (
     <DetailList className="w-96 max-w-full">
       <Detail label="Page">/blog/design-systems</Detail>
@@ -43,6 +60,9 @@ export const Default = meta.story({
 
 // Long labels and values in a narrow space: both wrap.
 export const Narrow = meta.story({
+  parameters: note(
+    `In a small space, long labels and long addresses wrap, and nothing is cut off.`
+  ),
   render: () => (
     <DetailList className="w-60">
       <Detail label="Page they came from">

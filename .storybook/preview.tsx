@@ -10,6 +10,7 @@ import addonThemes, { withThemeByDataAttribute } from "@storybook/addon-themes"
 import { GLOBALS_UPDATED } from "storybook/internal/core-events"
 
 import { TooltipProvider } from "../src/components/ui/tooltip"
+import { ComponentPage } from "../src/docs/page"
 import { pucheroTheme, type ThemeName } from "./theme"
 
 // The project's CSS: Tailwind, theme.css and the fonts.
@@ -76,6 +77,7 @@ export default definePreview({
     controls: { include: [] },
     docs: {
       container: ThemedDocsContainer,
+      page: ComponentPage,
     },
     // 'error' makes any accessibility violation fail the story's test,
     // in Storybook and in `npx vitest run --project=storybook`.

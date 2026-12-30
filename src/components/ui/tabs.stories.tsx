@@ -1,7 +1,7 @@
 import { expect, userEvent } from "storybook/test"
 
 import preview from "../../../.storybook/preview"
-import { controls, oneOf } from "@/docs/controls"
+import { controls, note, oneOf } from "@/docs/controls"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "./tabs"
 
 const meta = preview.type<{ args: { variant?: "default" | "line" } }>().meta({
@@ -9,13 +9,29 @@ const meta = preview.type<{ args: { variant?: "default" | "line" } }>().meta({
   component: Tabs,
   tags: ["autodocs"],
   parameters: {
+    usage: `
+## When to use it
+
+- **Good for** two to five views that people don't need to see together, such as Pages and Sources.
+- **Not for** views people compare. Put them side by side or one under the other.
+- **Not for** steps that go in order.
+- **Not for** going to other pages. Use a [sidebar](?path=/docs/components-sidebar--docs) or a [navigation menu](?path=/docs/components-navigation-menu--docs).
+- To show several parts of one text, use an [accordion](?path=/docs/components-accordion--docs).
+
+## How to use it
+
+- **Name each tab in one or two words,** and make the names the same kind of thing.
+- **Put the most used first,** and open it with \`defaultValue\`.
+- **Pick a look for the \`TabsList\`:** \`variant="line"\` draws a line under the current tab and suits a page header. The default draws a filled pill and suits a small area.
+- **Leave out the panels** when tabs change something elsewhere, such as the period of a report. Read the choice with \`onValueChange\`.
+
+## Accessibility
+
+Give \`TabsList\` an \`aria-label\`, such as "Period". Tab moves to the list, and the arrow keys move between the tabs.
+`,
     docs: {
       description: {
-        component: `Switches between views of the same thing.
-
-- \`TabsList variant="line"\` draws an underline under the active tab; the default draws a filled pill.
-- Tabs can work without panels, as a switch whose value you read with \`onValueChange\`, for example to change a period.
-- Arrow keys move between tabs, as screen reader users expect.`,
+        component: `Switches between views of the same thing, one at a time.`,
       },
     },
   },
@@ -28,7 +44,12 @@ export const Line = meta.story({
     variant: oneOf("default", "line"),
     orientation: oneOf("horizontal", "vertical"),
   },
-  parameters: controls("variant", "orientation"),
+  parameters: {
+    ...controls("variant", "orientation"),
+    ...note(
+      `How pilota uses it: tabs with no panels, to change the period. The controls show the filled look and a column.`
+    ),
+  },
   render: ({ variant, orientation }) => (
     <Tabs defaultValue="7d" orientation={orientation}>
       <TabsList variant={variant} aria-label="Period">
@@ -55,6 +76,7 @@ export const Line = meta.story({
 })
 
 export const WithPanels = meta.story({
+  parameters: note(`The filled look, with a panel for each tab.`),
   render: () => (
     <Tabs defaultValue="pages" className="w-80">
       <TabsList>

@@ -1,7 +1,7 @@
 import { expect } from "storybook/test"
 
 import preview from "../../../.storybook/preview"
-import { controls, number } from "@/docs/controls"
+import { controls, note, number } from "@/docs/controls"
 import {
   Table,
   TableBody,
@@ -17,13 +17,28 @@ const meta = preview.meta({
   component: TableBar,
   tags: ["autodocs"],
   parameters: {
+    usage: `
+## When to use it
+
+- **Good for** a [table](?path=/docs/components-table--docs) sorted by one number, such as visits by source. People see the sizes before they read the digits.
+- **Not for** several columns at once. One bar for each row is enough.
+- **Not for** values below zero, or numbers with different units.
+- If the shape matters more than the numbers, use a [chart](?path=/docs/components-chart--docs).
+
+## How to use it
+
+- **Put it inside the first \`TableCell\`,** and give that cell \`className="relative"\`.
+- **Pass the row's number as \`value\`** and the largest in the table as \`max\`. The longest bar is then as wide as the first column.
+- **Use the same \`max\` in every row,** or the bars can't be compared.
+- **Sort by the same number** that the bars show.
+
+## Accessibility
+
+Screen readers skip the bar, so always show the number in the row too.
+`,
     docs: {
       description: {
-        component: `puchero's own component: the line under a row's first cell, drawn as a bar.
-
-- Put it inside the first \`TableCell\`, and give that cell \`className="relative"\`.
-- \`value\` is the row's number and \`max\` is the largest in the table, so the longest bar is as wide as the first column.
-- Always show the number in the row too: screen readers skip the bar.`,
+        component: `puchero's own component. It draws a line under a row's first cell, as long as the row's number is big.`,
       },
     },
   },
@@ -41,7 +56,12 @@ export const Default = meta.story({
   // The controls change the first row.
   args: { value: 400, max: MAX },
   argTypes: { value: number(0, 400, 10), max: number(200, 800, 10) },
-  parameters: controls("value", "max"),
+  parameters: {
+    ...controls("value", "max"),
+    ...note(
+      `The first row sets the longest bar. The controls change its number and the \`max\`.`
+    ),
+  },
   render: ({ value, max }) => (
     <div className="w-80">
       <Table aria-label="Sources">

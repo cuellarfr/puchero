@@ -1,7 +1,7 @@
 import { expect, userEvent, waitFor, within } from "storybook/test"
 
 import preview from "../../../.storybook/preview"
-import { controls, text, toggle } from "@/docs/controls"
+import { controls, note, text, toggle } from "@/docs/controls"
 import { Button } from "./button"
 import {
   Dialog,
@@ -25,15 +25,29 @@ const meta = preview
     component: Dialog,
     tags: ["autodocs"],
     parameters: {
+      usage: `
+## When to use it
+
+- **Good for** a task with one to four fields that people finish before going back to the page.
+- **Not for** a long form or several steps. Give those a page of their own, with an address people can go back to.
+- **Not for** detail on one item. Use a [sheet](?path=/docs/components-sheet--docs), which leaves more of the page in view.
+- **Not for** a warning before deleting. Use an [alert dialog](?path=/docs/components-alert-dialog--docs).
+
+## How to use it
+
+- **Open it only when people ask,** by pressing a button. A dialog that opens by itself gets closed unread.
+- **Use the same words** for the button that opens it and the title: "Add a site".
+- **Put the main button last** in \`DialogFooter\`, and say what it does: "Add site", not "OK".
+- **Don't open a dialog from a dialog.** Do the second step in the same one.
+- **Make it wider if you need to.** It's at most 384px, and \`className="sm:max-w-lg"\` gives it more room.
+
+## Accessibility
+
+Always include a \`DialogTitle\`, which names it for screen readers. Focus moves inside when it opens, and back to the button when it closes. Escape, the X and a press outside all close it, so don't lose what people typed without asking.
+`,
       docs: {
         description: {
-          component: `A small window over the page, for a short task such as adding a site.
-
-- Always include a \`DialogTitle\`: it names the dialog for screen readers.
-- Focus moves into the dialog when it opens, and back to the button when it closes. Escape, the X and a click outside close it.
-- To ask before something that can't be undone, use an alert dialog. For detail on one item, use a sheet.
-- The main button goes last in \`DialogFooter\`, and says what it does: "Add site", not "OK".
-- It's at most 384px wide. For more, use \`className="sm:max-w-lg"\`.`,
+          component: `A small window over the page, for one short task such as adding a site.`,
         },
       },
     },
@@ -82,7 +96,12 @@ export const Default = meta.story({
     showCloseButton: true,
   },
   argTypes: { title: text, description: text, showCloseButton: toggle },
-  parameters: controls("title", "description", "showCloseButton"),
+  parameters: {
+    ...controls("title", "description", "showCloseButton"),
+    ...note(
+      `One field and two buttons. Press Escape to close it, and see focus go back to the button.`
+    ),
+  },
   render: ({ title, description, showCloseButton }) => (
     <AddSite
       title={title}

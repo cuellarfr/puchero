@@ -2,7 +2,7 @@ import * as React from "react"
 import { expect, userEvent } from "storybook/test"
 
 import preview from "../../../.storybook/preview"
-import { controls, number, toggle } from "@/docs/controls"
+import { controls, note, number, toggle } from "@/docs/controls"
 import { Slider } from "./slider"
 
 const meta = preview.meta({
@@ -10,15 +10,27 @@ const meta = preview.meta({
   component: Slider,
   tags: ["autodocs"],
   parameters: {
+    usage: `
+## When to use it
+
+- **Good for** a value where "about here" is enough, and where people want to see where it sits between two ends.
+- **Not for** an exact number. An [input](?path=/docs/components-input--docs) with \`type="number"\` is quicker and more precise.
+- **Not for** a few named steps. Use a [radio group](?path=/docs/components-radio-group--docs) or a [toggle group](?path=/docs/components-toggle-group--docs).
+
+## How to use it
+
+- **Show the value in words** beside it, such as "30 days". The line has no numbers of its own.
+- **Set \`min\`, \`max\` and \`step\`** so that every stop is a useful value. Too many stops make it hard to land on one.
+- **For a range, pass a list of two numbers,** and you get two handles.
+- **Wait until people let go** before slow work, such as loading data: use \`onValueCommitted\` for that, and \`onValueChange\` for the number beside it.
+
+## Accessibility
+
+Name each handle with \`labels\`, such as \`labels={["From", "To"]}\`. An \`aria-label\` on the slider itself doesn't reach the handles. The arrow keys move by \`step\`, and Shift with an arrow by \`largeStep\`.
+`,
     docs: {
       description: {
-        component: `A handle on a line, to pick a rough number or a range.
-
-- Name each handle with \`labels\`, such as \`labels={["Volume"]}\` or \`labels={["From", "To"]}\`. An \`aria-label\` on the slider itself doesn't reach the handle.
-- One number is one handle, and a list of two numbers is a range.
-- Show the value in words next to it, because the line has no numbers.
-- For an exact number, use an input: a slider is hard to set to one value.
-- The arrow keys move it by \`step\`, and Shift with an arrow by \`largeStep\`.`,
+        component: `A handle on a line, to pick a rough number or a range.`,
       },
     },
   },
@@ -70,7 +82,10 @@ export const Default = meta.story({
     step: number(1, 30),
     disabled: toggle,
   },
-  parameters: controls("min", "max", "step", "disabled"),
+  parameters: {
+    ...controls("min", "max", "step", "disabled"),
+    ...note(`The number of days changes as you drag. Try the arrow keys too.`),
+  },
   render: ({ min, max, step, disabled }) => (
     <Days min={min} max={max} step={step} disabled={disabled} />
   ),
@@ -85,6 +100,9 @@ export const Default = meta.story({
 })
 
 export const Range = meta.story({
+  parameters: note(
+    `Two handles, "From" and "To". Show both values beside it in a real page.`
+  ),
   render: () => <Slider labels={["From", "To"]} defaultValue={[20, 60]} />,
   play: async ({ canvas }) => {
     await expect(canvas.getAllByRole("slider")).toHaveLength(2)
@@ -93,5 +111,8 @@ export const Range = meta.story({
 })
 
 export const Disabled = meta.story({
+  parameters: note(
+    `Shows a value that can't be changed. If it never can, plain text is clearer.`
+  ),
   render: () => <Slider labels={["Volume"]} defaultValue={40} disabled />,
 })

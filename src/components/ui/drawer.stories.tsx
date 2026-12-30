@@ -2,7 +2,7 @@ import * as React from "react"
 import { expect, userEvent, waitFor, within } from "storybook/test"
 
 import preview from "../../../.storybook/preview"
-import { controls, oneOf, toggle } from "@/docs/controls"
+import { controls, note, oneOf, toggle } from "@/docs/controls"
 import { Button } from "./button"
 import { Detail, DetailList } from "./detail-list"
 import {
@@ -21,15 +21,27 @@ const meta = preview.meta({
   component: Drawer,
   tags: ["autodocs"],
   parameters: {
+    usage: `
+## When to use it
+
+- **Good for** detail or a few choices on a phone, close to the thumb.
+- **Not for** wide screens, where it covers a lot and says little. Use a [sheet](?path=/docs/components-sheet--docs) for detail and a [dialog](?path=/docs/components-dialog--docs) for a task.
+- **Not for** a list of actions. Use a [dropdown menu](?path=/docs/components-dropdown-menu--docs).
+
+## How to use it
+
+- **Show the handle** with \`showSwipeHandle\`. It tells people that they can swipe.
+- **Add a \`DrawerClose\` button too,** because not everyone can swipe.
+- **Keep it short,** so part of the page stays in view and people know where they are.
+- **Change the edge** with \`swipeDirection\`: \`down\` is the default, then \`up\`, \`left\` and \`right\`.
+
+## Accessibility
+
+Always include a \`DrawerTitle\`, which names it for screen readers. Focus moves inside when it opens, and back to the button when it closes. Escape and a press outside close it.
+`,
     docs: {
       description: {
-        component: `A panel that slides up from the bottom edge, and that people can swipe away.
-
-- It's made for phones. On a wide screen, use a sheet for detail and a dialog for a task.
-- Always include a \`DrawerTitle\`: it names the drawer for screen readers.
-- \`showSwipeHandle\` shows the small bar at the top. Not everyone can swipe, so add a \`DrawerClose\` button too.
-- \`swipeDirection\` picks the edge: \`down\` (the default), \`up\`, \`left\` or \`right\`.
-- Escape and a press outside close it, and focus goes back to the button.`,
+        component: `A panel that slides up from the bottom edge, and that people can swipe away. It's made for phones.`,
       },
     },
   },
@@ -75,7 +87,12 @@ export const Default = meta.story({
     swipeDirection: oneOf("down", "up", "left", "right"),
     showSwipeHandle: toggle,
   },
-  parameters: controls("swipeDirection", "showSwipeHandle"),
+  parameters: {
+    ...controls("swipeDirection", "showSwipeHandle"),
+    ...note(
+      `One visit in a drawer. Swipe or drag it down, press Close, or press Escape.`
+    ),
+  },
   render: ({ swipeDirection, showSwipeHandle }) => (
     <Visit swipeDirection={swipeDirection} showSwipeHandle={showSwipeHandle} />
   ),

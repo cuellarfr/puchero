@@ -1,7 +1,7 @@
 import { expect, userEvent, waitFor, within } from "storybook/test"
 
 import preview from "../../../.storybook/preview"
-import { SIDES, controls, toggle } from "@/docs/controls"
+import { SIDES, controls, note, toggle } from "@/docs/controls"
 import { Button } from "./button"
 import { Detail, DetailList } from "./detail-list"
 import {
@@ -27,14 +27,28 @@ const meta = preview
     component: Sheet,
     tags: ["autodocs"],
     parameters: {
+      usage: `
+## When to use it
+
+- **Good for** detail on a row in a table or a list. People can look at one, close it and go on from the same place.
+- **Not for** a short task. Use a [dialog](?path=/docs/components-dialog--docs).
+- **Not for** something people want to share or save. Give it a page with its own address.
+- On phones, a [drawer](?path=/docs/components-drawer--docs) is easier to reach and can be swiped away.
+
+## How to use it
+
+- **Open it from the right,** which is the default \`side\` on \`SheetContent\`. Use \`left\` for navigation, and \`top\` or \`bottom\` rarely.
+- **Start with what people pressed:** the title says which item this is, and the description adds a fact or two.
+- **Lay out the facts** in a [detail list](?path=/docs/components-detail-list--docs).
+- **Make it wider with the same prefix as shadcn's own rules,** or theirs win: \`className="data-[side=right]:w-full data-[side=right]:sm:max-w-xl"\`.
+
+## Accessibility
+
+Always include a \`SheetTitle\`, which names it for screen readers. Focus moves inside when it opens, and back to the button when it closes. Escape closes it.
+`,
       docs: {
         description: {
-          component: `A panel that slides in from an edge, over the page, for detail on one item.
-
-- \`side\` on \`SheetContent\`: \`right\` (default), \`left\`, \`top\` or \`bottom\`.
-- Always include a \`SheetTitle\`: it names the dialog for screen readers.
-- Focus moves into the sheet when it opens, and back to the trigger when it closes; Escape closes it.
-- To make a side sheet wider, use the same \`data-[side=right]:\` prefix as the stock width rules, or they win: \`className="data-[side=right]:w-full data-[side=right]:sm:max-w-xl"\`.`,
+          component: `A panel that slides in from an edge, over the page, to show more about one item.`,
         },
       },
     },
@@ -54,7 +68,12 @@ function VisitDetails() {
 export const Visit = meta.story({
   args: { side: "right", showCloseButton: true },
   argTypes: { side: SIDES, showCloseButton: toggle },
-  parameters: controls("side", "showCloseButton"),
+  parameters: {
+    ...controls("side", "showCloseButton"),
+    ...note(
+      `How pilota uses it: one visit from the list, in a wider sheet. The controls open it from the other edges.`
+    ),
+  },
   render: ({ side, showCloseButton }) => (
     <Sheet>
       <SheetTrigger render={<Button variant="outline">Open visit</Button>} />
