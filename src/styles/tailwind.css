@@ -7,7 +7,9 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "@fontsource-variable/inter";
+@import "@fontsource-variable/source-sans-3";
+@import "@fontsource-variable/source-serif-4/opsz.css";
+@import "@fontsource-variable/source-serif-4/opsz-italic.css";
 @import "./theme.css";
 
 /* dark: classes follow either marker on <html>, like theme.css */
@@ -58,6 +60,10 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 
+  /*
+   * The --reading-* variables have no line here: they're for Fideo and the
+   * blog, and cn would take a class such as text-reading for a color.
+   */
   --font-heading: var(--font-heading);
   --text-xl--letter-spacing: var(--heading-tracking);
   --text-2xl--letter-spacing: var(--heading-tracking);

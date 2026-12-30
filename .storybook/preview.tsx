@@ -12,7 +12,7 @@ import { themes } from "storybook/theming"
 
 import { TooltipProvider } from "../src/components/ui/tooltip"
 
-// The project's CSS: Tailwind, theme.css and the Inter font.
+// The project's CSS: Tailwind, theme.css and the Source fonts.
 import "../src/styles/tailwind.css"
 
 type ThemeName = "light" | "dark"

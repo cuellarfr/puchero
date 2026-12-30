@@ -8,8 +8,12 @@ import { Example, FontSample, TypeScale } from "./blocks"
 ## Typefaces
 
 `theme.css` names the fonts in `--font-sans` and `--font-heading`. Each project
-loads the font files itself; here `tailwind.css` imports Inter from
-`@fontsource-variable/inter`.
+loads the font files itself; here `tailwind.css` imports Source Sans 3 and
+Source Serif 4 from their `@fontsource-variable` packages.
+
+- **Serif** (`font-heading`) is for titles, intros and margin notes.
+- **Sans** (`font-sans`, the default) is for reading text, controls, labels
+  and every number. A number inside a serif title needs `font-sans`.
 
 <FontSample variable="font-sans" label="Text" />
 <FontSample variable="font-heading" label="Headings" />
@@ -27,9 +31,9 @@ classes. The sizes below are measured from the page.
 <TypeScale />
 
 Mira sets most component text in `text-xs`, and buttons in
-`text-xs/relaxed`. puchero makes `text-xs` 13px rather than Tailwind's 12px,
-so body text, controls and tables are easier to read. `text-xl` and larger
-are set a little tighter, through `--heading-tracking`.
+`text-xs/relaxed`. Source Sans looks small for its size, so every size
+here is larger than Tailwind's own. `text-xl` and larger are set a little
+tighter, through `--heading-tracking`.
 
 ## Levels
 
@@ -38,16 +42,16 @@ something stand out: make it bolder or move it instead.
 
 <Example>
   <div className="flex w-full flex-col gap-4">
-    <h1 className="text-xl font-semibold">
-      Page title · text-xl font-semibold
+    <h1 className="font-heading text-2xl font-semibold">
+      Page title · font-heading text-2xl font-semibold
     </h1>
-    <h2 className="font-heading text-base font-semibold">
-      Card or section title · text-base font-semibold (CardTitle)
+    <h2 className="font-heading text-lg font-semibold">
+      Card or section title · font-heading text-lg font-semibold (CardTitle)
     </h2>
-    <p className="text-2xl font-semibold tabular-nums">
-      1,284 · key number: text-2xl font-semibold tabular-nums
+    <p className="font-sans text-3xl font-semibold tabular-nums">
+      1,284 · key number: text-3xl font-semibold tabular-nums
     </p>
-    <p className="text-xs">Body text, controls and tables · text-xs (13px)</p>
+    <p className="text-xs">Body text, controls and tables · text-xs</p>
     <p className="text-xs text-muted-foreground">
       Descriptions and labels · text-xs text-muted-foreground
     </p>
@@ -58,3 +62,23 @@ something stand out: make it bolder or move it instead.
   `tabular-nums`, so each digit has the same width.
 - **Headings** keep their tags: a card title wraps an `<h2>` (see Card), so
   screen readers can jump between them.
+
+## Reading text
+
+For articles, in Fideo and the blog. `--reading-size` grows a little with the
+window, `--reading-leading` is its line height, and `--reading-measure` is the
+widest a line should get. They have no Tailwind classes: use them in plain CSS.
+
+<Example>
+  <p
+    style={{
+      fontSize: "var(--reading-size)",
+      lineHeight: "var(--reading-leading)",
+      maxWidth: "var(--reading-measure)",
+    }}
+  >
+    The main view is an infinite scroll of everything unread. Posts with an
+    image get a big card, and high-volume news sources get grouped into
+    condensed rows so one newspaper can't take over the screen.
+  </p>
+</Example>

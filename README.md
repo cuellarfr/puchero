@@ -7,7 +7,7 @@ Carlos Cuellar's personal design system, built from public
 
 - **Vite** serves and bundles the code. **React** and **TypeScript** for the components.
 - **shadcn**, Mira style (`base-mira` in `components.json`), on
-  [Base UI](https://base-ui.com), with Lucide icons, the Inter font and Flexoki colors.
+  [Base UI](https://base-ui.com), with Lucide icons, the Source Sans 3 and Source Serif 4 fonts, and Flexoki colors.
 - **Tailwind 4** for styles, reading the theme through `src/styles/tailwind.css`.
 - **Storybook 11** shows each component and its docs. Its Vitest addon runs each
   story as a test in a headless Chromium, with accessibility checks (axe) that
@@ -28,8 +28,9 @@ as plain CSS, with no Tailwind syntax, so any site can load it:
 
 The colors are from [Flexoki](https://stephango.com/flexoki) by Steph Ango
 (MIT). `theme.css` says what each one is for. Orange marks what's current and
-nothing else, and links are ink with an underline. Every corner is 2px. Type
-sizes and the 0.25rem spacing unit are Tailwind's and shadcn's defaults.
+nothing else, and links are ink with an underline. Every corner is 2px. Titles
+are Source Serif and everything else is Source Sans, in Tailwind's size names
+with larger values. The 0.25rem spacing unit is Tailwind's default.
 
 ## Docs
 
@@ -142,7 +143,8 @@ a newer version from shadcn, look at it with
 | `sidebar.tsx`                           | `rounded-md` in place of sums based on `--radius-sm`                                                     | Every corner is the same                                            |
 | `tabs.tsx`                              | The line under the current tab is `bg-marker`                                                            | Orange marks what's current                                         |
 | `tabs.tsx`                              | No `bg-input/30` fill on the current tab in dark                                                         | `--input` is too dark for a fill                                    |
-| `card.tsx`                              | `CardTitle` is `text-base font-semibold`, not `text-sm font-medium`                                      | Card titles sit a level above body text                             |
+| `card.tsx`, `sheet.tsx`                 | `CardTitle` and `SheetTitle` are `font-heading text-lg font-semibold`, not `text-sm font-medium`         | Titles are serif, a level above body text                           |
+| `empty.tsx`                             | `EmptyTitle` has no `tracking-tight`                                                                     | It was for a sans title; this one is serif                          |
 | `button.tsx`                            | Size `xs` uses `text-xs/none` and a 12px icon, not a fixed 10px                                          | 10px was smaller than body text; the sort button uses `xs`          |
 | `input.tsx`, `select.tsx`               | No `bg-input` fill in light or dark; the select's dark hover is `bg-muted`                               | Filled fields looked disabled, and `--input` is too dark for a fill |
 | `field.tsx`                             | A field in a box uses `hover:bg-muted`, not `bg-input/40`                                                | `--input` is too dark for a fill                                    |

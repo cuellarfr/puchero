@@ -123,7 +123,8 @@ const items = [
     dependencies: [
       "tw-animate-css",
       "shadcn",
-      "@fontsource-variable/inter",
+      "@fontsource-variable/source-sans-3",
+      "@fontsource-variable/source-serif-4",
     ].map(npm),
     files: [
       {

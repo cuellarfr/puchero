@@ -73,19 +73,42 @@
   --sidebar-border: #cecdc3;
   --sidebar-ring: #bc5215;
 
-  /* Type: each project loads the font files itself */
-  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-heading: var(--font-sans);
+  /*
+   * Type: names only. Each project loads the font files itself.
+   * Serif is for titles, intros and margin notes; everything else is sans.
+   */
+  --font-sans:
+    "Source Sans 3 Variable", "Source Sans 3", ui-sans-serif, system-ui,
+    sans-serif;
+  --font-heading: "Source Serif 4 Variable", "Source Serif 4", Georgia, serif;
 
   /*
-   * Sizes keep Tailwind's names. Mira sets almost all component text in
-   * text-xs, so making text-xs 13px makes body text, controls and tables
-   * easier to read. The other sizes are Tailwind's.
+   * Sizes keep Tailwind's names, but are larger, because Source Sans looks
+   * small for its size. Almost all component text is text-xs.
    */
-  --text-xs: 0.8125rem; /* 13px */
+  --text-xs: 0.9375rem; /* 15px: interface text, tables, labels */
   --text-xs--line-height: 1.5;
-  /* text-xl and larger: slightly tighter, as Inter looks loose when big */
-  --heading-tracking: -0.015em;
+  --text-sm: 1rem; /* 16px: fields on a phone, margin notes */
+  --text-sm--line-height: 1.5;
+  --text-base: 1.125rem; /* 18px: longer text */
+  --text-base--line-height: 1.5;
+  --text-lg: 1.3125rem; /* 21px: card and section titles, serif */
+  --text-lg--line-height: 1.25;
+  --text-xl: 1.625rem; /* 26px: smaller page titles, serif */
+  --text-xl--line-height: 1.2;
+  --text-2xl: 2.125rem; /* 34px: page title, serif */
+  --text-2xl--line-height: 1.1;
+  --text-3xl: 2.375rem; /* 38px: key numbers, sans */
+  --text-3xl--line-height: 1.05;
+  --text-4xl: 3.375rem; /* 54px: article titles, serif */
+  --text-4xl--line-height: 1.06;
+  /* text-xl and larger are set slightly tighter */
+  --heading-tracking: -0.01em;
+
+  /* For articles, in Fideo and the blog */
+  --reading-size: clamp(1.1875rem, 1.1rem + 0.4vw, 1.25rem); /* 19 to 20px */
+  --reading-leading: 1.6;
+  --reading-measure: 38rem; /* about 70 characters */
 
   /* Corners: one size for everything */
   --radius: 2px;
