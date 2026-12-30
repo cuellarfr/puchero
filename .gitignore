@@ -28,3 +28,6 @@ storybook-static
 
 # Local Netlify folder
 .netlify
+
+# Notes for Claude that stay on this computer
+CLAUDE.local.md

@@ -1,14 +1,15 @@
 # puchero
 
-Carlos's personal design system, built from public shadcn (MIT).
+Carlos's personal design system, built from public shadcn (MIT). README.md is
+for people who use it, and MAINTAINING.md says how it's built and released.
 
 ## Rules
 
 - Start every component from public shadcn: `npx shadcn@latest add <name>`.
 - Files installed from shadcn (`src/components/ui/*.tsx`, `src/hooks/`) may be
   edited when the theme can't do it. Mark each edit with a `// puchero:`
-  comment that says why, and list it under "Changes to shadcn files" in the
-  README. To update one from shadcn, use `npx shadcn@latest add <name> --diff`
+  comment that says why, and list it under "Changes to shadcn files" in
+  MAINTAINING.md. To update one from shadcn, use `npx shadcn@latest add <name> --diff`
   and carry the changes over by hand; never `--overwrite`, which would undo
   the edits. `sort-button.tsx`, `table-bar.tsx`,
   `stat-strip.tsx`, `margin-note.tsx`, `filter-chip.tsx`, `detail-list.tsx` and
@@ -18,11 +19,16 @@ Carlos's personal design system, built from public shadcn (MIT).
 - Never open, search or copy files, values, names or documentation from an
   employer's project or any other design system on this computer.
 - Every component has a story, a usage note and passing accessibility tests.
-- After adding a component, add it to `UI` in `scripts/registry.mjs` and run
+- After adding a component, add it to the README's table and to `UI` in `scripts/registry.mjs` and run
   `npm run registry`. Never edit `registry.json` by hand.
 - After changing `theme.css`, run `npm run design`. If a change alters the look or
   a rule, update the text of `DESIGN.md` too.
-- Describe each change with `npx changeset`. Release with `npm run release`.
+- Describe each change with `npx changeset`. Release with `npm run release` and
+  the steps in MAINTAINING.md.
+- Commit, push and release only when Carlos asks. Pushing `main` updates
+  puchero.cuellar.fr.
+- Whole pages go in `src/templates/`, with a story each. They aren't in the
+  registry.
 - Use Lucide for icons and Tailwind's own text size names.
 - Every value lives in `src/styles/theme.css`, as plain CSS with no Tailwind
   syntax and no `prefers-color-scheme` rule. `src/styles/tailwind.css` maps
