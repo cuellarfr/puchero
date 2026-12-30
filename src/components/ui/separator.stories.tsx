@@ -11,6 +11,7 @@ const meta = preview.meta({
         component: `A thin line between groups of content.
 
 - \`orientation="vertical"\` for a line between items in a row; the row needs a height.
+- A vertical separator stretches to the height of its row. For a shorter one, add \`h-4 data-vertical:self-center\`: without \`self-center\` it sticks to the top, and plain \`self-center\` isn't strong enough to win.
 - Screen readers announce it as a separator. If the line is only decoration, a border class is enough.`,
       },
     },

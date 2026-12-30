@@ -19,8 +19,10 @@ const meta = preview.meta({
   parameters: {
     docs: {
       description: {
-        component: `A surface that groups one topic: a header with title, description and an optional action, then content and an optional footer.
+        component: `Groups one topic: a header with title, description and an optional action, then content and an optional footer.
 
+- A card has no box by default (\`variant="plain"\`), and lines up with the page around it. Leave more space between plain cards, such as \`gap-8\`, because no line separates them.
+- Use \`variant="box"\` when something needs to stand apart, such as a sign-in form.
 - Use \`size="sm"\` for tighter padding, for example in a grid of stats.
 - \`CardTitle\` is a \`<div>\`. Put a real heading inside it, such as \`<CardTitle><h2>Visitors</h2></CardTitle>\`, so screen readers can jump between cards.
 - \`CardAction\` sits at the top right of the header: use it for one small button.`,
@@ -36,6 +38,7 @@ const meta = preview.meta({
   ],
 })
 
+// The plain card, with no box.
 export const Default = meta.story({
   render: () => (
     <Card>
@@ -93,6 +96,23 @@ export const WithAction = meta.story({
       <CardContent>
         <p>/blog/design-systems</p>
       </CardContent>
+    </Card>
+  ),
+})
+
+// With a line around it, for something that stands apart from the page.
+export const Box = meta.story({
+  render: () => (
+    <Card variant="box">
+      <CardHeader>
+        <CardTitle>
+          <h2>Sign in</h2>
+        </CardTitle>
+        <CardDescription>To see your own sites.</CardDescription>
+      </CardHeader>
+      <CardFooter>
+        <Button>Sign in</Button>
+      </CardFooter>
     </Card>
   ),
 })

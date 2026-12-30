@@ -19,7 +19,7 @@ const meta = preview.meta({
         component: `What to show when a list or chart has nothing in it yet.
 
 - Say what's missing and, if you can, what will fill it.
-- \`EmptyMedia variant="icon"\` puts an icon in a small tile above the title. The icon is decoration: add \`aria-hidden="true"\`.
+- \`EmptyMedia variant="icon"\` puts an icon above the title. The icon is decoration: add \`aria-hidden="true"\`.
 - Leave out \`EmptyMedia\` for a quieter, text-only version.`,
       },
     },

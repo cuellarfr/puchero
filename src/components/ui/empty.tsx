@@ -30,7 +30,8 @@ const emptyMediaVariants = cva(
     variants: {
       variant: {
         default: "bg-transparent",
-        icon: "flex size-8 shrink-0 items-center justify-center rounded-md bg-muted text-foreground [&_svg:not([class*='size-'])]:size-4",
+        // puchero: no grey square behind the icon.
+        icon: "flex size-8 shrink-0 items-center justify-center text-foreground [&_svg:not([class*='size-'])]:size-4",
       },
     },
     defaultVariants: {
@@ -58,8 +59,8 @@ function EmptyTitle({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="empty-title"
-      // puchero: no tracking-tight, which was for a sans title.
-      className={cn("font-heading text-sm font-medium", className)}
+      // puchero: a serif title like the others, one size smaller.
+      className={cn("font-heading text-base font-semibold", className)}
       {...props}
     />
   )
@@ -70,7 +71,8 @@ function EmptyDescription({ className, ...props }: React.ComponentProps<"p">) {
     <div
       data-slot="empty-description"
       className={cn(
-        "text-xs/relaxed text-muted-foreground [&>a]:underline [&>a]:underline-offset-4 [&>a:hover]:text-primary",
+        // puchero: serif italic, like a margin note.
+        "font-heading text-sm text-muted-foreground italic [&>a]:underline [&>a]:underline-offset-4 [&>a:hover]:text-primary",
         className
       )}
       {...props}

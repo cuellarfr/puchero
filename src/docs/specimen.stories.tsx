@@ -187,7 +187,10 @@ function Specimen() {
       <SidebarInset className="bg-page">
         <header className="flex h-12 items-center gap-2 border-b bg-background px-4">
           <SidebarTrigger />
-          <Separator orientation="vertical" className="h-4" />
+          <Separator
+            orientation="vertical"
+            className="h-4 data-vertical:self-center"
+          />
           <h1 className="font-heading text-2xl font-semibold">Overview</h1>
           <div className="ml-auto flex items-center gap-2">
             <Select items={PERIODS} defaultValue="7d">
@@ -208,7 +211,7 @@ function Specimen() {
           </div>
         </header>
 
-        <div className="flex flex-col gap-4 p-4">
+        <div className="flex flex-col gap-8 p-4">
           <Tabs defaultValue="all">
             <TabsList variant="line" aria-label="Device">
               <TabsTrigger value="all">All</TabsTrigger>
@@ -225,7 +228,7 @@ function Specimen() {
             </AlertDescription>
           </Alert>
 
-          <div className="grid grid-cols-4 gap-4">
+          <div className="grid grid-cols-4 gap-8">
             <Metric label="Visits" value="1,284" />
             <Metric label="Visitors" value="884" />
             <Metric label="Pages per visit" value="1.8" />
@@ -242,7 +245,7 @@ function Specimen() {
             </Card>
           </div>
 
-          <div className="grid grid-cols-3 gap-4">
+          <div className="grid grid-cols-3 gap-8">
             <Card className="col-span-2">
               <CardHeader>
                 <CardTitle>
@@ -284,7 +287,7 @@ function Specimen() {
               </CardContent>
             </Card>
 
-            <Card>
+            <Card variant="box">
               <CardHeader>
                 <CardTitle>
                   <h2>Sign in</h2>
@@ -326,7 +329,7 @@ function Specimen() {
             </Card>
           </div>
 
-          <div className="grid grid-cols-3 gap-4">
+          <div className="grid grid-cols-3 gap-8">
             <Card className="col-span-2">
               <CardHeader>
                 <CardTitle>
@@ -382,7 +385,7 @@ function Specimen() {
               </CardContent>
             </Card>
 
-            <div className="flex flex-col gap-4">
+            <div className="flex flex-col gap-8">
               <Card>
                 <CardContent>
                   <Empty>
