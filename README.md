@@ -39,6 +39,10 @@ corners, and Icons (`src/docs/*.mdx`). Their samples use the live variables and 
 their values from the page, so they follow `theme.css`. The toolbar switch sets
 `data-theme` on stories and docs pages alike.
 
+Templates (`src/templates/`) are whole pages to copy into a project and change:
+a dashboard, a blog post, a gallery, a sign-in page and error pages. They aren't in the
+registry, so copy the file.
+
 ## Commands
 
 ```sh

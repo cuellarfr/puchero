@@ -15,8 +15,10 @@ export default defineMain({
       order: [
         "Introduction",
         "Foundations",
-        ["Specimen", "Brand", "Color", "Type", "Spacing and corners", "Icons"],
+        ["Brand", "Color", "Type", "Spacing and corners", "Icons"],
         "Components",
+        "Templates",
+        ["Dashboard", "Blog post", "Gallery", "Sign in", "Error pages"],
       ],
     },
   ],

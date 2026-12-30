@@ -11,6 +11,7 @@ import { GLOBALS_UPDATED } from "storybook/internal/core-events"
 
 import { TooltipProvider } from "../src/components/ui/tooltip"
 import { ComponentPage } from "../src/docs/page"
+import { DocsTheme } from "../src/docs/theme-context"
 import { pucheroTheme, type ThemeName } from "./theme"
 
 // The project's CSS: Tailwind, theme.css and the fonts.
@@ -50,7 +51,11 @@ function ThemedDocsContainer(
 
   const docsTheme = React.useMemo(() => pucheroTheme(theme), [theme])
 
-  return <DocsContainer {...props} theme={docsTheme} />
+  return (
+    <DocsTheme value={theme}>
+      <DocsContainer {...props} theme={docsTheme} />
+    </DocsTheme>
+  )
 }
 
 export default definePreview({

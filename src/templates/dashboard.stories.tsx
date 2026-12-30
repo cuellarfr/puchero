@@ -2,10 +2,8 @@ import * as React from "react"
 import {
   ChartNoAxesColumn,
   CircleAlert,
-  CookingPot,
   FileText,
   Globe,
-  Inbox,
   Settings,
 } from "lucide-react"
 import { CartesianGrid, Line, LineChart, XAxis, YAxis } from "recharts"
@@ -17,8 +15,6 @@ import {
   Card,
   CardAction,
   CardContent,
-  CardDescription,
-  CardFooter,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
@@ -30,25 +26,6 @@ import {
   ChartTooltipContent,
   type ChartConfig,
 } from "@/components/ui/chart"
-import {
-  Empty,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle,
-} from "@/components/ui/empty"
-import {
-  Field,
-  FieldDescription,
-  FieldGroup,
-  FieldLabel,
-} from "@/components/ui/field"
-import { Input } from "@/components/ui/input"
-import {
-  Progress,
-  ProgressLabel,
-  ProgressValue,
-} from "@/components/ui/progress"
 import {
   Select,
   SelectContent,
@@ -72,9 +49,7 @@ import {
   SidebarProvider,
   SidebarTrigger,
 } from "@/components/ui/sidebar"
-import { Skeleton } from "@/components/ui/skeleton"
 import { ARIA_SORT, SortButton } from "@/components/ui/sort-button"
-import { Spinner } from "@/components/ui/spinner"
 import { Stat, StatStrip } from "@/components/ui/stat-strip"
 import {
   Table,
@@ -86,16 +61,32 @@ import {
 } from "@/components/ui/table"
 import { TableBar } from "@/components/ui/table-bar"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { Logo } from "./logo"
 
 const meta = preview.meta({
-  title: "Foundations/Specimen",
+  title: "Templates/Dashboard",
+  tags: ["autodocs"],
   parameters: {
     layout: "fullscreen",
+    frame: 800,
     docs: {
       description: {
-        component: `The components on one screen, laid out like pilota's overview. Use it to judge a change to the theme: switch light and dark, and compare it with the screenshot from before the change.`,
+        component: `An app's main screen: a side menu, a top bar, key numbers, a chart and two tables. It's laid out like pilota's overview.`,
       },
     },
+    usage: `
+## When to use it
+
+- For a tool people open often to see how things are going.
+- For a page to read, start from the [blog post](?path=/docs/templates-blog-post--docs).
+
+## How to use it
+
+- **Put the most important numbers first,** and keep them to four or so.
+- **Say what each number compares with,** such as the week before.
+- **Take out what you don't need.** The tabs, the alert and the margin note can all go.
+- **On a phone,** the menu becomes a panel and the tables go one under the other.
+`,
   },
 })
 
@@ -152,7 +143,7 @@ const MENU = [
   { title: "Sources", icon: Globe },
 ]
 
-function Specimen() {
+function Dashboard() {
   const [selected, setSelected] = React.useState("/blog/design-systems")
   return (
     <SidebarProvider className="min-h-svh">
@@ -161,16 +152,10 @@ function Specimen() {
         <SidebarHeader className="h-12 justify-center border-b border-transparent">
           <div className="flex items-center gap-2 px-1">
             <SidebarTrigger />
-            {/* The app's mark. Folded, only the menu button fits. */}
-            <span
-              aria-hidden="true"
-              className="flex size-6 shrink-0 items-center justify-center rounded-md bg-foreground text-background group-data-[collapsible=icon]:hidden"
-            >
-              <CookingPot className="size-4" />
-            </span>
-            <span className="text-base font-semibold group-data-[collapsible=icon]:hidden">
-              puchero
-            </span>
+            {/* Folded, only the menu button fits. */}
+            <div className="group-data-[collapsible=icon]:hidden">
+              <Logo app="pilota" />
+            </div>
           </div>
         </SidebarHeader>
         <SidebarContent role="navigation" aria-label="Main">
@@ -436,89 +421,6 @@ function Specimen() {
                 </CardContent>
               </Card>
             </div>
-
-            {/* The components the mockup doesn't show. */}
-            <div className="grid grid-cols-1 items-start gap-8 @xl:grid-cols-2 @4xl:grid-cols-3">
-              <Card variant="box">
-                <CardHeader>
-                  <CardTitle>
-                    <h2>Sign in</h2>
-                  </CardTitle>
-                  <CardDescription>To see your own sites.</CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <FieldGroup>
-                    <Field>
-                      <FieldLabel htmlFor="specimen-email">Email</FieldLabel>
-                      <Input
-                        id="specimen-email"
-                        type="email"
-                        placeholder="you@example.com"
-                      />
-                    </Field>
-                    <Field>
-                      <FieldLabel htmlFor="specimen-password">
-                        Password
-                      </FieldLabel>
-                      <Input
-                        id="specimen-password"
-                        type="password"
-                        aria-describedby="specimen-password-description"
-                      />
-                      <FieldDescription id="specimen-password-description">
-                        At least 12 characters.
-                      </FieldDescription>
-                    </Field>
-                  </FieldGroup>
-                </CardContent>
-                <CardFooter className="gap-2">
-                  <Button>Sign in</Button>
-                  <Button variant="ghost">
-                    <Spinner aria-hidden="true" />
-                    Checking
-                  </Button>
-                </CardFooter>
-              </Card>
-
-              <Empty>
-                <EmptyHeader>
-                  <EmptyMedia variant="icon">
-                    <Inbox aria-hidden="true" />
-                  </EmptyMedia>
-                  <EmptyTitle>No visits from search yet</EmptyTitle>
-                  <EmptyDescription>
-                    They'll show here once they start.
-                  </EmptyDescription>
-                </EmptyHeader>
-              </Empty>
-
-              <div className="flex flex-col gap-8">
-                <Progress value={38}>
-                  <ProgressLabel>Share of visits on mobile</ProgressLabel>
-                  <ProgressValue />
-                </Progress>
-                <div className="flex flex-col gap-2">
-                  <Skeleton className="h-4 w-2/3" />
-                  <Skeleton className="h-4 w-full" />
-                  <Skeleton className="h-4 w-1/2" />
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  <Button size="sm">Primary</Button>
-                  <Button size="sm" variant="secondary">
-                    Secondary
-                  </Button>
-                  <Button size="sm" variant="outline">
-                    Outline
-                  </Button>
-                  <Button size="sm" variant="ghost">
-                    Ghost
-                  </Button>
-                  <Button size="sm" variant="destructive">
-                    Delete
-                  </Button>
-                </div>
-              </div>
-            </div>
           </div>
         </div>
       </SidebarInset>
@@ -526,6 +428,6 @@ function Specimen() {
   )
 }
 
-export const Dashboard = meta.story({
-  render: () => <Specimen />,
+export const Default = meta.story({
+  render: () => <Dashboard />,
 })
