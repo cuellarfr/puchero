@@ -28,8 +28,11 @@ Carlos's personal design system, built from public shadcn (MIT).
 - Orange (`--marker`) marks what's current and nothing else. Links are ink
   with an underline.
 - Newsreader bold (`font-heading font-bold`) is for titles. Everything else is
-  Inter, and so are numbers, notes and the top bar's app name and page title
+  Inter, and so are numbers, notes and the top bar's page title
   (`text-base font-semibold`).
+- An app's logo is its mark in a 32px ink circle and its name in lowercase
+  Newsreader (`font-heading text-lg font-extrabold`), the only text that heavy.
+  Use `Logo` from `src/templates/logo.tsx`; the Brand page explains it.
 - Colors: use a role first (`primary`, `success`, `blue-subtle`), and a palette
   step (`blue-600`) only when no role fits. Palette steps don't change in dark.
 - No shadows, and no box around a section unless it needs one

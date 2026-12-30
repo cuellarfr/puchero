@@ -20,7 +20,7 @@ const meta = preview
 ## When to use it
 
 - **Good for** showing who did something, in a list, a comment or an account menu.
-- **Not for** an app or a site. It's round because it's a person. For the rest, use a square mark, as in the [sidebar](?path=/docs/components-sidebar--docs).
+- **Not for** an app or a site. An avatar is a person. Those have a logo: see [Brand](?path=/docs/foundations-brand--docs).
 - If you only have initials, and the name is written right beside them, ask if the avatar adds anything.
 
 ## How to use it

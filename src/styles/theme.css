@@ -243,8 +243,8 @@
 
   /*
    * Type: names only. Each project loads the font files itself.
-   * Newsreader, in bold, is for titles; everything else is Inter, and so are
-   * the app's name and page title in the top bar.
+   * Newsreader, in bold, is for titles, and heavier for an app's logo.
+   * Everything else is Inter, and so is the page title in the top bar.
    */
   --font-sans: "Inter Variable", Inter, ui-sans-serif, system-ui, sans-serif;
   --font-heading: "Newsreader Variable", Newsreader, Georgia, serif;

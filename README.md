@@ -29,8 +29,8 @@ as plain CSS, with no Tailwind syntax, so any site can load it:
 The colors are from [Flexoki](https://stephango.com/flexoki) by Steph Ango
 (MIT). `theme.css` starts with its full palette, then says what each role uses. Orange marks what's current and
 nothing else, and links are ink with an underline. Every corner is 2px. Titles
-are Newsreader in bold and everything else is Inter, including the app's name
-and page title in the top bar, in Tailwind's size names with larger values. The 0.25rem spacing unit is Tailwind's default.
+are Newsreader in bold, app logos are heavier still, and everything else is
+Inter, including the page title in the top bar, in Tailwind's size names with larger values. The 0.25rem spacing unit is Tailwind's default.
 
 ## Docs
 

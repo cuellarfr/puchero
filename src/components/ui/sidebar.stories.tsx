@@ -1,15 +1,10 @@
 import * as React from "react"
-import {
-  Activity,
-  ChartNoAxesColumn,
-  FileText,
-  Globe,
-  Settings,
-} from "lucide-react"
+import { ChartNoAxesColumn, FileText, Globe, Settings } from "lucide-react"
 import { expect, userEvent, waitFor, within } from "storybook/test"
 
 import preview from "../../../.storybook/preview"
 import { controls, note, oneOf } from "@/docs/controls"
+import { Logo } from "@/templates/logo"
 import {
   Sidebar,
   SidebarContent,
@@ -44,21 +39,21 @@ const meta = preview.meta({
 - **Build it in this order:** \`SidebarProvider\` around everything, the menu in \`Sidebar\`, and the page in \`SidebarInset\`. \`SidebarInset\` is the page's \`<main>\`, so don't add another inside it.
 - **Mark the current page** with \`isActive\`. For links, use \`render={<a href="…" />}\`.
 - **Let it fold.** \`collapsible="icon"\` leaves a strip of icons. Give each \`SidebarMenuButton\` a \`tooltip\`, so the names still show.
-- **Put a \`SidebarTrigger\` first in \`SidebarHeader\`.** When the menu folds, hide the mark and the name, and keep the button. ⌘B or Ctrl+B folds it too, and a cookie remembers it.
+- **Put a \`SidebarTrigger\` first in \`SidebarHeader\`.** When the menu folds, hide the logo and keep the button. ⌘B or Ctrl+B folds it too, and a cookie remembers it.
 - **Add a second \`SidebarTrigger\` to the page header,** with \`md:hidden\`. Below 768px the menu becomes a sheet, and this button opens it.
-- **Put a mark beside the app's name:** a 16px Lucide icon in a 24px ink square, one per app.
-- **Use Inter for the name and the page title,** with \`text-base font-semibold\`. Give \`SidebarHeader\` the page header's height, so the two line up.
+- **Put the app's logo beside it:** its mark in an ink circle, then its name. See [Brand](?path=/docs/foundations-brand--docs).
+- **Use Inter for the page title,** with \`text-base font-semibold\`. Give \`SidebarHeader\` the page header's height, so the logo and the title line up.
 
 ## Accessibility
 
-Name the menu with \`role="navigation"\` and an \`aria-label\` on \`SidebarContent\`. The mark is \`aria-hidden\`, because the name is right beside it.
+Name the menu with \`role="navigation"\` and an \`aria-label\` on \`SidebarContent\`. The logo's mark is \`aria-hidden\`, because the name is right beside it.
 `,
     layout: "fullscreen",
+    frame: 420,
     docs: {
       description: {
         component: `The app's side menu, with the page beside it. It keeps the main views one press away.`,
       },
-      story: { inline: false, height: "420px" },
     },
   },
 })
@@ -85,16 +80,10 @@ function Example({
         <SidebarHeader className="h-12 justify-center border-b border-transparent">
           <div className="flex items-center gap-2 px-1">
             <SidebarTrigger />
-            {/* The app's mark. Folded, only the menu button fits. */}
-            <span
-              aria-hidden="true"
-              className="flex size-6 shrink-0 items-center justify-center rounded-md bg-foreground text-background group-data-[collapsible=icon]:hidden"
-            >
-              <Activity className="size-4" />
-            </span>
-            <span className="text-base font-semibold group-data-[collapsible=icon]:hidden">
-              pilota
-            </span>
+            {/* Folded, only the menu button fits. */}
+            <div className="group-data-[collapsible=icon]:hidden">
+              <Logo app="pilota" />
+            </div>
           </div>
         </SidebarHeader>
         <SidebarContent role="navigation" aria-label="Main">
@@ -191,9 +180,12 @@ export const Collapsed = meta.story({
 
 // On a phone the menu is a sheet: the trigger opens it over the page.
 export const OnPhone = meta.story({
-  parameters: note(
-    `Below 768px the menu opens over the page as a [sheet](?path=/docs/components-sheet--docs), and closes with its own button. This example needs a narrow screen: open it on its own to see it at phone width.`
-  ),
+  parameters: {
+    frameWidth: 375,
+    ...note(
+      `Below 768px the menu opens over the page as a [sheet](?path=/docs/components-sheet--docs), and closes with its own button.`
+    ),
+  },
   render: () => <Example />,
   globals: { viewport: { value: "mobile1", isRotated: false } },
   play: async ({ canvas, canvasElement }) => {
