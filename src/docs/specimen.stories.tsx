@@ -157,7 +157,8 @@ function Specimen() {
   return (
     <SidebarProvider className="min-h-svh">
       <Sidebar collapsible="icon">
-        <SidebarHeader>
+        {/* As tall as the page header, so the name and the title line up. */}
+        <SidebarHeader className="h-12 justify-center border-b border-transparent">
           <span className="px-2 font-heading text-lg font-semibold group-data-[collapsible=icon]:hidden">
             puchero
           </span>
@@ -202,7 +203,7 @@ function Specimen() {
             orientation="vertical"
             className="h-4 data-vertical:self-center"
           />
-          <h1 className="font-heading text-2xl font-semibold">Overview</h1>
+          <h1 className="font-heading text-lg font-semibold">Overview</h1>
           <div className="ml-auto flex items-center gap-2">
             <Select items={PERIODS} defaultValue="7d">
               <SelectTrigger aria-label="Period" className="w-36">
