@@ -1,6 +1,8 @@
+import * as React from "react"
 import { expect, userEvent, waitFor, within } from "storybook/test"
 
 import preview from "../../../.storybook/preview"
+import { controls, oneOf, toggle } from "@/docs/controls"
 import { Button } from "./button"
 import { Detail, DetailList } from "./detail-list"
 import {
@@ -33,9 +35,20 @@ const meta = preview.meta({
   },
 })
 
-function Visit({ defaultOpen }: { defaultOpen?: boolean }) {
+function Visit({
+  defaultOpen,
+  swipeDirection,
+  showSwipeHandle = true,
+}: Pick<
+  React.ComponentProps<typeof Drawer>,
+  "defaultOpen" | "swipeDirection" | "showSwipeHandle"
+>) {
   return (
-    <Drawer defaultOpen={defaultOpen} showSwipeHandle>
+    <Drawer
+      defaultOpen={defaultOpen}
+      swipeDirection={swipeDirection}
+      showSwipeHandle={showSwipeHandle}
+    >
       <DrawerTrigger render={<Button variant="outline" />}>
         Show visit
       </DrawerTrigger>
@@ -57,7 +70,15 @@ function Visit({ defaultOpen }: { defaultOpen?: boolean }) {
 }
 
 export const Default = meta.story({
-  render: () => <Visit />,
+  args: { swipeDirection: "down", showSwipeHandle: true },
+  argTypes: {
+    swipeDirection: oneOf("down", "up", "left", "right"),
+    showSwipeHandle: toggle,
+  },
+  parameters: controls("swipeDirection", "showSwipeHandle"),
+  render: ({ swipeDirection, showSwipeHandle }) => (
+    <Visit swipeDirection={swipeDirection} showSwipeHandle={showSwipeHandle} />
+  ),
   play: async ({ canvas, canvasElement }) => {
     const trigger = canvas.getByRole("button", { name: "Show visit" })
     const body = within(canvasElement.ownerDocument.body)

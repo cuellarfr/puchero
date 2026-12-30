@@ -1,6 +1,7 @@
 import { expect, userEvent, waitFor } from "storybook/test"
 
 import preview from "../../../.storybook/preview"
+import { controls, toggle } from "@/docs/controls"
 import {
   Accordion,
   AccordionContent,
@@ -8,36 +9,47 @@ import {
   AccordionTrigger,
 } from "./accordion"
 
-const meta = preview.meta({
-  title: "Components/Accordion",
-  component: Accordion,
-  tags: ["autodocs"],
-  parameters: {
-    docs: {
-      description: {
-        component: `Headings that open and close the text under them, such as a list of questions.
+const meta = preview
+  .type<{ args: { multiple?: boolean; disabled?: boolean } }>()
+  .meta({
+    title: "Components/Accordion",
+    component: Accordion,
+    tags: ["autodocs"],
+    parameters: {
+      docs: {
+        description: {
+          component: `Headings that open and close the text under them, such as a list of questions.
 
 - Use it when people need only one or two of the sections. If they'll read most of it, show it all.
 - One section is open at a time. For several, use \`multiple\`.
 - \`defaultValue={["visitors"]}\` opens a section at the start. The value is always a list.
 - Each heading is an \`<h3>\`. The arrow turns when the section is open.
 - For views of the same thing, use tabs.`,
+        },
       },
     },
-  },
-  decorators: [
-    (Story) => (
-      <div className="w-96 max-w-full">
-        <Story />
-      </div>
-    ),
-  ],
-})
+    decorators: [
+      (Story) => (
+        <div className="w-96 max-w-full">
+          <Story />
+        </div>
+      ),
+    ],
+  })
 
-function Questions({ multiple }: { multiple?: boolean }) {
+function Questions({
+  multiple,
+  disabled,
+}: {
+  multiple?: boolean
+  disabled?: boolean
+}) {
   return (
     <Accordion
+      // Start again when it changes, so the control shows its effect.
+      key={String(multiple)}
       multiple={multiple}
+      disabled={disabled}
       defaultValue={multiple ? ["visitors", "cookies"] : ["visitors"]}
     >
       <AccordionItem value="visitors">
@@ -66,7 +78,12 @@ function Questions({ multiple }: { multiple?: boolean }) {
 }
 
 export const Default = meta.story({
-  render: () => <Questions />,
+  args: { multiple: false, disabled: false },
+  argTypes: { multiple: toggle, disabled: toggle },
+  parameters: controls("multiple", "disabled"),
+  render: ({ multiple, disabled }) => (
+    <Questions multiple={multiple} disabled={disabled} />
+  ),
   play: async ({ canvas }) => {
     const visitors = canvas.getByRole("button", { name: /visitors/ })
     const cookies = canvas.getByRole("button", { name: /cookies/ })

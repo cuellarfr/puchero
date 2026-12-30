@@ -1,4 +1,5 @@
 import preview from "../../../.storybook/preview"
+import { controls, text } from "@/docs/controls"
 import { MarginNote } from "./margin-note"
 
 const meta = preview.meta({
@@ -26,7 +27,17 @@ const note = (
 )
 
 export const Default = meta.story({
-  render: () => <div className="w-52">{note}</div>,
+  args: {
+    children:
+      "The design systems post went out on Thursday and brought the busiest day of the week.",
+  },
+  argTypes: { children: text },
+  parameters: controls("children"),
+  render: ({ children }) => (
+    <div className="w-52">
+      <MarginNote>{children}</MarginNote>
+    </div>
+  ),
 })
 
 // Beside its subject when there's room, and below it when there isn't.

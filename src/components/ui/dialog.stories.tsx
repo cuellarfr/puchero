@@ -1,6 +1,7 @@
 import { expect, userEvent, waitFor, within } from "storybook/test"
 
 import preview from "../../../.storybook/preview"
+import { controls, text, toggle } from "@/docs/controls"
 import { Button } from "./button"
 import {
   Dialog,
@@ -15,37 +16,49 @@ import {
 import { Field, FieldLabel } from "./field"
 import { Input } from "./input"
 
-const meta = preview.meta({
-  title: "Components/Dialog",
-  component: Dialog,
-  tags: ["autodocs"],
-  parameters: {
-    docs: {
-      description: {
-        component: `A small window over the page, for a short task such as adding a site.
+const meta = preview
+  .type<{
+    args: { title?: string; description?: string; showCloseButton?: boolean }
+  }>()
+  .meta({
+    title: "Components/Dialog",
+    component: Dialog,
+    tags: ["autodocs"],
+    parameters: {
+      docs: {
+        description: {
+          component: `A small window over the page, for a short task such as adding a site.
 
 - Always include a \`DialogTitle\`: it names the dialog for screen readers.
 - Focus moves into the dialog when it opens, and back to the button when it closes. Escape, the X and a click outside close it.
 - To ask before something that can't be undone, use an alert dialog. For detail on one item, use a sheet.
 - The main button goes last in \`DialogFooter\`, and says what it does: "Add site", not "OK".
 - It's at most 384px wide. For more, use \`className="sm:max-w-lg"\`.`,
+        },
       },
     },
-  },
-})
+  })
 
-function AddSite({ defaultOpen }: { defaultOpen?: boolean }) {
+function AddSite({
+  defaultOpen,
+  title = "Add a site",
+  description = "Its visits show up here after the first one.",
+  showCloseButton,
+}: {
+  defaultOpen?: boolean
+  title?: string
+  description?: string
+  showCloseButton?: boolean
+}) {
   return (
     <Dialog defaultOpen={defaultOpen}>
       <DialogTrigger render={<Button variant="outline" />}>
         Add a site
       </DialogTrigger>
-      <DialogContent>
+      <DialogContent showCloseButton={showCloseButton}>
         <DialogHeader>
-          <DialogTitle>Add a site</DialogTitle>
-          <DialogDescription>
-            Its visits show up here after the first one.
-          </DialogDescription>
+          <DialogTitle>{title}</DialogTitle>
+          <DialogDescription>{description}</DialogDescription>
         </DialogHeader>
         <Field>
           <FieldLabel htmlFor="site">Address</FieldLabel>
@@ -63,7 +76,20 @@ function AddSite({ defaultOpen }: { defaultOpen?: boolean }) {
 }
 
 export const Default = meta.story({
-  render: () => <AddSite />,
+  args: {
+    title: "Add a site",
+    description: "Its visits show up here after the first one.",
+    showCloseButton: true,
+  },
+  argTypes: { title: text, description: text, showCloseButton: toggle },
+  parameters: controls("title", "description", "showCloseButton"),
+  render: ({ title, description, showCloseButton }) => (
+    <AddSite
+      title={title}
+      description={description}
+      showCloseButton={showCloseButton}
+    />
+  ),
   play: async ({ canvas, canvasElement }) => {
     const trigger = canvas.getByRole("button", { name: "Add a site" })
     const body = within(canvasElement.ownerDocument.body)

@@ -1,6 +1,7 @@
 import { expect, userEvent, waitFor, within } from "storybook/test"
 
 import preview from "../../../.storybook/preview"
+import { ALIGN, SIDES, controls } from "@/docs/controls"
 import { Button } from "./button"
 import {
   Popover,
@@ -11,31 +12,46 @@ import {
   PopoverTrigger,
 } from "./popover"
 
-const meta = preview.meta({
-  title: "Components/Popover",
-  component: Popover,
-  tags: ["autodocs"],
-  parameters: {
-    docs: {
-      description: {
-        component: `A small panel next to its button, for a control or a short explanation. The page behind stays usable.
+const meta = preview
+  .type<{
+    args: {
+      side?: "top" | "right" | "bottom" | "left"
+      align?: "start" | "center" | "end"
+    }
+  }>()
+  .meta({
+    title: "Components/Popover",
+    component: Popover,
+    tags: ["autodocs"],
+    parameters: {
+      docs: {
+        description: {
+          component: `A small panel next to its button, for a control or a short explanation. The page behind stays usable.
 
 - Give it a name: a \`PopoverTitle\`, or \`aria-label\` on \`PopoverContent\`.
 - For a list of actions, use a dropdown menu. For a few words about a button, use a tooltip. For a task with several fields, use a dialog.
 - It's 288px wide. To fit its content, use \`className="w-auto"\`.
 - Escape and a click outside close it, and focus goes back to the button.`,
+        },
       },
     },
-  },
-})
+  })
 
-function AboutVisitors({ defaultOpen }: { defaultOpen?: boolean }) {
+function AboutVisitors({
+  defaultOpen,
+  side,
+  align = "start",
+}: {
+  defaultOpen?: boolean
+  side?: "top" | "right" | "bottom" | "left"
+  align?: "start" | "center" | "end"
+}) {
   return (
     <Popover defaultOpen={defaultOpen}>
       <PopoverTrigger render={<Button variant="outline" />}>
         How are visitors counted?
       </PopoverTrigger>
-      <PopoverContent align="start">
+      <PopoverContent side={side} align={align}>
         <PopoverHeader>
           <PopoverTitle>Visitors</PopoverTitle>
           <PopoverDescription>
@@ -49,7 +65,11 @@ function AboutVisitors({ defaultOpen }: { defaultOpen?: boolean }) {
 }
 
 export const Default = meta.story({
-  render: () => <AboutVisitors />,
+  args: { side: "bottom", align: "start" },
+  argTypes: { side: SIDES, align: ALIGN },
+  // In the middle, so there is room on every side.
+  parameters: { layout: "centered", ...controls("side", "align") },
+  render: ({ side, align }) => <AboutVisitors side={side} align={align} />,
   play: async ({ canvas, canvasElement }) => {
     const trigger = canvas.getByRole("button")
     const body = within(canvasElement.ownerDocument.body)

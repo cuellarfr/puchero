@@ -1,6 +1,7 @@
 import { expect, userEvent, waitFor, within } from "storybook/test"
 
 import preview from "../../../.storybook/preview"
+import { SIDES, controls, toggle } from "@/docs/controls"
 import { Button } from "./button"
 import { Detail, DetailList } from "./detail-list"
 import {
@@ -14,23 +15,30 @@ import {
   SheetTrigger,
 } from "./sheet"
 
-const meta = preview.meta({
-  title: "Components/Sheet",
-  component: Sheet,
-  tags: ["autodocs"],
-  parameters: {
-    docs: {
-      description: {
-        component: `A panel that slides in from an edge, over the page, for detail on one item.
+const meta = preview
+  .type<{
+    args: {
+      side?: "top" | "right" | "bottom" | "left"
+      showCloseButton?: boolean
+    }
+  }>()
+  .meta({
+    title: "Components/Sheet",
+    component: Sheet,
+    tags: ["autodocs"],
+    parameters: {
+      docs: {
+        description: {
+          component: `A panel that slides in from an edge, over the page, for detail on one item.
 
 - \`side\` on \`SheetContent\`: \`right\` (default), \`left\`, \`top\` or \`bottom\`.
 - Always include a \`SheetTitle\`: it names the dialog for screen readers.
 - Focus moves into the sheet when it opens, and back to the trigger when it closes; Escape closes it.
 - To make a side sheet wider, use the same \`data-[side=right]:\` prefix as the stock width rules, or they win: \`className="data-[side=right]:w-full data-[side=right]:sm:max-w-xl"\`.`,
+        },
       },
     },
-  },
-})
+  })
 
 function VisitDetails() {
   return (
@@ -44,10 +52,17 @@ function VisitDetails() {
 
 // The way pilota uses it: one visit, from the right, made wider.
 export const Visit = meta.story({
-  render: () => (
+  args: { side: "right", showCloseButton: true },
+  argTypes: { side: SIDES, showCloseButton: toggle },
+  parameters: controls("side", "showCloseButton"),
+  render: ({ side, showCloseButton }) => (
     <Sheet>
       <SheetTrigger render={<Button variant="outline">Open visit</Button>} />
-      <SheetContent className="data-[side=right]:w-full data-[side=right]:sm:max-w-xl">
+      <SheetContent
+        side={side}
+        showCloseButton={showCloseButton}
+        className="data-[side=right]:w-full data-[side=right]:sm:max-w-xl"
+      >
         <SheetHeader>
           <SheetTitle>Visit from Lyon</SheetTitle>
           <SheetDescription>Today at 14:32, 4 pages</SheetDescription>

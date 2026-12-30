@@ -1,6 +1,7 @@
 import { MoreHorizontal } from "lucide-react"
 
 import preview from "../../../.storybook/preview"
+import { controls, oneOf, text } from "@/docs/controls"
 import { Button } from "./button"
 import {
   Card,
@@ -12,41 +13,56 @@ import {
   CardTitle,
 } from "./card"
 
-const meta = preview.meta({
-  title: "Components/Card",
-  component: Card,
-  tags: ["autodocs"],
-  parameters: {
-    docs: {
-      description: {
-        component: `Groups one topic: a header with title, description and an optional action, then content and an optional footer.
+const meta = preview
+  .type<{ args: { title?: string; description?: string } }>()
+  .meta({
+    title: "Components/Card",
+    component: Card,
+    tags: ["autodocs"],
+    parameters: {
+      docs: {
+        description: {
+          component: `Groups one topic: a header with title, description and an optional action, then content and an optional footer.
 
 - A card has no box by default (\`variant="plain"\`), and lines up with the page around it. Leave more space between plain cards, such as \`gap-8\`, because no line separates them.
 - Use \`variant="box"\` when something needs to stand apart, such as a sign-in form.
 - Use \`size="sm"\` for tighter padding, for example in a grid of stats.
 - \`CardTitle\` is a \`<div>\`. Put a real heading inside it, such as \`<CardTitle><h2>Visitors</h2></CardTitle>\`, so screen readers can jump between cards.
 - \`CardAction\` sits at the top right of the header: use it for one small button.`,
+        },
       },
     },
-  },
-  decorators: [
-    (Story) => (
-      <div className="w-80">
-        <Story />
-      </div>
-    ),
-  ],
-})
+    decorators: [
+      (Story) => (
+        <div className="w-80">
+          <Story />
+        </div>
+      ),
+    ],
+  })
 
 // The plain card, with no box.
 export const Default = meta.story({
-  render: () => (
-    <Card>
+  args: {
+    variant: "plain",
+    size: "default",
+    title: "Visitors",
+    description: "Last 7 days",
+  },
+  argTypes: {
+    variant: oneOf("plain", "box"),
+    size: oneOf("default", "sm"),
+    title: text,
+    description: text,
+  },
+  parameters: controls("variant", "size", "title", "description"),
+  render: ({ variant, size, title, description }) => (
+    <Card variant={variant} size={size}>
       <CardHeader>
         <CardTitle>
-          <h2>Visitors</h2>
+          <h2>{title}</h2>
         </CardTitle>
-        <CardDescription>Last 7 days</CardDescription>
+        <CardDescription>{description}</CardDescription>
         <CardAction>
           <Button variant="ghost" size="icon-xs" aria-label="More options">
             <MoreHorizontal aria-hidden="true" />

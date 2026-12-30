@@ -1,12 +1,15 @@
 import preview from "../../../.storybook/preview"
+import { controls, oneOf, text } from "@/docs/controls"
 import { StatusDot } from "./status-dot"
 
 const meta = preview.meta({
   title: "Components/Status dot",
   component: StatusDot,
   tags: ["autodocs"],
-  args: { children: "3 online" },
+  args: { status: "success", children: "3 online" },
+  argTypes: { status: oneOf("success", "destructive", "off"), children: text },
   parameters: {
+    ...controls("status", "children"),
     docs: {
       description: {
         component: `puchero's own component: a small dot with a few words, such as "3 online" beside a page title.

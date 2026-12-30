@@ -1,6 +1,7 @@
 import { expect, userEvent } from "storybook/test"
 
 import preview from "../../../.storybook/preview"
+import { controls, toggle } from "@/docs/controls"
 import { Field, FieldLabel, FieldLegend, FieldSet } from "./field"
 import { RadioGroup, RadioGroupItem } from "./radio-group"
 
@@ -55,7 +56,10 @@ function Weeks({ disabled }: { disabled?: boolean }) {
 }
 
 export const Default = meta.story({
-  render: () => <Weeks />,
+  args: { disabled: false },
+  argTypes: { disabled: toggle },
+  parameters: controls("disabled"),
+  render: ({ disabled }) => <Weeks disabled={disabled} />,
   play: async ({ canvas }) => {
     const monday = canvas.getByRole("radio", { name: "Monday" })
     const sunday = canvas.getByRole("radio", { name: "Sunday" })

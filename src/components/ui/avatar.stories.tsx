@@ -1,4 +1,5 @@
 import preview from "../../../.storybook/preview"
+import { controls, oneOf, text, toggle } from "@/docs/controls"
 import {
   Avatar,
   AvatarBadge,
@@ -8,24 +9,26 @@ import {
   AvatarImage,
 } from "./avatar"
 
-const meta = preview.meta({
-  title: "Components/Avatar",
-  component: Avatar,
-  tags: ["autodocs"],
-  parameters: {
-    docs: {
-      description: {
-        component: `A small round picture of a person, or their initials.
+const meta = preview
+  .type<{ args: { picture?: boolean; initials?: string } }>()
+  .meta({
+    title: "Components/Avatar",
+    component: Avatar,
+    tags: ["autodocs"],
+    parameters: {
+      docs: {
+        description: {
+          component: `A small round picture of a person, or their initials.
 
 - Always include an \`AvatarFallback\` with one or two initials, for when there's no picture or it doesn't load.
 - Next to the person's name, the picture says nothing new: use \`alt=""\`, and \`aria-hidden\` on the initials. On its own, put the name in \`alt\`.
 - Three sizes: \`sm\` (24px, with one initial), the default (32px) and \`lg\` (40px).
 - \`AvatarGroup\` overlaps several, and \`AvatarGroupCount\` says how many more there are.
 - It's round because it's a person. For an app or a site, use a square mark, as in the sidebar.`,
+        },
       },
     },
-  },
-})
+  })
 
 // A drawing, so the story doesn't load a picture from the web.
 const PICTURE =
@@ -35,10 +38,17 @@ const PICTURE =
   )
 
 export const Default = meta.story({
-  render: () => (
-    <Avatar>
-      <AvatarImage src={PICTURE} alt="Ana Ruiz" />
-      <AvatarFallback>AR</AvatarFallback>
+  args: { size: "default", picture: true, initials: "AR" },
+  argTypes: {
+    size: oneOf("default", "sm", "lg"),
+    picture: toggle,
+    initials: { ...text, if: { arg: "picture", truthy: false } },
+  },
+  parameters: controls("size", "picture", "initials"),
+  render: ({ size, picture, initials }) => (
+    <Avatar size={size}>
+      {picture && <AvatarImage src={PICTURE} alt="Ana Ruiz" />}
+      <AvatarFallback>{initials}</AvatarFallback>
     </Avatar>
   ),
 })

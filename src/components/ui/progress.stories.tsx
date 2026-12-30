@@ -1,7 +1,8 @@
 import preview from "../../../.storybook/preview"
+import { controls, number, text } from "@/docs/controls"
 import { Progress, ProgressLabel, ProgressValue } from "./progress"
 
-const meta = preview.meta({
+const meta = preview.type<{ args: { label?: string } }>().meta({
   title: "Components/Progress",
   component: Progress,
   tags: ["autodocs"],
@@ -25,9 +26,12 @@ const meta = preview.meta({
 })
 
 export const Default = meta.story({
-  render: () => (
-    <Progress value={64}>
-      <ProgressLabel>Share of mobile visits</ProgressLabel>
+  args: { value: 64, label: "Share of mobile visits" },
+  argTypes: { value: number(0, 100), label: text },
+  parameters: controls("value", "label"),
+  render: ({ value, label }) => (
+    <Progress value={value}>
+      <ProgressLabel>{label}</ProgressLabel>
       <ProgressValue />
     </Progress>
   ),

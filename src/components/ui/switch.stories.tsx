@@ -1,10 +1,11 @@
 import { expect, userEvent } from "storybook/test"
 
 import preview from "../../../.storybook/preview"
+import { controls, oneOf, text, toggle } from "@/docs/controls"
 import { Field, FieldContent, FieldDescription, FieldLabel } from "./field"
 import { Switch } from "./switch"
 
-const meta = preview.meta({
+const meta = preview.type<{ args: { label?: string } }>().meta({
   title: "Components/Switch",
   component: Switch,
   tags: ["autodocs"],
@@ -30,15 +31,23 @@ const meta = preview.meta({
 })
 
 export const Default = meta.story({
-  render: () => (
-    <Field orientation="horizontal">
+  args: { label: "Email me a weekly report", size: "default", disabled: false },
+  argTypes: { label: text, size: oneOf("default", "sm"), disabled: toggle },
+  parameters: controls("label", "size", "disabled"),
+  render: ({ label, size, disabled }) => (
+    <Field orientation="horizontal" data-disabled={disabled}>
       <FieldContent>
-        <FieldLabel htmlFor="report">Email me a weekly report</FieldLabel>
+        <FieldLabel htmlFor="report">{label}</FieldLabel>
         <FieldDescription id="report-description">
           Every Monday morning.
         </FieldDescription>
       </FieldContent>
-      <Switch id="report" aria-describedby="report-description" />
+      <Switch
+        id="report"
+        size={size}
+        disabled={disabled}
+        aria-describedby="report-description"
+      />
     </Field>
   ),
   play: async ({ canvas }) => {

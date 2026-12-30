@@ -1,6 +1,7 @@
 import { expect, userEvent } from "storybook/test"
 
 import preview from "../../../.storybook/preview"
+import { controls, text, toggle } from "@/docs/controls"
 import { Field, FieldDescription, FieldError, FieldLabel } from "./field"
 import { Textarea } from "./textarea"
 
@@ -29,10 +30,18 @@ const meta = preview.meta({
 })
 
 export const Default = meta.story({
-  render: () => (
-    <Field>
+  args: { placeholder: "", disabled: false },
+  argTypes: { placeholder: text, disabled: toggle },
+  parameters: controls("placeholder", "disabled"),
+  render: ({ placeholder, disabled }) => (
+    <Field data-disabled={disabled}>
       <FieldLabel htmlFor="note">Note</FieldLabel>
-      <Textarea id="note" aria-describedby="note-description" />
+      <Textarea
+        id="note"
+        aria-describedby="note-description"
+        placeholder={placeholder}
+        disabled={disabled}
+      />
       <FieldDescription id="note-description">
         Only you can see it.
       </FieldDescription>
@@ -48,6 +57,8 @@ export const Default = meta.story({
     await expect(note).toHaveValue("New post\nNewsletter\nTalk\nTrip")
     // It grows with the text.
     await expect(note.clientHeight).toBeGreaterThan(before)
+    // Empty it again, so the placeholder control has something to show.
+    await userEvent.clear(note)
   },
 })
 

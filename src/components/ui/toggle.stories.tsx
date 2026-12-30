@@ -2,9 +2,10 @@ import { PinIcon } from "lucide-react"
 import { expect, userEvent } from "storybook/test"
 
 import preview from "../../../.storybook/preview"
+import { controls, oneOf, text, toggle } from "@/docs/controls"
 import { Toggle } from "./toggle"
 
-const meta = preview.meta({
+const meta = preview.type<{ args: { label?: string } }>().meta({
   title: "Components/Toggle",
   component: Toggle,
   tags: ["autodocs"],
@@ -23,10 +24,23 @@ const meta = preview.meta({
 })
 
 export const Default = meta.story({
-  render: () => (
-    <Toggle>
+  args: {
+    label: "Pin",
+    variant: "default",
+    size: "default",
+    disabled: false,
+  },
+  argTypes: {
+    label: text,
+    variant: oneOf("default", "outline"),
+    size: oneOf("default", "sm", "lg"),
+    disabled: toggle,
+  },
+  parameters: controls("label", "variant", "size", "disabled"),
+  render: ({ label, variant, size, disabled }) => (
+    <Toggle variant={variant} size={size} disabled={disabled}>
       <PinIcon data-icon="inline-start" aria-hidden="true" />
-      Pin
+      {label}
     </Toggle>
   ),
   play: async ({ canvas }) => {

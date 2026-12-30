@@ -12,7 +12,7 @@ import { themes } from "storybook/theming"
 
 import { TooltipProvider } from "../src/components/ui/tooltip"
 
-// The project's CSS: Tailwind, theme.css and the Source fonts.
+// The project's CSS: Tailwind, theme.css and the fonts.
 import "../src/styles/tailwind.css"
 
 type ThemeName = "light" | "dark"
@@ -75,12 +75,9 @@ export default definePreview({
     }),
   ],
   parameters: {
-    controls: {
-      matchers: {
-        color: /(background|color)$/i,
-        date: /Date$/i,
-      },
-    },
+    // Hide every control unless a story lists it, so none is shown that does
+    // nothing. See src/docs/controls.ts.
+    controls: { include: [] },
     docs: {
       container: ThemedDocsContainer,
     },

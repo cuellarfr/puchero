@@ -1,3 +1,4 @@
+import * as React from "react"
 import {
   Activity,
   ChartNoAxesColumn,
@@ -8,6 +9,7 @@ import {
 import { expect, userEvent, waitFor, within } from "storybook/test"
 
 import preview from "../../../.storybook/preview"
+import { controls, oneOf } from "@/docs/controls"
 import {
   Sidebar,
   SidebarContent,
@@ -54,10 +56,18 @@ const ITEMS = [
   { title: "Sources", icon: Globe },
 ]
 
-function Example({ defaultOpen = true }: { defaultOpen?: boolean }) {
+function Example({
+  defaultOpen = true,
+  side,
+  variant,
+  collapsible = "icon",
+}: { defaultOpen?: boolean } & Pick<
+  React.ComponentProps<typeof Sidebar>,
+  "side" | "variant" | "collapsible"
+>) {
   return (
     <SidebarProvider defaultOpen={defaultOpen} className="min-h-[420px]">
-      <Sidebar collapsible="icon">
+      <Sidebar side={side} variant={variant} collapsible={collapsible}>
         {/* As tall as the page header, so the name and the title line up. */}
         <SidebarHeader className="h-12 justify-center border-b border-transparent">
           <div className="flex items-center gap-2 px-1">
@@ -123,7 +133,16 @@ function Example({ defaultOpen = true }: { defaultOpen?: boolean }) {
 // The way pilota uses it: folds to icons, with tooltips. The test folds and
 // unfolds it with the trigger.
 export const CollapsesToIcons = meta.story({
-  render: () => <Example />,
+  args: { side: "left", variant: "sidebar", collapsible: "icon" },
+  argTypes: {
+    side: oneOf("left", "right"),
+    variant: oneOf("sidebar", "floating", "inset"),
+    collapsible: oneOf("icon", "offcanvas", "none"),
+  },
+  parameters: controls("side", "variant", "collapsible"),
+  render: ({ side, variant, collapsible }) => (
+    <Example side={side} variant={variant} collapsible={collapsible} />
+  ),
   play: async ({ canvas, canvasElement }) => {
     const sidebar = canvasElement.querySelector<HTMLElement>(
       "[data-slot=sidebar][data-state]"

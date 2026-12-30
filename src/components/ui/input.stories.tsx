@@ -1,4 +1,5 @@
 import preview from "../../../.storybook/preview"
+import { controls, oneOf, text, toggle } from "@/docs/controls"
 import { Input } from "./input"
 
 const meta = preview.meta({
@@ -6,6 +7,7 @@ const meta = preview.meta({
   component: Input,
   tags: ["autodocs"],
   parameters: {
+    ...controls("placeholder", "type", "disabled", "aria-invalid"),
     docs: {
       description: {
         component: `A one-line text box.
@@ -16,7 +18,19 @@ const meta = preview.meta({
       },
     },
   },
-  args: { "aria-label": "Search pages", placeholder: "Search pages" },
+  args: {
+    "aria-label": "Search pages",
+    placeholder: "Search pages",
+    type: "text",
+    disabled: false,
+    "aria-invalid": false,
+  },
+  argTypes: {
+    placeholder: text,
+    type: oneOf("text", "email", "password", "number", "search", "date"),
+    disabled: toggle,
+    "aria-invalid": toggle,
+  },
   decorators: [
     (Story) => (
       <div className="w-72">
@@ -31,5 +45,7 @@ export const Default = meta.story({})
 export const Disabled = meta.story({ args: { disabled: true } })
 
 export const Invalid = meta.story({
+  // It has a value, so a placeholder would never show.
+  parameters: controls("type", "disabled", "aria-invalid"),
   args: { "aria-invalid": true, defaultValue: "not a page" },
 })

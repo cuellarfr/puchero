@@ -9,6 +9,7 @@ import {
 import { expect, userEvent, waitFor, within } from "storybook/test"
 
 import preview from "../../../.storybook/preview"
+import { ALIGN, SIDES, controls } from "@/docs/controls"
 import { Button } from "./button"
 import {
   DropdownMenu,
@@ -24,14 +25,21 @@ import {
   DropdownMenuTrigger,
 } from "./dropdown-menu"
 
-const meta = preview.meta({
-  title: "Components/Dropdown menu",
-  component: DropdownMenu,
-  tags: ["autodocs"],
-  parameters: {
-    docs: {
-      description: {
-        component: `A list of actions or options that opens from a button.
+const meta = preview
+  .type<{
+    args: {
+      side?: "top" | "right" | "bottom" | "left"
+      align?: "start" | "center" | "end"
+    }
+  }>()
+  .meta({
+    title: "Components/Dropdown menu",
+    component: DropdownMenu,
+    tags: ["autodocs"],
+    parameters: {
+      docs: {
+        description: {
+          component: `A list of actions or options that opens from a button.
 
 - Use it for actions, such as export or sign out. To pick one value in a form, use a select.
 - The button needs a name. For an icon button, use \`aria-label\`.
@@ -39,12 +47,20 @@ const meta = preview.meta({
 - Put \`DropdownMenuLabel\` inside a \`DropdownMenuGroup\` or \`DropdownMenuRadioGroup\`, which it names.
 - \`variant="destructive"\` is for an action that deletes something. Put it last, after a separator, and ask first with an alert dialog.
 - Arrow keys move, typing a letter jumps, Enter chooses and Escape closes.`,
+        },
       },
     },
-  },
-})
+  })
 
-function PageMenu({ defaultOpen }: { defaultOpen?: boolean }) {
+function PageMenu({
+  defaultOpen,
+  side,
+  align,
+}: {
+  defaultOpen?: boolean
+  side?: "top" | "right" | "bottom" | "left"
+  align?: "start" | "center" | "end"
+}) {
   const [period, setPeriod] = React.useState("7d")
   const [bots, setBots] = React.useState(false)
 
@@ -55,7 +71,7 @@ function PageMenu({ defaultOpen }: { defaultOpen?: boolean }) {
       >
         <EllipsisIcon aria-hidden="true" />
       </DropdownMenuTrigger>
-      <DropdownMenuContent className="w-52">
+      <DropdownMenuContent className="w-52" side={side} align={align}>
         <DropdownMenuRadioGroup value={period} onValueChange={setPeriod}>
           <DropdownMenuLabel>Period</DropdownMenuLabel>
           <DropdownMenuRadioItem value="24h">
@@ -88,7 +104,11 @@ function PageMenu({ defaultOpen }: { defaultOpen?: boolean }) {
 
 // What pilota could use on a phone: the header's controls in one menu.
 export const Options = meta.story({
-  render: () => <PageMenu />,
+  args: { side: "bottom", align: "start" },
+  argTypes: { side: SIDES, align: ALIGN },
+  // In the middle, so there is room on every side.
+  parameters: { layout: "centered", ...controls("side", "align") },
+  render: ({ side, align }) => <PageMenu side={side} align={align} />,
   play: async ({ canvas, canvasElement }) => {
     const body = within(canvasElement.ownerDocument.body)
     const trigger = canvas.getByRole("button", { name: "Options" })

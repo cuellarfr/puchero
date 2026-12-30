@@ -1,6 +1,7 @@
 import { FlaskConicalIcon } from "lucide-react"
 
 import preview from "../../../.storybook/preview"
+import { controls, oneOf, text } from "@/docs/controls"
 import { Badge } from "./badge"
 
 const meta = preview.meta({
@@ -22,14 +23,64 @@ const meta = preview.meta({
   },
 })
 
-export const Default = meta.story()
+export const Default = meta.story({
+  args: { variant: "default" },
+  argTypes: {
+    variant: oneOf(
+      "default",
+      "secondary",
+      "destructive",
+      "outline",
+      "ghost",
+      "link"
+    ),
+    children: text,
+  },
+  parameters: controls("variant", "children"),
+})
 export const Secondary = meta.story({
+  argTypes: {
+    variant: oneOf(
+      "default",
+      "secondary",
+      "destructive",
+      "outline",
+      "ghost",
+      "link"
+    ),
+    children: text,
+  },
+  parameters: controls("variant", "children"),
   args: { variant: "secondary", children: "Phone" },
 })
 export const Outline = meta.story({
+  argTypes: {
+    variant: oneOf(
+      "default",
+      "secondary",
+      "destructive",
+      "outline",
+      "ghost",
+      "link"
+    ),
+    children: text,
+  },
+  parameters: controls("variant", "children"),
   args: { variant: "outline", children: "Draft" },
 })
 export const Destructive = meta.story({
+  argTypes: {
+    variant: oneOf(
+      "default",
+      "secondary",
+      "destructive",
+      "outline",
+      "ghost",
+      "link"
+    ),
+    children: text,
+  },
+  parameters: controls("variant", "children"),
   args: { variant: "destructive", children: "Failed" },
 })
 export const WithIcon = meta.story({

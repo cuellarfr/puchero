@@ -5,6 +5,7 @@ import {
 } from "lucide-react"
 
 import preview from "../../../.storybook/preview"
+import { controls, oneOf } from "@/docs/controls"
 import { Button } from "./button"
 import {
   ButtonGroup,
@@ -32,8 +33,11 @@ const meta = preview.meta({
 })
 
 export const Default = meta.story({
-  render: () => (
-    <ButtonGroup aria-label="Week">
+  args: { orientation: "horizontal" },
+  argTypes: { orientation: oneOf("horizontal", "vertical") },
+  parameters: controls("orientation"),
+  render: ({ orientation }) => (
+    <ButtonGroup aria-label="Week" orientation={orientation}>
       <Button variant="outline" size="icon" aria-label="Previous week">
         <ChevronLeftIcon aria-hidden="true" />
       </Button>

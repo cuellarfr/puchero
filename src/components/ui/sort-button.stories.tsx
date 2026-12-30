@@ -2,6 +2,7 @@ import * as React from "react"
 import { expect, fn, userEvent } from "storybook/test"
 
 import preview from "../../../.storybook/preview"
+import { controls, oneOf, text } from "@/docs/controls"
 import { ARIA_SORT, SortButton, type SortDirection } from "./sort-button"
 
 const meta = preview.meta({
@@ -23,11 +24,23 @@ const meta = preview.meta({
   args: { children: "Visits", onClick: fn() },
 })
 
-export const None = meta.story({ args: { direction: "none" } })
+export const None = meta.story({
+  argTypes: { direction: oneOf("none", "asc", "desc"), children: text },
+  parameters: controls("direction", "children"),
+  args: { direction: "none" },
+})
 
-export const Ascending = meta.story({ args: { direction: "asc" } })
+export const Ascending = meta.story({
+  argTypes: { direction: oneOf("none", "asc", "desc"), children: text },
+  parameters: controls("direction", "children"),
+  args: { direction: "asc" },
+})
 
-export const Descending = meta.story({ args: { direction: "desc" } })
+export const Descending = meta.story({
+  argTypes: { direction: oneOf("none", "asc", "desc"), children: text },
+  parameters: controls("direction", "children"),
+  args: { direction: "desc" },
+})
 
 function Cycling() {
   const [direction, setDirection] = React.useState<SortDirection>("none")

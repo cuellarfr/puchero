@@ -2,6 +2,7 @@ import { ArrowRight, Plus, RefreshCw } from "lucide-react"
 import { expect } from "storybook/test"
 
 import preview from "../../../.storybook/preview"
+import { controls, oneOf, text, toggle } from "@/docs/controls"
 import { cn } from "@/lib/utils"
 import { Button, buttonVariants } from "./button"
 
@@ -10,6 +11,7 @@ const meta = preview.meta({
   component: Button,
   parameters: {
     layout: "centered",
+    ...controls("variant", "size", "disabled", "children"),
     docs: {
       description: {
         component: `The main way to act on a page.
@@ -21,32 +23,33 @@ const meta = preview.meta({
     },
   },
   tags: ["autodocs"],
-  args: { children: "Button" },
+  args: {
+    children: "Button",
+    variant: "default",
+    size: "default",
+    disabled: false,
+  },
   argTypes: {
-    variant: {
-      control: "select",
-      options: [
-        "default",
-        "outline",
-        "secondary",
-        "ghost",
-        "destructive",
-        "link",
-      ],
-    },
-    size: {
-      control: "select",
-      options: [
-        "default",
-        "xs",
-        "sm",
-        "lg",
-        "icon",
-        "icon-xs",
-        "icon-sm",
-        "icon-lg",
-      ],
-    },
+    variant: oneOf(
+      "default",
+      "outline",
+      "secondary",
+      "ghost",
+      "destructive",
+      "link"
+    ),
+    size: oneOf(
+      "default",
+      "xs",
+      "sm",
+      "lg",
+      "icon",
+      "icon-xs",
+      "icon-sm",
+      "icon-lg"
+    ),
+    disabled: toggle,
+    children: text,
   },
 })
 
@@ -69,6 +72,8 @@ export const Small = meta.story({ args: { size: "sm" } })
 export const Large = meta.story({ args: { size: "lg" } })
 
 export const Icon = meta.story({
+  // The icon is an element, not text, so it has no control.
+  parameters: controls("variant", "size", "disabled"),
   args: {
     size: "icon",
     variant: "outline",
@@ -78,6 +83,8 @@ export const Icon = meta.story({
 })
 
 export const IconExtraSmall = meta.story({
+  // The icon is an element, not text, so it has no control.
+  parameters: controls("variant", "size", "disabled"),
   name: "Icon XS",
   args: {
     size: "icon-xs",
@@ -90,6 +97,8 @@ export const IconExtraSmall = meta.story({
 // A Lucide icon next to the text. data-icon tells the button which side
 // the icon is on, so it can tighten the padding on that side.
 export const WithIcon = meta.story({
+  // The icon is an element, not text, so it has no control.
+  parameters: controls("variant", "size", "disabled"),
   args: {
     children: (
       <>
@@ -107,6 +116,7 @@ export const WithIcon = meta.story({
 // Wrap it in cn() so clashing classes are removed, as Button does itself;
 // without it, the outline's border loses to border-transparent.
 export const AsLink = meta.story({
+  parameters: controls(),
   render: () => (
     <a
       href="https://ui.shadcn.com"

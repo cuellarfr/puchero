@@ -2,6 +2,7 @@ import * as React from "react"
 import { expect, userEvent } from "storybook/test"
 
 import preview from "../../../.storybook/preview"
+import { controls, number, toggle } from "@/docs/controls"
 import { Slider } from "./slider"
 
 const meta = preview.meta({
@@ -30,7 +31,17 @@ const meta = preview.meta({
   ],
 })
 
-function Days() {
+function Days({
+  min = 10,
+  max = 90,
+  step = 10,
+  disabled,
+}: {
+  min?: number
+  max?: number
+  step?: number
+  disabled?: boolean
+}) {
   const [days, setDays] = React.useState(30)
   return (
     <div className="grid gap-3 text-xs">
@@ -42,16 +53,27 @@ function Days() {
         labels={["Days to keep visits"]}
         value={days}
         onValueChange={(value) => setDays(value as number)}
-        min={10}
-        max={90}
-        step={10}
+        min={min}
+        max={max}
+        step={step}
+        disabled={disabled}
       />
     </div>
   )
 }
 
 export const Default = meta.story({
-  render: () => <Days />,
+  args: { min: 10, max: 90, step: 10, disabled: false },
+  argTypes: {
+    min: number(0, 30, 5),
+    max: number(40, 365, 5),
+    step: number(1, 30),
+    disabled: toggle,
+  },
+  parameters: controls("min", "max", "step", "disabled"),
+  render: ({ min, max, step, disabled }) => (
+    <Days min={min} max={max} step={step} disabled={disabled} />
+  ),
   play: async ({ canvas }) => {
     // One number has one handle, and the arrow keys move it.
     const handle = canvas.getByRole("slider", { name: "Days to keep visits" })

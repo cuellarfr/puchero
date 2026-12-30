@@ -1,9 +1,10 @@
 import { expect, userEvent } from "storybook/test"
 
 import preview from "../../../.storybook/preview"
+import { controls, oneOf } from "@/docs/controls"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "./tabs"
 
-const meta = preview.meta({
+const meta = preview.type<{ args: { variant?: "default" | "line" } }>().meta({
   title: "Components/Tabs",
   component: Tabs,
   tags: ["autodocs"],
@@ -22,9 +23,15 @@ const meta = preview.meta({
 
 // The way pilota uses it: the line variant, with no panels.
 export const Line = meta.story({
-  render: () => (
-    <Tabs defaultValue="7d">
-      <TabsList variant="line" aria-label="Period">
+  args: { variant: "line", orientation: "horizontal" },
+  argTypes: {
+    variant: oneOf("default", "line"),
+    orientation: oneOf("horizontal", "vertical"),
+  },
+  parameters: controls("variant", "orientation"),
+  render: ({ variant, orientation }) => (
+    <Tabs defaultValue="7d" orientation={orientation}>
+      <TabsList variant={variant} aria-label="Period">
         <TabsTrigger value="today">Today</TabsTrigger>
         <TabsTrigger value="7d">7 days</TabsTrigger>
         <TabsTrigger value="30d">30 days</TabsTrigger>

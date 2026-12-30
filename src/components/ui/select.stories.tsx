@@ -1,6 +1,7 @@
 import { expect, userEvent, waitFor, within } from "storybook/test"
 
 import preview from "../../../.storybook/preview"
+import { controls, oneOf, toggle } from "@/docs/controls"
 import {
   Select,
   SelectContent,
@@ -9,7 +10,7 @@ import {
   SelectValue,
 } from "./select"
 
-const meta = preview.meta({
+const meta = preview.type<{ args: { size?: "default" | "sm" } }>().meta({
   title: "Components/Select",
   component: Select,
   tags: ["autodocs"],
@@ -41,9 +42,12 @@ const SITES = {
 
 // The way pilota uses it: the period picker, with an interaction test.
 export const Period = meta.story({
-  render: () => (
-    <Select items={PERIODS} defaultValue="7d">
-      <SelectTrigger aria-label="Period" className="w-40">
+  args: { size: "default", disabled: false },
+  argTypes: { size: oneOf("default", "sm"), disabled: toggle },
+  parameters: controls("size", "disabled"),
+  render: ({ size, disabled }) => (
+    <Select items={PERIODS} defaultValue="7d" disabled={disabled}>
+      <SelectTrigger aria-label="Period" size={size} className="w-40">
         <SelectValue />
       </SelectTrigger>
       <SelectContent>

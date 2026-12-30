@@ -2,6 +2,7 @@ import * as React from "react"
 import { expect, userEvent } from "storybook/test"
 
 import preview from "../../../.storybook/preview"
+import { controls, text } from "@/docs/controls"
 import { Button } from "./button"
 import { FilterChip } from "./filter-chip"
 
@@ -24,7 +25,10 @@ const meta = preview.meta({
   },
 })
 
-export const Default = meta.story()
+export const Default = meta.story({
+  argTypes: { name: text, value: text },
+  parameters: controls("name", "value"),
+})
 
 const FILTERS = [
   { name: "Source", value: "Newsletter" },

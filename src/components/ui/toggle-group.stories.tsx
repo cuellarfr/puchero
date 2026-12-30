@@ -2,6 +2,7 @@ import { ChartColumnIcon, ChartLineIcon, TableIcon } from "lucide-react"
 import { expect, userEvent } from "storybook/test"
 
 import preview from "../../../.storybook/preview"
+import { controls, number, oneOf, toggle } from "@/docs/controls"
 import { ToggleGroup, ToggleGroupItem } from "./toggle-group"
 
 const meta = preview.meta({
@@ -24,11 +25,29 @@ const meta = preview.meta({
 })
 
 export const Default = meta.story({
-  render: () => (
+  args: {
+    variant: "outline",
+    size: "default",
+    spacing: 0,
+    orientation: "horizontal",
+    disabled: false,
+  },
+  argTypes: {
+    variant: oneOf("default", "outline"),
+    size: oneOf("default", "sm", "lg"),
+    spacing: number(0, 4),
+    orientation: oneOf("horizontal", "vertical"),
+    disabled: toggle,
+  },
+  parameters: controls("variant", "size", "spacing", "orientation", "disabled"),
+  render: ({ variant, size, spacing, orientation, disabled }) => (
     <ToggleGroup
       aria-label="Show as"
-      variant="outline"
-      spacing={0}
+      variant={variant}
+      size={size}
+      spacing={spacing}
+      orientation={orientation}
+      disabled={disabled}
       defaultValue={["line"]}
     >
       <ToggleGroupItem value="line" aria-label="Line chart">

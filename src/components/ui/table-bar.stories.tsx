@@ -1,6 +1,7 @@
 import { expect } from "storybook/test"
 
 import preview from "../../../.storybook/preview"
+import { controls, number } from "@/docs/controls"
 import {
   Table,
   TableBody,
@@ -37,8 +38,11 @@ const SOURCES = [
 const MAX = Math.max(...SOURCES.map((s) => s.visits))
 
 export const Default = meta.story({
-  args: { value: 0, max: MAX },
-  render: () => (
+  // The controls change the first row.
+  args: { value: 400, max: MAX },
+  argTypes: { value: number(0, 400, 10), max: number(200, 800, 10) },
+  parameters: controls("value", "max"),
+  render: ({ value, max }) => (
     <div className="w-80">
       <Table aria-label="Sources">
         <TableHeader>
@@ -48,11 +52,11 @@ export const Default = meta.story({
           </TableRow>
         </TableHeader>
         <TableBody>
-          {SOURCES.map((s) => (
+          {SOURCES.map((s, i) => (i ? s : { ...s, visits: value })).map((s) => (
             <TableRow key={s.source}>
               <TableCell className="relative">
                 {s.source}
-                <TableBar value={s.visits} max={MAX} />
+                <TableBar value={s.visits} max={max} />
               </TableCell>
               <TableCell className="text-right tabular-nums">
                 {s.visits}

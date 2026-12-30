@@ -1,3 +1,4 @@
+import * as React from "react"
 import {
   Area,
   AreaChart,
@@ -23,6 +24,7 @@ import {
 import { expect, waitFor } from "storybook/test"
 
 import preview from "../../../.storybook/preview"
+import { controls, oneOf, toggle } from "@/docs/controls"
 import {
   Card,
   CardContent,
@@ -39,14 +41,24 @@ import {
   type ChartConfig,
 } from "./chart"
 
-const meta = preview.meta({
-  title: "Components/Chart",
-  component: ChartContainer,
-  tags: ["autodocs"],
-  parameters: {
-    docs: {
-      description: {
-        component: `Charts from [Recharts](https://recharts.org), styled by the theme.
+const meta = preview
+  .type<{
+    args: {
+      curve?: "linear" | "monotone" | "step"
+      grid?: boolean
+      legend?: boolean
+      tooltip?: "dot" | "line" | "dashed"
+    }
+  }>()
+  .meta({
+    title: "Components/Chart",
+    // Typed loosely, because the props it requires are not controls.
+    component: ChartContainer as React.ComponentType<object>,
+    tags: ["autodocs"],
+    parameters: {
+      docs: {
+        description: {
+          component: `Charts from [Recharts](https://recharts.org), styled by the theme.
 
 - \`ChartContainer\` takes a \`config\`: one entry per series, with its label and color. Inside the chart, use \`var(--color-<key>)\`.
 - Set colors with \`color: "var(--chart-1)"\` and so on. Don't use the config's \`theme\` option: it only looks for the \`.dark\` class, while \`theme.css\` follows \`data-theme\` too.
@@ -59,17 +71,17 @@ const meta = preview.meta({
 - Set round steps on the axis with \`ticks\`, \`domain\` and \`interval={0}\`, or Recharts may skip a label. Without a legend on top, add \`margin={{ top: 12 }}\` so the highest label isn't cut.
 - Give \`ChartContainer\` a height, such as \`h-48\`, or it takes the width's 16:9.
 - Name the chart: \`role="figure"\` and \`aria-label\` on \`ChartContainer\` (a plain \`<div>\` can't take a name), and say what it shows in text near it too.`,
+        },
       },
     },
-  },
-  decorators: [
-    (Story) => (
-      <div className="w-[560px]">
-        <Story />
-      </div>
-    ),
-  ],
-})
+    decorators: [
+      (Story) => (
+        <div className="w-[560px]">
+          <Story />
+        </div>
+      ),
+    ],
+  })
 
 // Recharts colors these labels itself, so check that the theme's color wins.
 async function expectThemedLabels({
@@ -112,8 +124,16 @@ const lineConfig = {
 // Straight lines and no fill: the main one in orange, the one it's compared
 // with in ink. The steps on the axis are set by hand, so none is skipped.
 export const Lines = meta.story({
+  args: { curve: "linear", grid: true, legend: true, tooltip: "dot" },
+  argTypes: {
+    curve: oneOf("linear", "monotone", "step"),
+    grid: toggle,
+    legend: toggle,
+    tooltip: oneOf("dot", "line", "dashed"),
+  },
+  parameters: controls("curve", "grid", "legend", "tooltip"),
   play: expectThemedLabels,
-  render: () => (
+  render: ({ curve, grid, legend, tooltip }) => (
     <ChartContainer
       config={lineConfig}
       className="h-56 w-full"
@@ -121,7 +141,7 @@ export const Lines = meta.story({
       aria-label="Visits and visitors per day, last 7 days"
     >
       <LineChart data={DAYS} margin={{ left: 0, right: 8 }}>
-        <CartesianGrid vertical={false} />
+        {grid && <CartesianGrid vertical={false} />}
         <XAxis
           dataKey="day"
           tickLine={false}
@@ -136,22 +156,24 @@ export const Lines = meta.story({
           domain={[0, 300]}
           interval={0}
         />
-        <ChartTooltip content={<ChartTooltipContent />} />
-        <ChartLegend
-          verticalAlign="top"
-          itemSorter={null}
-          content={<ChartLegendContent className="justify-start" />}
-        />
+        <ChartTooltip content={<ChartTooltipContent indicator={tooltip} />} />
+        {legend && (
+          <ChartLegend
+            verticalAlign="top"
+            itemSorter={null}
+            content={<ChartLegendContent className="justify-start" />}
+          />
+        )}
         <Line
           dataKey="visits"
-          type="linear"
+          type={curve}
           stroke="var(--color-visits)"
           strokeWidth={2.5}
           dot={false}
         />
         <Line
           dataKey="visitors"
-          type="linear"
+          type={curve}
           stroke="var(--color-visitors)"
           strokeWidth={1.5}
           dot={false}

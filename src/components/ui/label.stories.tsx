@@ -1,4 +1,5 @@
 import preview from "../../../.storybook/preview"
+import { controls, text } from "@/docs/controls"
 import { Input } from "./input"
 import { Label } from "./label"
 
@@ -19,9 +20,12 @@ const meta = preview.meta({
 })
 
 export const Default = meta.story({
-  render: () => (
+  args: { children: "Site name" },
+  argTypes: { children: text },
+  parameters: controls("children"),
+  render: ({ children }) => (
     <div className="flex w-72 flex-col gap-2">
-      <Label htmlFor="site-name">Site name</Label>
+      <Label htmlFor="site-name">{children}</Label>
       <Input id="site-name" placeholder="cuellar.fr" />
     </div>
   ),

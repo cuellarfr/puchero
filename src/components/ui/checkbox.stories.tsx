@@ -1,6 +1,7 @@
 import { expect, userEvent } from "storybook/test"
 
 import preview from "../../../.storybook/preview"
+import { controls, text, toggle } from "@/docs/controls"
 import { Checkbox } from "./checkbox"
 import {
   Field,
@@ -13,7 +14,7 @@ import {
   FieldSet,
 } from "./field"
 
-const meta = preview.meta({
+const meta = preview.type<{ args: { label?: string } }>().meta({
   title: "Components/Checkbox",
   component: Checkbox,
   tags: ["autodocs"],
@@ -39,10 +40,13 @@ const meta = preview.meta({
 })
 
 export const Default = meta.story({
-  render: () => (
-    <Field orientation="horizontal">
-      <Checkbox id="bots" />
-      <FieldLabel htmlFor="bots">Count visits from bots</FieldLabel>
+  args: { label: "Count visits from bots", disabled: false },
+  argTypes: { label: text, disabled: toggle },
+  parameters: controls("label", "disabled"),
+  render: ({ label, disabled }) => (
+    <Field orientation="horizontal" data-disabled={disabled}>
+      <Checkbox id="bots" disabled={disabled} />
+      <FieldLabel htmlFor="bots">{label}</FieldLabel>
     </Field>
   ),
   play: async ({ canvas }) => {

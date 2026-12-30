@@ -1,6 +1,7 @@
 import { expect, userEvent, waitFor, within } from "storybook/test"
 
 import preview from "../../../.storybook/preview"
+import { controls, toggle } from "@/docs/controls"
 import {
   Combobox,
   ComboboxChip,
@@ -16,14 +17,22 @@ import {
 } from "./combobox"
 import { Field, FieldLabel } from "./field"
 
-const meta = preview.meta({
-  title: "Components/Combobox",
-  component: Combobox,
-  tags: ["autodocs"],
-  parameters: {
-    docs: {
-      description: {
-        component: `A text field with a list: type to search, then pick.
+const meta = preview
+  .type<{
+    args: {
+      showClear?: boolean
+      showTrigger?: boolean
+      disabled?: boolean
+    }
+  }>()
+  .meta({
+    title: "Components/Combobox",
+    component: Combobox,
+    tags: ["autodocs"],
+    parameters: {
+      docs: {
+        description: {
+          component: `A text field with a list: type to search, then pick.
 
 - Use it for a long list, such as countries. For up to about ten values, use a select.
 - Give \`Combobox\` the \`items\`, and \`ComboboxList\` a function that draws each one.
@@ -32,17 +41,17 @@ const meta = preview.meta({
 - Name the list with \`aria-label\` on \`ComboboxList\`.
 - \`showClear\` adds a button that empties it.
 - To pick several, use \`multiple\` with \`ComboboxChips\`, and pass \`useComboboxAnchor()\` to both the chips and the list.`,
+        },
       },
     },
-  },
-  decorators: [
-    (Story) => (
-      <div className="w-72">
-        <Story />
-      </div>
-    ),
-  ],
-})
+    decorators: [
+      (Story) => (
+        <div className="w-72">
+          <Story />
+        </div>
+      ),
+    ],
+  })
 
 const COUNTRIES = [
   "Belgium",
@@ -55,12 +64,21 @@ const COUNTRIES = [
   "Spain",
 ]
 
-function Country({ defaultOpen }: { defaultOpen?: boolean }) {
+function Country({
+  defaultOpen,
+  ...field
+}: {
+  defaultOpen?: boolean
+  placeholder?: string
+  showClear?: boolean
+  showTrigger?: boolean
+  disabled?: boolean
+}) {
   return (
     <Field>
       <FieldLabel htmlFor="country">Country</FieldLabel>
       <Combobox items={COUNTRIES} defaultOpen={defaultOpen}>
-        <ComboboxInput id="country" placeholder="Any country" />
+        <ComboboxInput id="country" placeholder="Any country" {...field} />
         <ComboboxContent>
           <ComboboxEmpty>No country with that name</ComboboxEmpty>
           <ComboboxList aria-label="Countries">
@@ -77,7 +95,24 @@ function Country({ defaultOpen }: { defaultOpen?: boolean }) {
 }
 
 export const Default = meta.story({
-  render: () => <Country />,
+  args: {
+    showTrigger: true,
+    showClear: false,
+    disabled: false,
+  },
+  argTypes: {
+    showTrigger: toggle,
+    showClear: toggle,
+    disabled: toggle,
+  },
+  parameters: controls("showTrigger", "showClear", "disabled"),
+  render: ({ showTrigger, showClear, disabled }) => (
+    <Country
+      showTrigger={showTrigger}
+      showClear={showClear}
+      disabled={disabled}
+    />
+  ),
   play: async ({ canvas, canvasElement }) => {
     const body = within(canvasElement.ownerDocument.body)
     const field = canvas.getByRole("combobox", { name: "Country" })
