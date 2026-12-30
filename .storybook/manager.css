@@ -76,6 +76,28 @@ body .sidebar-item[data-selected="true"] svg {
   color: var(--muted-foreground);
 }
 
+/*
+ * The three-dot button on a row: nothing behind it until you point at it or
+ * open its menu, then a plain square. Storybook fades a dark shadow into the
+ * current row.
+ */
+body .sidebar-item [data-testid="context-menu"] {
+  background: none;
+  box-shadow: none;
+}
+body
+  .sidebar-item
+  [data-testid="context-menu"]:is(:hover, [aria-expanded="true"]) {
+  border-radius: 0;
+  background: var(--secondary);
+}
+body
+  .sidebar-item
+  [data-testid="context-menu"]:is(:hover, [aria-expanded="true"])
+  svg {
+  color: var(--foreground);
+}
+
 /* The current tab, such as Controls. */
 body [role="tab"][data-selected] {
   border-bottom-color: var(--marker);
