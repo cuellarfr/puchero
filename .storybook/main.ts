@@ -2,9 +2,13 @@ import { defineMain } from "@storybook/react-vite/node"
 
 export default defineMain({
   stories: ["../src/**/*.mdx", "../src/**/*.stories.@(js|jsx|mjs|ts|tsx)"],
-  // The file itself, so an AI tool can be given its address. Not at
-  // /DESIGN.md, which would hide the one src/docs/files.tsx imports.
-  staticDirs: [{ from: "../DESIGN.md", to: "/files/DESIGN.md" }],
+  staticDirs: [
+    // Storybook uses the favicon.svg it finds here.
+    "../public",
+    // The file itself, so an AI tool can be given its address. Not at
+    // /DESIGN.md, which would hide the one src/docs/files.tsx imports.
+    { from: "../DESIGN.md", to: "/files/DESIGN.md" },
+  ],
   addons: [
     "@storybook/addon-vitest",
     "@storybook/addon-a11y",
