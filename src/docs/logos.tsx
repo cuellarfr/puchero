@@ -7,7 +7,7 @@ import { cn } from "cn"
 import { Logo, Mark, type App } from "../templates/logo"
 import { Measurement } from "./blocks"
 
-const APPS: App[] = ["puchero", "pilota", "fideo", "cuellar.fr"]
+const APPS: App[] = ["puchero", "pilota", "fideo", "titulares", "cuellar.fr"]
 
 const panel =
   "flex min-h-32 items-center justify-center rounded-lg border border-border bg-background p-6 text-foreground"
@@ -18,7 +18,8 @@ export function Logos() {
     <Unstyled>
       <div className="my-4 grid gap-4 sm:grid-cols-2">
         {APPS.map((app) => (
-          <div key={app} className={panel}>
+          // With an odd number, the last one takes the whole row.
+          <div key={app} className={cn(panel, "sm:last:odd:col-span-2")}>
             <div className="[zoom:2] max-sm:[zoom:1.5]">
               <Logo app={app} />
             </div>

@@ -7,13 +7,13 @@ import { Pause, Play } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Logo, Mark, type App } from "../templates/logo"
 
-const APPS: App[] = ["puchero", "pilota", "fideo", "cuellar.fr"]
+const APPS: App[] = ["puchero", "pilota", "fideo", "titulares", "cuellar.fr"]
 // Enough lines for a screen 4000px wide. Narrower ones hide the rest.
 const ROWS = Array.from({ length: 36 }, (_, row) => row)
 
-// Each line starts with a different logo, so the same ones don't sit side by side. The same eight logos come twice:
-// when the first eight have gone by, the second eight are in their place, and
-// the animation starts again without a jump.
+// Each line starts with a different logo, so the same ones don't sit side by side.
+// The same ten logos come twice: when the first ten have gone by, the second
+// ten are in their place, and the animation starts again without a jump.
 // Each line is turned around its own middle. At 30 degrees, lines 72px apart
 // (h-18) cross the frame every 144px, and 840px is enough to go from its top
 // to its bottom.

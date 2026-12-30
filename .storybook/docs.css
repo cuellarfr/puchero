@@ -61,7 +61,7 @@
   }
 }
 .hero-line {
-  animation: hero-line 60s linear infinite;
+  animation: hero-line 75s linear infinite;
 }
 .hero[data-paused] .hero-line {
   animation-play-state: paused;
