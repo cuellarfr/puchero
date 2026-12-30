@@ -6,12 +6,13 @@ import { WithVersion } from "./files"
 # Install
 
 puchero is a shadcn registry: a command copies the files into your project, and
-they're yours to commit. The [repo on GitHub](https://github.com/cuellarfr/puchero) is private, so run `gh auth login` once on
-each computer.
+they're yours to change. The code is on
+[GitHub](https://github.com/cuellarfr/puchero).
 
 ## In a React app
 
-The app needs Tailwind and shadcn. Start with the setup, which brings the theme
+The app needs Tailwind 4 and shadcn/ui, set up to use Base UI
+(`npx shadcn@latest init`). Start with the setup, which brings the theme
 and the fonts:
 
 <WithVersion>{`
@@ -20,10 +21,11 @@ npx shadcn@latest add cuellarfr/puchero/tailwind#VERSION
 \`\`\`
 `}</WithVersion>
 
-Import it in your main CSS file:
+Import it where your app starts, in place of the CSS file shadcn made. It brings
+Tailwind with it:
 
-```css
-@import "./styles/tailwind.css";
+```tsx
+import "./styles/tailwind.css"
 ```
 
 Then add the components you need. Each one brings the others it uses:
@@ -36,20 +38,10 @@ npx shadcn@latest add cuellarfr/puchero/button#VERSION
 
 ## Only the theme
 
-For a site without React. The first is for Fideo, the second for the blog; they
-install the same file in different folders.
-
-<WithVersion>{`
-\`\`\`sh
-npx shadcn@latest add cuellarfr/puchero/theme-fideo#VERSION
-\`\`\`
-
-\`\`\`sh
-npx shadcn@latest add cuellarfr/puchero/theme-blog#VERSION
-\`\`\`
-`}</WithVersion>
-
-Load the fonts yourself, then use the variables:
+For a site without React, copy
+[theme.css](https://github.com/cuellarfr/puchero/blob/main/src/styles/theme.css)
+into it. Load Newsreader, IBM Plex Sans and Lilex yourself, then use the
+variables:
 
 ```html
 <link rel="stylesheet" href="theme.css" />
@@ -86,5 +78,5 @@ npx shadcn@latest add cuellarfr/puchero/button#VERSION --overwrite
 \`\`\`
 `}</WithVersion>
 
-Don't edit the installed files in a project, or the next update will undo it.
-Change them in puchero, release, and install again.
+Overwriting replaces any changes you made to the file, so carry them over by
+hand if you want to keep them.

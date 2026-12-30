@@ -9,10 +9,3 @@
   NODE_VERSION = "24"
   # The tests' browser isn't needed to build the site.
   PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD = "1"
-
-# While the repo is private, ask search engines to leave the site out.
-# Remove this when the repo goes public.
-[[headers]]
-  for = "/*"
-  [headers.values]
-    X-Robots-Tag = "noindex"
