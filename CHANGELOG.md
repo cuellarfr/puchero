@@ -1,5 +1,25 @@
 # puchero
 
+## 0.6.0
+
+### Minor Changes
+
+- d8a5daf: Lilex for code, as `--font-mono` in the theme and `font-mono` in Tailwind, with its joined signs. Numbers in chart tooltips are IBM Plex Sans. The `tailwind` item brings the font; a site that loads its own fonts needs to add it.
+- 83f44d6: IBM Plex Sans in place of Inter, to go with Lilex. Titles and logos are still Newsreader. The text is a little narrower. The `tailwind` item brings the font; a site that loads its own fonts needs to change Inter for it.
+
+### Patch Changes
+
+- 74e466f: A Brand page under Foundations, with the logos of puchero, pilota, fideo and cuellar.fr and how to use them.
+- 02849ea: Every component's docs page says when to use it, how to use it well and what to know for accessibility, with a note on each example.
+- bd92cb0: The Spacing and corners page shows the one corner up close, in place of seven squares that looked the same.
+- 714c17f: A Get started section in Storybook: Introduction, Install, DESIGN.md and this changelog. `DESIGN.md` is new, and explains the look in one file for AI tools. The Introduction opens with the logos moving like a ticker.
+- 3a92ada: The Icons page searches the whole Lucide library, by name or by meaning, and copies the import line. The Introduction's title has the pot next to it.
+- 3700282: Sheets, drawers, dialogs and the sidebar on phones have a thin grey line at the edge instead of an ink one, which was too bright in dark.
+- ff30e66: The sidebar example and the docs use the round logos.
+  The Sidebar docs page follows dark, and shows its phone example at a phone's width.
+- 8447a2f: Storybook's sidebar, toolbars and docs pages use puchero's colors and fonts, and follow the light/dark switch.
+- 25c5073: Templates in Storybook: a dashboard (the old specimen), a blog post, a gallery, a sign-in page and error pages.
+
 ## 0.5.0
 
 ### Minor Changes
