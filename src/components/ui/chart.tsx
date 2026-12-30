@@ -254,7 +254,7 @@ function ChartTooltipContent({
                           {itemConfig?.label ?? item.name}
                         </span>
                       </div>
-                      {/* puchero: Inter, not the mono font, which is only for code. */}
+                      {/* puchero: IBM Plex Sans, not the mono font, which is only for code. */}
                       {item.value != null && (
                         <span className="font-medium text-foreground tabular-nums">
                           {typeof item.value === "number"

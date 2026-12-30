@@ -121,18 +121,18 @@ typography:
     fontWeight: 800
     lineHeight: 1.25
   top-bar-title:
-    fontFamily: Inter
+    fontFamily: IBM Plex Sans
     fontSize: 18px
     fontWeight: 600
     lineHeight: 1.4
   key-number:
-    fontFamily: Inter
+    fontFamily: IBM Plex Sans
     fontSize: 34px
     fontWeight: 600
     lineHeight: 1.1
     letterSpacing: -0.01em
   body:
-    fontFamily: Inter
+    fontFamily: IBM Plex Sans
     fontSize: 14px
     fontWeight: 400
     lineHeight: 1.5
@@ -220,12 +220,12 @@ follows the computer's setting by itself.
 
 ## Typography
 
-Newsreader, in bold, is for titles. Inter is for everything else: text,
+Newsreader, in bold, is for titles. IBM Plex Sans is for everything else: text,
 controls, labels and every number. Lilex is only for code.
 
 - `article-title` and `page-title` are for the one title of a page.
 - `section-title` is for sections, cards and dialogs.
-- `top-bar-title` is for a page title in an app's top bar. It's Inter.
+- `top-bar-title` is for a page title in an app's top bar. It's IBM Plex Sans.
 - `key-number` is for the few big numbers on a dashboard. Give numbers in
   columns the same width (`tabular-nums`).
 - `body` is for interface text, tables and labels. Articles are larger, in lines

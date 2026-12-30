@@ -7,7 +7,7 @@ Carlos Cuellar's personal design system, built from public
 
 - **Vite** serves and bundles the code. **React** and **TypeScript** for the components.
 - **shadcn**, Mira style (`base-mira` in `components.json`), on
-  [Base UI](https://base-ui.com), with Lucide icons, the Inter, Newsreader and Lilex fonts, and Flexoki colors.
+  [Base UI](https://base-ui.com), with Lucide icons, the IBM Plex Sans, Newsreader and Lilex fonts, and Flexoki colors.
 - **Tailwind 4** for styles, reading the theme through `src/styles/tailwind.css`.
 - **Storybook 11** shows each component and its docs. Its Vitest addon runs each
   story as a test in a headless Chromium, with accessibility checks (axe) that
@@ -30,7 +30,7 @@ The colors are from [Flexoki](https://stephango.com/flexoki) by Steph Ango
 (MIT). `theme.css` starts with its full palette, then says what each role uses. Orange marks what's current and
 nothing else, and links are ink with an underline. Every corner is 2px. Titles
 are Newsreader in bold, app logos are heavier still, and everything else is
-Inter, including the page title in the top bar. Code is Lilex. Sizes have Tailwind's names with larger values. The 0.25rem spacing unit is Tailwind's default.
+IBM Plex Sans, including the page title in the top bar. Code is Lilex. Sizes have Tailwind's names with larger values. The 0.25rem spacing unit is Tailwind's default.
 
 ## Docs
 

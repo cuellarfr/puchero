@@ -8,17 +8,17 @@ import { Example, FontSample, TypeScale } from "./blocks"
 ## Typefaces
 
 `theme.css` names the fonts in `--font-sans`, `--font-heading` and `--font-mono`.
-Each project loads the font files itself; here `tailwind.css` imports Inter,
+Each project loads the font files itself; here `tailwind.css` imports IBM Plex Sans,
 Newsreader and Lilex from their `@fontsource-variable` packages.
 
 - **Newsreader** (`font-heading`, with `font-bold`) is for titles, but not for
   the page title in the top bar. An app's name in its [logo](?path=/docs/foundations-brand--docs)
   is Newsreader too, and heavier.
-- **Inter** (`font-sans`, the default) is for everything else: reading text,
+- **IBM Plex Sans** (`font-sans`, the default) is for everything else: reading text,
   controls, labels, notes and every number.
 - **[Lilex](https://lilex.myrt.co/)** (`font-mono`) is only for code: file names,
   commands, class names and code samples. Numbers in a table or a chart are
-  Inter, with `tabular-nums`. Tailwind gives `<code>`, `<pre>` and `<kbd>`
+  IBM Plex Sans, with `tabular-nums`. Tailwind gives `<code>`, `<pre>` and `<kbd>`
   this font by itself.
 
 <FontSample variable="font-sans" label="Text" />

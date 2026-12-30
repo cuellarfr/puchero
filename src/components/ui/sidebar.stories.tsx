@@ -42,7 +42,7 @@ const meta = preview.meta({
 - **Put a \`SidebarTrigger\` first in \`SidebarHeader\`.** When the menu folds, hide the logo and keep the button. ⌘B or Ctrl+B folds it too, and a cookie remembers it.
 - **Add a second \`SidebarTrigger\` to the page header,** with \`md:hidden\`. Below 768px the menu becomes a sheet, and this button opens it.
 - **Put the app's logo beside it:** its mark in an ink circle, then its name. See [Brand](?path=/docs/foundations-brand--docs).
-- **Use Inter for the page title,** with \`text-base font-semibold\`. Give \`SidebarHeader\` the page header's height, so the logo and the title line up.
+- **Use IBM Plex Sans for the page title,** with \`text-base font-semibold\`. Give \`SidebarHeader\` the page header's height, so the logo and the title line up.
 
 ## Accessibility
 

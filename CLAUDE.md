@@ -30,7 +30,7 @@ Carlos's personal design system, built from public shadcn (MIT).
 - Orange (`--marker`) marks what's current and nothing else. Links are ink
   with an underline.
 - Newsreader bold (`font-heading font-bold`) is for titles. Everything else is
-  Inter, and so are numbers, notes and the top bar's page title
+  IBM Plex Sans, and so are numbers, notes and the top bar's page title
   (`text-base font-semibold`). Lilex (`font-mono`) is only for code, never for
   numbers.
 - An app's logo is its mark in a 32px ink circle and its name in lowercase

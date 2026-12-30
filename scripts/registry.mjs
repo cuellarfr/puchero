@@ -158,7 +158,7 @@ const items = [
     dependencies: [
       "tw-animate-css",
       "shadcn",
-      "@fontsource-variable/inter",
+      "@fontsource-variable/ibm-plex-sans",
       "@fontsource-variable/newsreader",
       "@fontsource-variable/lilex",
     ].map(npm),
