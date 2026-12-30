@@ -32,6 +32,8 @@ const UI = {
   calendar: "A month to pick a day or a range of days from.",
   card: "A box that groups related content, with a title and an action.",
   chart: "Recharts charts styled by the theme's chart colors.",
+  checkbox: "A box to tick, for several choices or one yes or no.",
+  combobox: "A list to search and pick from, one value or several.",
   "detail-list":
     "puchero's own: labels and values about one thing, one pair per line.",
   dialog: "A small window over the page, for a short task.",
@@ -41,17 +43,20 @@ const UI = {
   "filter-chip":
     "puchero's own: one active filter, as a button that removes it.",
   input: "A one-line text field.",
+  "input-group": "A text field with an icon, a word or a button inside it.",
   label: "A label for a form control.",
   "margin-note":
     "puchero's own: a short remark in serif italic, beside a chart or below it.",
   popover: "A small panel next to its button.",
   progress: "A progress bar, with or without its value as text.",
+  "radio-group": "A few choices, all in view, to pick one from.",
   select: "A list to pick one value from.",
   separator: "A thin line between groups.",
   sheet: "A panel that slides in from an edge, as a dialog.",
   sidebar:
     "The app's side menu, which folds to icons and is a sheet on phones.",
   skeleton: "A placeholder shape while content loads.",
+  slider: "A handle on a line, to pick a rough number or a range.",
   sonner: "Toasts: short messages that leave by themselves.",
   "sort-button":
     "puchero's own: a table heading button that shows the sort order.",
@@ -60,10 +65,12 @@ const UI = {
     "puchero's own: key numbers in one strip, each with a label and a comparison.",
   "status-dot":
     "puchero's own: a small dot with a few words, such as 3 online.",
+  switch: "Turns one setting on or off right away.",
   table: "Rows and columns of data.",
   "table-bar":
     "puchero's own: the line under a table row, drawn as a bar for its number.",
   tabs: "Tabs that switch between panels, or a line of filters.",
+  textarea: "A text field with several lines.",
   tooltip: "A short label shown on hover and focus.",
 }
 

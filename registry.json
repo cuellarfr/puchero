@@ -197,6 +197,44 @@
       ]
     },
     {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "A box to tick, for several choices or one yes or no.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "cn@^0.5.2",
+        "lucide-react@^1.96.0"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "combobox",
+      "type": "registry:ui",
+      "title": "Combobox",
+      "description": "A list to search and pick from, one value or several.",
+      "registryDependencies": [
+        "cuellarfr/puchero/button#v0.3.1",
+        "cuellarfr/puchero/input-group#v0.3.1"
+      ],
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "cn@^0.5.2",
+        "lucide-react@^1.96.0"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/combobox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "detail-list",
       "type": "registry:ui",
       "title": "Detail list",
@@ -319,6 +357,27 @@
       ]
     },
     {
+      "name": "input-group",
+      "type": "registry:ui",
+      "title": "Input group",
+      "description": "A text field with an icon, a word or a button inside it.",
+      "registryDependencies": [
+        "cuellarfr/puchero/button#v0.3.1",
+        "cuellarfr/puchero/input#v0.3.1",
+        "cuellarfr/puchero/textarea#v0.3.1"
+      ],
+      "dependencies": [
+        "class-variance-authority@^0.7.1",
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/input-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "label",
       "type": "registry:ui",
       "title": "Label",
@@ -376,6 +435,22 @@
       "files": [
         {
           "path": "src/components/ui/progress.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "Radio group",
+      "description": "A few choices, all in view, to pick one from.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/radio-group.tsx",
           "type": "registry:ui"
         }
       ]
@@ -476,6 +551,22 @@
       ]
     },
     {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "description": "A handle on a line, to pick a rough number or a range.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/slider.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "sonner",
       "type": "registry:ui",
       "title": "Sonner",
@@ -557,6 +648,22 @@
       ]
     },
     {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "Turns one setting on or off right away.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/switch.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "table",
       "type": "registry:ui",
       "title": "Table",
@@ -596,6 +703,21 @@
       "files": [
         {
           "path": "src/components/ui/tabs.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "A text field with several lines.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/textarea.tsx",
           "type": "registry:ui"
         }
       ]

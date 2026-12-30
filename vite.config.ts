@@ -19,6 +19,14 @@ export default defineConfig({
     // accessibility checks. "storybook" is light, "storybook-dark" is dark.
     projects: (["light", "dark"] as const).map((theme) => ({
       extends: true,
+      // Find what every story imports before the tests start. Without this, Vite
+      // finds new packages halfway through, reloads, and tests fail at random.
+      optimizeDeps: {
+        entries: [
+          resolve(import.meta.dirname, "src/**/*.stories.tsx"),
+          resolve(import.meta.dirname, ".storybook/preview.tsx"),
+        ],
+      },
       plugins: [
         // See https://storybook.js.org/docs/writing-tests/integrations/vitest-addon
         storybookTest({
