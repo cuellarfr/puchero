@@ -22,7 +22,10 @@ Switch light and dark in the toolbar to see both sets.
 <ColorGroup
   swatches={[
     { name: "background", foreground: "foreground", note: "The page itself" },
-    { name: "page", note: "Behind the cards, in beat" },
+    {
+      name: "page",
+      note: "Behind the cards, in beat. The same as background for now",
+    },
     { name: "card", foreground: "card-foreground" },
     {
       name: "popover",
@@ -64,12 +67,12 @@ Switch light and dark in the toolbar to see both sets.
     { name: "link-underline", note: "The line under a link" },
     {
       name: "marker",
-      note: "What's current, such as the tab's line, and a link's line on hover",
+      note: "What's current: the line on the current tab and menu item, and a link's line on hover",
     },
     {
       name: "highlight",
       foreground: "highlight-foreground",
-      note: "The current page in the menu, a selected row",
+      note: "A selected row",
     },
   ]}
 />

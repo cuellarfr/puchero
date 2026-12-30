@@ -141,7 +141,7 @@ function TypeRow({ className }: { className: string }) {
   return (
     <div className="flex items-baseline gap-4 border-b border-border py-2 last:border-b-0">
       <code className={`${mono} w-24 shrink-0`}>{className}</code>
-      <code className={`${mono} w-28 shrink-0`}>
+      <code className={`${mono} w-36 shrink-0`}>
         {size} / {lineHeight}
       </code>
       <div ref={setElement} className={`${className} truncate text-foreground`}>

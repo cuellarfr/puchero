@@ -8,7 +8,8 @@ import { Example } from "./blocks"
 
 puchero is Carlos Cuellar's design system. It starts from public
 [shadcn/ui](https://ui.shadcn.com) (MIT) in its compact Mira style, on Base UI,
-with Lucide icons.
+with Lucide icons. The look is ink and paper: warm paper, dark ink, thin rules
+and few boxes, with orange only for what's current.
 
 <Example>
   <Button>Primary</Button>
@@ -56,6 +57,11 @@ stays in light. Use the toolbar switch at the top of Storybook to see both.
   }
   a {
     color: var(--link);
+    text-decoration: underline 1px var(--link-underline);
+    text-underline-offset: 3px;
+  }
+  a:hover {
+    text-decoration: underline 2px var(--marker);
   }
 </style>
 ```

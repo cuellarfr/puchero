@@ -48,7 +48,7 @@
   --link: #100f0f;
   --link-underline: #66645f;
   --marker: #bc5215; /* what's current, and nothing else */
-  --highlight: #ffe7ce; /* the current item, selected row */
+  --highlight: #ffe7ce; /* a selected row */
   --highlight-foreground: #100f0f;
 
   /* Lines and focus */

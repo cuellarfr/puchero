@@ -93,7 +93,7 @@ const meta = preview.meta({
     layout: "fullscreen",
     docs: {
       description: {
-        component: `Every component on one screen, on \`--page\`. Use it to judge a change to the theme: switch light and dark, and compare it with the screenshot from before the change.`,
+        component: `Every component on one screen, laid out like beat's overview. Use it to judge a change to the theme: switch light and dark, and compare it with the screenshot from before the change.`,
       },
     },
   },
@@ -326,7 +326,7 @@ function Specimen() {
                   <CardTitle>
                     <h2>Top pages</h2>
                   </CardTitle>
-                  <CardAction>
+                  <CardAction className="row-span-1">
                     <Button variant="link" size="sm" className="px-0">
                       See all
                     </Button>

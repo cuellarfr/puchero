@@ -71,21 +71,21 @@ Always name a version tag, so every project knows which puchero it has:
 
 ```sh
 # beat, or another React app with shadcn: Tailwind setup and theme first
-npx shadcn@latest add cuellarfr/puchero/tailwind#v0.2.0
+npx shadcn@latest add cuellarfr/puchero/tailwind#v0.3.0
 
 # then the components it uses; each one brings the others it needs
-npx shadcn@latest add cuellarfr/puchero/button#v0.2.0 cuellarfr/puchero/sidebar#v0.2.0
+npx shadcn@latest add cuellarfr/puchero/button#v0.3.0 cuellarfr/puchero/sidebar#v0.3.0
 
 # the theme alone, for projects without React
-npx shadcn@latest add cuellarfr/puchero/theme-fideo#v0.2.0   # → src/theme.css
-npx shadcn@latest add cuellarfr/puchero/theme-blog#v0.2.0    # → assets/css/theme.css
+npx shadcn@latest add cuellarfr/puchero/theme-fideo#v0.3.0   # → src/theme.css
+npx shadcn@latest add cuellarfr/puchero/theme-blog#v0.3.0    # → assets/css/theme.css
 ```
 
 To update, look at the difference first, then overwrite:
 
 ```sh
-npx shadcn@latest add cuellarfr/puchero/button#v0.2.0 --diff
-npx shadcn@latest add cuellarfr/puchero/button#v0.2.0 --overwrite
+npx shadcn@latest add cuellarfr/puchero/button#v0.3.0 --diff
+npx shadcn@latest add cuellarfr/puchero/button#v0.3.0 --overwrite
 ```
 
 Don't edit installed files in a project: change them here, release, and
@@ -120,6 +120,7 @@ docs page in Storybook.
 | Step 3, round 1 | Card, Skeleton, Spinner, Empty, Progress, Alert, Separator, Tabs, Tooltip             |
 | Step 3, round 2 | Input, Label, Field, Select, Sheet                                                    |
 | Step 3, round 3 | Table, Chart, Sidebar (with `src/hooks/use-mobile.ts`), and puchero's own Sort button |
+| Ink and paper   | puchero's own Table bar, Stat strip and Margin note                                   |
 
 Every story is tested twice, in light and dark, with the accessibility checks.
 No story is marked `a11y: { test: "todo" }`. If one ever is, its comment says
@@ -133,22 +134,31 @@ a newer version from shadcn, look at it with
 `npx shadcn@latest add <name> --diff` and carry the changes over by hand:
 `--overwrite` would undo the ones below.
 
-| File                                    | Change                                                                                                   | Why                                                                 |
-| --------------------------------------- | -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| `button.tsx`                            | The `link` variant uses `text-link` with an underline in `link-underline`, which turns `marker` on hover | Links are ink, so the underline is what shows they're links         |
-| `button.tsx`                            | The `outline` variant uses `border-input` and `hover:bg-muted`, with no `bg-input` fill                  | `--input` is a real grey, too dark for a fill                       |
-| `button.tsx`                            | The `destructive` variant has the same `/10` and `/20` tints in dark as in light                         | The red text needs the contrast                                     |
-| `table.tsx`                             | A selected row uses `bg-highlight`                                                                       | Orange marks what's current or selected                             |
-| `sidebar.tsx`                           | The current menu item uses `bg-highlight` and `text-highlight-foreground`                                | The same                                                            |
-| `sidebar.tsx`                           | `rounded-md` in place of sums based on `--radius-sm`                                                     | Every corner is the same                                            |
-| `tabs.tsx`                              | The line under the current tab is `bg-marker`                                                            | Orange marks what's current                                         |
-| `tabs.tsx`                              | No `bg-input/30` fill on the current tab in dark                                                         | `--input` is too dark for a fill                                    |
-| `card.tsx`, `sheet.tsx`                 | `CardTitle` and `SheetTitle` are `font-heading text-lg font-semibold`, not `text-sm font-medium`         | Titles are serif, a level above body text                           |
-| `empty.tsx`                             | `EmptyTitle` has no `tracking-tight`                                                                     | It was for a sans title; this one is serif                          |
-| `button.tsx`                            | Size `xs` uses `text-xs/none` and a 12px icon, not a fixed 10px                                          | 10px was smaller than body text; the sort button uses `xs`          |
-| `input.tsx`, `select.tsx`               | No `bg-input` fill in light or dark; the select's dark hover is `bg-muted`                               | Filled fields looked disabled, and `--input` is too dark for a fill |
-| `field.tsx`                             | A field in a box uses `hover:bg-muted`, not `bg-input/40`                                                | `--input` is too dark for a fill                                    |
-| `input.tsx`, `select.tsx`, `button.tsx` | Focus glow `ring-ring/50`, not `/30`                                                                     | The orange glow was too pale to see                                 |
+| File                                    | Change                                                                                                                                       | Why                                                                              |
+| --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| `button.tsx`                            | The `link` variant uses `text-link` with an underline in `link-underline`, which turns `marker` on hover                                     | Links are ink, so the underline is what shows they're links                      |
+| `button.tsx`                            | The `outline` variant uses `border-input` and `hover:bg-muted`, with no `bg-input` fill                                                      | `--input` is a real grey, too dark for a fill                                    |
+| `button.tsx`                            | The `destructive` variant has the same `/10` and `/20` tints in dark as in light                                                             | The red text needs the contrast                                                  |
+| `table.tsx`                             | A selected row uses `bg-highlight`                                                                                                           | Orange marks what's current or selected                                          |
+| `sidebar.tsx`                           | The current menu item is `font-semibold` with a 2px `bg-marker` line on its left edge, not a fill                                            | Orange marks what's current                                                      |
+| `sidebar.tsx`                           | `rounded-md` in place of sums based on `--radius-sm`                                                                                         | Every corner is the same                                                         |
+| `tabs.tsx`                              | The line under the current tab is `bg-marker`                                                                                                | Orange marks what's current                                                      |
+| `tabs.tsx`                              | No `bg-input/30` fill on the current tab in dark                                                                                             | `--input` is too dark for a fill                                                 |
+| `card.tsx`, `sheet.tsx`                 | `CardTitle` and `SheetTitle` are `font-heading text-lg font-semibold`, not `text-sm font-medium`                                             | Titles are serif, a level above body text                                        |
+| `card.tsx`                              | A `variant`: `plain` (the default) has no background, outline or side padding, `box` has a line. No `overflow-hidden`                        | Few boxes; `overflow-hidden` cut off focus outlines                              |
+| `alert.tsx`                             | A line above and below in place of a box. An error's description is ink                                                                      | Few boxes; only the title needs the red                                          |
+| `empty.tsx`                             | Serif title (`text-base font-semibold`), serif italic description, no grey square behind the icon                                            | It reads like a margin note                                                      |
+| `tabs.tsx`                              | The current tab is `font-semibold`                                                                                                           | Easier to see without color                                                      |
+| `select.tsx`, `sheet.tsx`, `chart.tsx`  | An ink line and no shadow on the list, the sheet and the tooltip                                                                             | Nothing has a shadow                                                             |
+| `sidebar.tsx`                           | No shadow on the `floating` and `inset` variants                                                                                             | The same                                                                         |
+| `table.tsx`                             | Ink line under the headings, which are regular weight in `text-muted-foreground`; the last row keeps its line; no padding on the outer edges | The table lines up with its title                                                |
+| `table.tsx`                             | The scrolling wrapper is 4px wider on each side                                                                                              | It cut off the focus outline of links at the edge                                |
+| `chart.tsx`                             | Axis labels use the class `recharts-cartesian-axis-tick-label`                                                                               | shadcn's class name is from an older Recharts, so the labels stayed grey in dark |
+| `chart.tsx`                             | A focus outline on the chart                                                                                                                 | It can be reached with the keyboard, but shadcn hides the outline                |
+| `button.tsx`                            | Size `xs` uses `text-xs/none` and a 12px icon, not a fixed 10px                                                                              | 10px was smaller than body text; the sort button uses `xs`                       |
+| `input.tsx`, `select.tsx`               | No `bg-input` fill in light or dark; the select's dark hover is `bg-muted`                                                                   | Filled fields looked disabled, and `--input` is too dark for a fill              |
+| `field.tsx`                             | A field in a box uses `hover:bg-muted`, not `bg-input/40`                                                                                    | `--input` is too dark for a fill                                                 |
+| `input.tsx`, `select.tsx`, `button.tsx` | Focus glow `ring-ring/50`, not `/30`                                                                                                         | The orange glow was too pale to see                                              |
 
 ### Button: usage
 

@@ -10,7 +10,8 @@ Carlos's personal design system, built from public shadcn (MIT).
   comment that says why, and list it under "Changes to shadcn files" in the
   README. To update one from shadcn, use `npx shadcn@latest add <name> --diff`
   and carry the changes over by hand; never `--overwrite`, which would undo
-  the edits. `sort-button.tsx` is puchero's own.
+  the edits. `sort-button.tsx`, `table-bar.tsx`,
+  `stat-strip.tsx` and `margin-note.tsx` are puchero's own.
 - Test every story in light and dark. Mark a stock-color failure
   `a11y: { test: "todo" }` with a comment, to fix in the theme.
 - Never open, search or copy files, values, names or documentation from an
@@ -23,6 +24,12 @@ Carlos's personal design system, built from public shadcn (MIT).
 - Every value lives in `src/styles/theme.css`, as plain CSS with no Tailwind
   syntax and no `prefers-color-scheme` rule. `src/styles/tailwind.css` maps
   each variable to Tailwind; add a line there for every new variable.
+- Orange (`--marker`) marks what's current and nothing else. Links are ink
+  with an underline.
+- Serif (`font-heading`) is for titles, intros and margin notes. Numbers,
+  controls and reading text are sans.
+- No shadows, and no box around a section unless it needs one
+  (`<Card variant="box">`).
 - Docs samples read the live variables (`src/docs/blocks.tsx`); never type a
   value into a docs page.
 - For a link that looks like a button, use `cn(buttonVariants(...))` on a plain

@@ -18,8 +18,13 @@ In plain CSS, use `calc(var(--spacing) * 4)`.
 
 ## Corners
 
-`--radius` is the base corner, used by `rounded-lg`. The smaller and larger
-ones follow from it, from 0.6× for `rounded-sm` to 2.6× for `rounded-4xl`.
-Buttons use `rounded-md`.
+There's one corner, `--radius`. Every class from `rounded-sm` to `rounded-4xl`
+gives the same one.
+
+## Lines, not boxes
+
+Nothing has a shadow. What floats above the page, such as a menu or the sheet,
+has an ink line. A section of a page has no box unless it needs one
+(`<Card variant="box">`), so leave more space between sections.
 
 <RadiusScale />
