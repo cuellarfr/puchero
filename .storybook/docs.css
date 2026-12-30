@@ -1,0 +1,23 @@
+/*
+ * The docs pages' own text, which theme.ts can't reach. The samples inside them
+ * (.sb-story, .sb-unstyled) keep their own styles.
+ */
+.sbdocs-content :is(h1, h2, h3):not(.sb-story *, .sb-unstyled *) {
+  font-family: var(--font-heading);
+  font-weight: 700;
+}
+
+.sbdocs-content a:not(.sb-story *, .sb-unstyled *) {
+  color: var(--link);
+  text-decoration: underline 1px var(--link-underline);
+  text-underline-offset: 3px;
+}
+.sbdocs-content a:not(.sb-story *, .sb-unstyled *):hover {
+  text-decoration: underline 2px var(--marker);
+}
+
+.sbdocs-content :is(p, li, td) code:not(.sb-story *, .sb-unstyled *) {
+  border-color: var(--border);
+  background: var(--muted);
+  color: var(--foreground);
+}

@@ -1,0 +1,82 @@
+/*
+ * Loaded into Storybook's own interface, not into the stories. theme.ts sets
+ * the colors; this adds the fonts, and what Storybook's theme has no setting for.
+ */
+@import "../src/styles/theme.css";
+
+@font-face {
+  font-family: "Inter Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("@fontsource-variable/inter/files/inter-latin-opsz-normal.woff2")
+    format("woff2");
+}
+
+@font-face {
+  font-family: "Newsreader Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url("@fontsource-variable/newsreader/files/newsreader-latin-opsz-normal.woff2")
+    format("woff2");
+}
+
+/*
+ * "body" makes these win over the class names Storybook generates.
+ *
+ * The name, as a title: Newsreader, in its heaviest weight, with the pot in an
+ * ink circle.
+ */
+body .sidebar-header a[href="./"] {
+  position: relative;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  font-weight: 800;
+}
+body .sidebar-header a[href="./"]::before {
+  content: "";
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--foreground);
+}
+/* The pot is a mask, so it takes the paper color and follows light and dark. */
+body .sidebar-header a[href="./"]::after {
+  content: "";
+  position: absolute;
+  /* The link's own padding, plus 7px to center it in the circle. */
+  top: 9px;
+  left: 10px;
+  width: 18px;
+  height: 18px;
+  background: var(--background);
+  mask: url("./pot.svg") center / contain no-repeat;
+}
+
+/*
+ * The current page in the sidebar: bold with an orange line, as in puchero's
+ * own sidebar, not a filled block.
+ */
+body .sidebar-item[data-selected="true"] {
+  color: var(--foreground);
+}
+body .sidebar-item[data-selected="true"]::before {
+  border-left: 2px solid var(--marker);
+  border-radius: 0;
+  background: none;
+}
+
+/* Its icons are grey, since orange means "current". */
+body .sidebar-item svg,
+body .sidebar-item[data-selected="true"] svg {
+  color: var(--muted-foreground);
+}
+
+/* The current tab, such as Controls. */
+body [role="tab"][data-selected] {
+  border-bottom-color: var(--marker);
+}

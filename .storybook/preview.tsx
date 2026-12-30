@@ -8,14 +8,13 @@ import {
 } from "@storybook/addon-docs/blocks"
 import addonThemes, { withThemeByDataAttribute } from "@storybook/addon-themes"
 import { GLOBALS_UPDATED } from "storybook/internal/core-events"
-import { themes } from "storybook/theming"
 
 import { TooltipProvider } from "../src/components/ui/tooltip"
+import { pucheroTheme, type ThemeName } from "./theme"
 
 // The project's CSS: Tailwind, theme.css and the fonts.
 import "../src/styles/tailwind.css"
-
-type ThemeName = "light" | "dark"
+import "./docs.css"
 
 function applyTheme(theme: ThemeName) {
   document.documentElement.setAttribute("data-theme", theme)
@@ -23,8 +22,8 @@ function applyTheme(theme: ThemeName) {
 
 // The toolbar switch only reaches stories. This wrapper makes the docs pages
 // follow it too: it reads the selected theme, listens for changes, sets
-// data-theme on <html> and gives Storybook's own docs styling the matching
-// light or dark look.
+// data-theme on <html> and gives Storybook's own docs styling puchero's colors
+// and font in that theme.
 function ThemedDocsContainer(
   props: React.PropsWithChildren<DocsContainerProps>
 ) {
@@ -48,12 +47,9 @@ function ThemedDocsContainer(
 
   React.useEffect(() => applyTheme(theme), [theme])
 
-  return (
-    <DocsContainer
-      {...props}
-      theme={theme === "dark" ? themes.dark : themes.light}
-    />
-  )
+  const docsTheme = React.useMemo(() => pucheroTheme(theme), [theme])
+
+  return <DocsContainer {...props} theme={docsTheme} />
 }
 
 export default definePreview({
