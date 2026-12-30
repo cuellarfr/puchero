@@ -65,6 +65,11 @@ export const Period = meta.story({
     const option = await body.findByRole("option", { name: "Last 30 days" })
     await userEvent.click(option)
     await waitFor(() => expect(trigger).toHaveTextContent("Last 30 days"))
+    // Wait until the list is gone, so the accessibility check doesn't run while
+    // it's closing.
+    await waitFor(() =>
+      expect(body.queryByRole("listbox")).not.toBeInTheDocument()
+    )
   },
 })
 

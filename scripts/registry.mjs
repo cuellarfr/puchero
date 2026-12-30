@@ -25,13 +25,16 @@ const address = (name) => `${REPO}/${name}#${tag}`
 // One line per component: its name and what it's for.
 const UI = {
   alert: "A short message in the page, plain or destructive.",
+  "alert-dialog": "A question to answer before something that can't be undone.",
   badge: "A one- or two-word label, such as New or Draft.",
   button:
     "Buttons in five variants and five sizes, with buttonVariants for links.",
+  calendar: "A month to pick a day or a range of days from.",
   card: "A box that groups related content, with a title and an action.",
   chart: "Recharts charts styled by the theme's chart colors.",
   "detail-list":
     "puchero's own: labels and values about one thing, one pair per line.",
+  dialog: "A small window over the page, for a short task.",
   "dropdown-menu": "A list of actions or options that opens from a button.",
   empty: "What a page or panel shows when it has nothing yet.",
   field: "A form field: label, control, description and error together.",
@@ -41,6 +44,7 @@ const UI = {
   label: "A label for a form control.",
   "margin-note":
     "puchero's own: a short remark in serif italic, beside a chart or below it.",
+  popover: "A small panel next to its button.",
   progress: "A progress bar, with or without its value as text.",
   select: "A list to pick one value from.",
   separator: "A thin line between groups.",
@@ -48,6 +52,7 @@ const UI = {
   sidebar:
     "The app's side menu, which folds to icons and is a sheet on phones.",
   skeleton: "A placeholder shape while content loads.",
+  sonner: "Toasts: short messages that leave by themselves.",
   "sort-button":
     "puchero's own: a table heading button that shows the sort order.",
   spinner: "A small turning icon while something loads.",
