@@ -7,7 +7,7 @@ import {
   Inbox,
   Settings,
 } from "lucide-react"
-import { Area, AreaChart, CartesianGrid, XAxis, YAxis } from "recharts"
+import { CartesianGrid, Line, LineChart, XAxis, YAxis } from "recharts"
 
 import preview from "../../.storybook/preview"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
@@ -55,6 +55,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
+import { MarginNote } from "@/components/ui/margin-note"
 import { Separator } from "@/components/ui/separator"
 import {
   Sidebar,
@@ -74,6 +75,7 @@ import {
 import { Skeleton } from "@/components/ui/skeleton"
 import { ARIA_SORT, SortButton } from "@/components/ui/sort-button"
 import { Spinner } from "@/components/ui/spinner"
+import { Stat, StatStrip } from "@/components/ui/stat-strip"
 import {
   Table,
   TableBody,
@@ -82,6 +84,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
+import { TableBar } from "@/components/ui/table-bar"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 
 const meta = preview.meta({
@@ -114,11 +117,34 @@ const chartConfig = {
 } satisfies ChartConfig
 
 const PAGES = [
-  { path: "/", visits: 412 },
-  { path: "/blog/design-systems", visits: 268 },
-  { path: "/work", visits: 157 },
-  { path: "/about", visits: 64 },
+  { path: "/", visits: 412, visitors: 268, time: "0:48", change: "+12%" },
+  {
+    path: "/blog/design-systems",
+    visits: 268,
+    visitors: 221,
+    time: "3:52",
+    change: "+84%",
+  },
+  { path: "/work", visits: 157, visitors: 118, time: "1:20", change: "−6%" },
+  { path: "/about", visits: 94, visitors: 81, time: "0:41", change: "+3%" },
+  {
+    path: "/blog/fideo",
+    visits: 71,
+    visitors: 60,
+    time: "2:35",
+    change: "−18%",
+  },
 ]
+const MOST_PAGE_VISITS = Math.max(...PAGES.map((page) => page.visits))
+
+const SOURCES = [
+  { source: "Direct", visits: 512 },
+  { source: "RSS", visits: 318 },
+  { source: "Bluesky", visits: 241 },
+  { source: "GitHub", visits: 129 },
+  { source: "Other", visits: 84 },
+]
+const MOST_SOURCE_VISITS = Math.max(...SOURCES.map((s) => s.visits))
 
 const MENU = [
   { title: "Overview", icon: ChartNoAxesColumn, active: true },
@@ -126,28 +152,13 @@ const MENU = [
   { title: "Sources", icon: Globe },
 ]
 
-function Metric({ label, value }: { label: string; value: string }) {
-  return (
-    <Card size="sm">
-      <CardHeader>
-        <CardDescription>{label}</CardDescription>
-        <CardTitle>
-          <p className="font-sans text-3xl font-semibold tabular-nums">
-            {value}
-          </p>
-        </CardTitle>
-      </CardHeader>
-    </Card>
-  )
-}
-
 function Specimen() {
   const [selected, setSelected] = React.useState("/blog/design-systems")
   return (
     <SidebarProvider className="min-h-svh">
       <Sidebar collapsible="icon">
         <SidebarHeader>
-          <span className="px-2 text-sm font-semibold group-data-[collapsible=icon]:hidden">
+          <span className="px-2 font-heading text-lg font-semibold group-data-[collapsible=icon]:hidden">
             puchero
           </span>
         </SidebarHeader>
@@ -185,7 +196,7 @@ function Specimen() {
       </Sidebar>
 
       <SidebarInset className="bg-page">
-        <header className="flex h-12 items-center gap-2 border-b bg-background px-4">
+        <header className="flex min-h-12 flex-wrap items-center gap-2 border-b bg-background px-4 py-2 md:px-7">
           <SidebarTrigger />
           <Separator
             orientation="vertical"
@@ -205,223 +216,299 @@ function Specimen() {
                 ))}
               </SelectContent>
             </Select>
-            <Button variant="outline" size="sm">
-              Export
-            </Button>
+            <Button>Export</Button>
           </div>
         </header>
 
-        <div className="flex flex-col gap-8 p-4">
-          <Tabs defaultValue="all">
-            <TabsList variant="line" aria-label="Device">
-              <TabsTrigger value="all">All</TabsTrigger>
-              <TabsTrigger value="desktop">Desktop</TabsTrigger>
-              <TabsTrigger value="mobile">Mobile</TabsTrigger>
-            </TabsList>
-          </Tabs>
+        {/* The grids below follow the width of this container, not the window's. */}
+        <div className="@container p-4 md:p-7">
+          <div className="flex flex-col gap-8">
+            <Tabs defaultValue="all">
+              <TabsList variant="line" aria-label="Device" className="px-0">
+                <TabsTrigger value="all">All</TabsTrigger>
+                <TabsTrigger value="desktop">Desktop</TabsTrigger>
+                <TabsTrigger value="mobile">Mobile</TabsTrigger>
+              </TabsList>
+            </Tabs>
 
-          <Alert variant="destructive">
-            <CircleAlert aria-hidden="true" />
-            <AlertTitle>Yesterday's report didn't send</AlertTitle>
-            <AlertDescription>
-              It will try again tonight. Nothing is lost.
-            </AlertDescription>
-          </Alert>
+            <Alert variant="destructive">
+              <CircleAlert aria-hidden="true" />
+              <AlertTitle>Yesterday's report didn't send</AlertTitle>
+              <AlertDescription>
+                It will try again tonight. Nothing is lost.
+              </AlertDescription>
+            </Alert>
 
-          <div className="grid grid-cols-4 gap-8">
-            <Metric label="Visits" value="1,284" />
-            <Metric label="Visitors" value="884" />
-            <Metric label="Pages per visit" value="1.8" />
-            <Card size="sm">
-              <CardHeader>
-                <CardDescription>Mobile</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <Progress value={38}>
-                  <ProgressLabel>Share of visits</ProgressLabel>
-                  <ProgressValue />
-                </Progress>
-              </CardContent>
-            </Card>
-          </div>
+            <StatStrip>
+              <Stat
+                label="Visits"
+                value="1,284"
+                comparison="1,141 the week before"
+              />
+              <Stat
+                label="Visitors"
+                value="884"
+                comparison="802 the week before"
+              />
+              <Stat
+                label="Pages per visit"
+                value="1.8"
+                comparison="1.8 the week before"
+              />
+              <Stat
+                label="On mobile"
+                value="38%"
+                comparison="35% the week before"
+              />
+            </StatStrip>
 
-          <div className="grid grid-cols-3 gap-8">
-            <Card className="col-span-2">
+            <Card>
               <CardHeader>
                 <CardTitle>
                   <h2>Visits per day</h2>
                 </CardTitle>
-                <CardDescription>Last 7 days</CardDescription>
               </CardHeader>
-              <CardContent>
+              <CardContent className="grid grid-cols-1 items-start gap-4 @3xl:grid-cols-[minmax(0,1fr)_13rem] @3xl:gap-8">
                 <ChartContainer
                   config={chartConfig}
-                  className="h-48 w-full"
+                  className="h-64 w-full"
                   role="figure"
                   aria-label="Visits and visitors per day, last 7 days"
                 >
-                  <AreaChart data={DAYS} margin={{ left: 0, right: 8 }}>
+                  <LineChart data={DAYS} margin={{ left: 0, right: 8 }}>
                     <CartesianGrid vertical={false} />
-                    <XAxis dataKey="day" tickLine={false} axisLine={false} />
-                    <YAxis width={32} tickLine={false} axisLine={false} />
+                    <XAxis
+                      dataKey="day"
+                      tickLine={false}
+                      axisLine={false}
+                      padding={{ left: 24, right: 24 }}
+                    />
+                    <YAxis
+                      width={32}
+                      tickLine={false}
+                      axisLine={false}
+                      ticks={[0, 100, 200, 300]}
+                      domain={[0, 300]}
+                      interval={0}
+                    />
                     <ChartTooltip content={<ChartTooltipContent />} />
-                    <ChartLegend content={<ChartLegendContent />} />
-                    <Area
+                    <ChartLegend
+                      verticalAlign="top"
+                      itemSorter={null}
+                      content={<ChartLegendContent className="justify-start" />}
+                    />
+                    <Line
                       dataKey="visits"
-                      type="monotone"
-                      fill="var(--color-visits)"
-                      fillOpacity={0.1}
+                      type="linear"
                       stroke="var(--color-visits)"
-                      strokeWidth={2}
+                      strokeWidth={2.5}
+                      dot={false}
                     />
-                    <Area
+                    <Line
                       dataKey="visitors"
-                      type="monotone"
-                      fill="var(--color-visitors)"
-                      fillOpacity={0.1}
+                      type="linear"
                       stroke="var(--color-visitors)"
-                      strokeWidth={2}
+                      strokeWidth={1.5}
+                      dot={false}
                     />
-                  </AreaChart>
+                  </LineChart>
                 </ChartContainer>
+                <MarginNote>
+                  <strong>Thursday.</strong> The design systems post went out
+                  that morning and brought the busiest day of the week.
+                </MarginNote>
               </CardContent>
             </Card>
 
-            <Card variant="box">
-              <CardHeader>
-                <CardTitle>
-                  <h2>Sign in</h2>
-                </CardTitle>
-                <CardDescription>To see your own sites.</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <FieldGroup>
-                  <Field>
-                    <FieldLabel htmlFor="specimen-email">Email</FieldLabel>
-                    <Input
-                      id="specimen-email"
-                      type="email"
-                      placeholder="you@example.com"
-                    />
-                  </Field>
-                  <Field>
-                    <FieldLabel htmlFor="specimen-password">
-                      Password
-                    </FieldLabel>
-                    <Input
-                      id="specimen-password"
-                      type="password"
-                      aria-describedby="specimen-password-description"
-                    />
-                    <FieldDescription id="specimen-password-description">
-                      At least 12 characters.
-                    </FieldDescription>
-                  </Field>
-                </FieldGroup>
-              </CardContent>
-              <CardFooter className="gap-2">
-                <Button>Sign in</Button>
-                <Button variant="ghost">
-                  <Spinner aria-hidden="true" />
-                  Checking
-                </Button>
-              </CardFooter>
-            </Card>
-          </div>
-
-          <div className="grid grid-cols-3 gap-8">
-            <Card className="col-span-2">
-              <CardHeader>
-                <CardTitle>
-                  <h2>Top pages</h2>
-                </CardTitle>
-                <CardAction>
-                  <Button variant="link" size="sm">
-                    See all
-                  </Button>
-                </CardAction>
-              </CardHeader>
-              <CardContent>
-                <Table aria-label="Top pages">
-                  <TableHeader>
-                    <TableRow>
-                      <TableHead aria-sort={ARIA_SORT.none}>
-                        <SortButton direction="none">Page</SortButton>
-                      </TableHead>
-                      <TableHead
-                        aria-sort={ARIA_SORT.desc}
-                        className="text-right"
-                      >
-                        <SortButton direction="desc">Visits</SortButton>
-                      </TableHead>
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    {PAGES.map((page) => (
-                      <TableRow
-                        key={page.path}
-                        data-state={
-                          selected === page.path ? "selected" : undefined
-                        }
-                      >
-                        <TableCell>
-                          <Button
-                            variant="link"
-                            size="xs"
-                            className="px-0"
-                            aria-pressed={selected === page.path}
-                            onClick={() => setSelected(page.path)}
-                          >
-                            {page.path}
-                          </Button>
-                        </TableCell>
-                        <TableCell className="text-right tabular-nums">
-                          {page.visits}
-                        </TableCell>
-                      </TableRow>
-                    ))}
-                  </TableBody>
-                </Table>
-              </CardContent>
-            </Card>
-
-            <div className="flex flex-col gap-8">
+            <div className="grid grid-cols-1 items-start gap-8 @3xl:grid-cols-[minmax(0,1fr)_13rem]">
               <Card>
+                <CardHeader>
+                  <CardTitle>
+                    <h2>Top pages</h2>
+                  </CardTitle>
+                  <CardAction>
+                    <Button variant="link" size="sm" className="px-0">
+                      See all
+                    </Button>
+                  </CardAction>
+                </CardHeader>
                 <CardContent>
-                  <Empty>
-                    <EmptyHeader>
-                      <EmptyMedia variant="icon">
-                        <Inbox aria-hidden="true" />
-                      </EmptyMedia>
-                      <EmptyTitle>No visits from search yet</EmptyTitle>
-                      <EmptyDescription>
-                        They'll show here once they start.
-                      </EmptyDescription>
-                    </EmptyHeader>
-                  </Empty>
+                  <Table aria-label="Top pages">
+                    <TableHeader>
+                      <TableRow>
+                        <TableHead aria-sort={ARIA_SORT.none}>
+                          <SortButton direction="none">Page</SortButton>
+                        </TableHead>
+                        <TableHead
+                          aria-sort={ARIA_SORT.desc}
+                          className="text-right"
+                        >
+                          <SortButton direction="desc">Visits</SortButton>
+                        </TableHead>
+                        <TableHead className="text-right">Visitors</TableHead>
+                        <TableHead className="hidden text-right @xl:table-cell">
+                          Time
+                        </TableHead>
+                        <TableHead className="text-right">Change</TableHead>
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                      {PAGES.map((page) => (
+                        <TableRow
+                          key={page.path}
+                          data-state={
+                            selected === page.path ? "selected" : undefined
+                          }
+                        >
+                          <TableCell className="relative">
+                            <Button
+                              variant="link"
+                              size="xs"
+                              className="px-0"
+                              aria-pressed={selected === page.path}
+                              onClick={() => setSelected(page.path)}
+                            >
+                              {page.path}
+                            </Button>
+                            <TableBar
+                              value={page.visits}
+                              max={MOST_PAGE_VISITS}
+                            />
+                          </TableCell>
+                          <TableCell className="text-right tabular-nums">
+                            {page.visits}
+                          </TableCell>
+                          <TableCell className="text-right tabular-nums">
+                            {page.visitors}
+                          </TableCell>
+                          <TableCell className="hidden text-right tabular-nums @xl:table-cell">
+                            {page.time}
+                          </TableCell>
+                          <TableCell className="text-right tabular-nums">
+                            {page.change}
+                          </TableCell>
+                        </TableRow>
+                      ))}
+                    </TableBody>
+                  </Table>
                 </CardContent>
               </Card>
+
               <Card>
-                <CardContent className="flex flex-col gap-2">
+                <CardHeader>
+                  <CardTitle>
+                    <h2>Sources</h2>
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <Table aria-label="Sources">
+                    <TableHeader>
+                      <TableRow>
+                        <TableHead>From</TableHead>
+                        <TableHead className="text-right">Visits</TableHead>
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                      {SOURCES.map((item) => (
+                        <TableRow key={item.source}>
+                          <TableCell className="relative">
+                            {item.source}
+                            <TableBar
+                              value={item.visits}
+                              max={MOST_SOURCE_VISITS}
+                            />
+                          </TableCell>
+                          <TableCell className="text-right tabular-nums">
+                            {item.visits}
+                          </TableCell>
+                        </TableRow>
+                      ))}
+                    </TableBody>
+                  </Table>
+                </CardContent>
+              </Card>
+            </div>
+
+            {/* The components the mockup doesn't show. */}
+            <div className="grid grid-cols-1 items-start gap-8 @xl:grid-cols-2 @4xl:grid-cols-3">
+              <Card variant="box">
+                <CardHeader>
+                  <CardTitle>
+                    <h2>Sign in</h2>
+                  </CardTitle>
+                  <CardDescription>To see your own sites.</CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <FieldGroup>
+                    <Field>
+                      <FieldLabel htmlFor="specimen-email">Email</FieldLabel>
+                      <Input
+                        id="specimen-email"
+                        type="email"
+                        placeholder="you@example.com"
+                      />
+                    </Field>
+                    <Field>
+                      <FieldLabel htmlFor="specimen-password">
+                        Password
+                      </FieldLabel>
+                      <Input
+                        id="specimen-password"
+                        type="password"
+                        aria-describedby="specimen-password-description"
+                      />
+                      <FieldDescription id="specimen-password-description">
+                        At least 12 characters.
+                      </FieldDescription>
+                    </Field>
+                  </FieldGroup>
+                </CardContent>
+                <CardFooter className="gap-2">
+                  <Button>Sign in</Button>
+                  <Button variant="ghost">
+                    <Spinner aria-hidden="true" />
+                    Checking
+                  </Button>
+                </CardFooter>
+              </Card>
+
+              <Empty>
+                <EmptyHeader>
+                  <EmptyMedia variant="icon">
+                    <Inbox aria-hidden="true" />
+                  </EmptyMedia>
+                  <EmptyTitle>No visits from search yet</EmptyTitle>
+                  <EmptyDescription>
+                    They'll show here once they start.
+                  </EmptyDescription>
+                </EmptyHeader>
+              </Empty>
+
+              <div className="flex flex-col gap-8">
+                <Progress value={38}>
+                  <ProgressLabel>Share of visits on mobile</ProgressLabel>
+                  <ProgressValue />
+                </Progress>
+                <div className="flex flex-col gap-2">
                   <Skeleton className="h-4 w-2/3" />
                   <Skeleton className="h-4 w-full" />
                   <Skeleton className="h-4 w-1/2" />
-                </CardContent>
-              </Card>
-              <div className="flex flex-wrap gap-2">
-                <Button size="sm">Primary</Button>
-                <Button size="sm" variant="secondary">
-                  Secondary
-                </Button>
-                <Button size="sm" variant="outline">
-                  Outline
-                </Button>
-                <Button size="sm" variant="ghost">
-                  Ghost
-                </Button>
-                <Button size="sm" variant="destructive">
-                  Delete
-                </Button>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  <Button size="sm">Primary</Button>
+                  <Button size="sm" variant="secondary">
+                    Secondary
+                  </Button>
+                  <Button size="sm" variant="outline">
+                    Outline
+                  </Button>
+                  <Button size="sm" variant="ghost">
+                    Ghost
+                  </Button>
+                  <Button size="sm" variant="destructive">
+                    Delete
+                  </Button>
+                </div>
               </div>
             </div>
           </div>

@@ -5,7 +5,9 @@ function Table({ className, ...props }: React.ComponentProps<"table">) {
   return (
     <div
       data-slot="table-container"
-      className="relative w-full overflow-x-auto"
+      // puchero: 4px of room on each side, so scrolling doesn't cut off the focus
+      // outline of a link at the edge.
+      className="relative -mx-1 overflow-x-auto px-1"
     >
       <table
         data-slot="table"
@@ -20,7 +22,8 @@ function TableHeader({ className, ...props }: React.ComponentProps<"thead">) {
   return (
     <thead
       data-slot="table-header"
-      className={cn("[&_tr]:border-b", className)}
+      // puchero: an ink line under the headings.
+      className={cn("[&_tr]:border-b [&_tr]:border-foreground", className)}
       {...props}
     />
   )
@@ -30,7 +33,8 @@ function TableBody({ className, ...props }: React.ComponentProps<"tbody">) {
   return (
     <tbody
       data-slot="table-body"
-      className={cn("[&_tr:last-child]:border-0", className)}
+      // puchero: the last row keeps its line.
+      className={cn(className)}
       {...props}
     />
   )
@@ -68,7 +72,9 @@ function TableHead({ className, ...props }: React.ComponentProps<"th">) {
     <th
       data-slot="table-head"
       className={cn(
-        "h-10 px-2 text-left align-middle font-medium whitespace-nowrap text-foreground [&:has([role=checkbox])]:pr-0",
+        // puchero: regular weight in the secondary color. The first and last
+        // columns, and a sort button in them, line up with the table's edges.
+        "h-10 px-2 text-left align-middle font-normal whitespace-nowrap text-muted-foreground first:pl-0 last:pr-0 first:*:data-[slot=button]:pl-0 last:*:data-[slot=button]:pr-0 [&:has([role=checkbox])]:pr-0",
         className
       )}
       {...props}
@@ -81,7 +87,8 @@ function TableCell({ className, ...props }: React.ComponentProps<"td">) {
     <td
       data-slot="table-cell"
       className={cn(
-        "p-2 align-middle whitespace-nowrap [&:has([role=checkbox])]:pr-0",
+        // puchero: the first and last columns line up with the table's edges.
+        "p-2 align-middle whitespace-nowrap first:pl-0 last:pr-0 [&:has([role=checkbox])]:pr-0",
         className
       )}
       {...props}

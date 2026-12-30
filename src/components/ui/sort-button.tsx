@@ -1,4 +1,5 @@
 import * as React from "react"
+import { cn } from "cn"
 import { ArrowDown, ArrowUp, ChevronsUpDown } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
@@ -14,12 +15,18 @@ export const ARIA_SORT = {
 
 export function SortButton({
   direction,
+  className,
   children,
   ...props
 }: React.ComponentProps<typeof Button> & { direction: SortDirection }) {
   const Icon = ICONS[direction]
   return (
-    <Button variant="ghost" size="xs" {...props}>
+    <Button
+      variant="ghost"
+      size="xs"
+      className={cn("font-normal", className)}
+      {...props}
+    >
       {children}
       <Icon data-icon="inline-end" aria-hidden="true" />
     </Button>

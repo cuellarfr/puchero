@@ -208,6 +208,21 @@
       ]
     },
     {
+      "name": "margin-note",
+      "type": "registry:ui",
+      "title": "Margin note",
+      "description": "puchero's own: a short remark in serif italic, beside a chart or below it.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/margin-note.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "progress",
       "type": "registry:ui",
       "title": "Progress",
@@ -327,6 +342,7 @@
         "cuellarfr/puchero/button#v0.2.0"
       ],
       "dependencies": [
+        "cn@^0.5.2",
         "lucide-react@^1.96.0"
       ],
       "files": [
@@ -353,6 +369,21 @@
       ]
     },
     {
+      "name": "stat-strip",
+      "type": "registry:ui",
+      "title": "Stat strip",
+      "description": "puchero's own: key numbers in one strip, each with a label and a comparison.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/stat-strip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "table",
       "type": "registry:ui",
       "title": "Table",
@@ -363,6 +394,18 @@
       "files": [
         {
           "path": "src/components/ui/table.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "table-bar",
+      "type": "registry:ui",
+      "title": "Table bar",
+      "description": "puchero's own: the line under a table row, drawn as a bar for its number.",
+      "files": [
+        {
+          "path": "src/components/ui/table-bar.tsx",
           "type": "registry:ui"
         }
       ]

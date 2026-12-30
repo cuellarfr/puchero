@@ -33,6 +33,8 @@ const UI = {
   field: "A form field: label, control, description and error together.",
   input: "A one-line text field.",
   label: "A label for a form control.",
+  "margin-note":
+    "puchero's own: a short remark in serif italic, beside a chart or below it.",
   progress: "A progress bar, with or without its value as text.",
   select: "A list to pick one value from.",
   separator: "A thin line between groups.",
@@ -43,7 +45,11 @@ const UI = {
   "sort-button":
     "puchero's own: a table heading button that shows the sort order.",
   spinner: "A small turning icon while something loads.",
+  "stat-strip":
+    "puchero's own: key numbers in one strip, each with a label and a comparison.",
   table: "Rows and columns of data.",
+  "table-bar":
+    "puchero's own: the line under a table row, drawn as a bar for its number.",
   tabs: "Tabs that switch between panels, or a line of filters.",
   tooltip: "A short label shown on hover and focus.",
 }

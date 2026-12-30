@@ -1,9 +1,9 @@
 import {
-  Area,
-  AreaChart,
   Bar,
   BarChart,
   CartesianGrid,
+  Line,
+  LineChart,
   XAxis,
   YAxis,
 } from "recharts"
@@ -30,6 +30,8 @@ const meta = preview.meta({
 - \`ChartContainer\` takes a \`config\`: one entry per series, with its label and color. Inside the chart, use \`var(--color-<key>)\`.
 - Set colors with \`color: "var(--chart-1)"\` and so on. Don't use the config's \`theme\` option: it only looks for the \`.dark\` class, while \`theme.css\` follows \`data-theme\` too.
 - \`ChartTooltip\` with \`ChartTooltipContent\` and \`ChartLegend\` with \`ChartLegendContent\` match the theme.
+- Draw lines straight (\`type="linear"\`) with no fill. The main line is \`--chart-1\` at 2.5px, and the one it's compared with is \`--chart-2\` at 1.5px.
+- Set round steps on the axis with \`ticks\`, \`domain\` and \`interval={0}\`, or Recharts may skip a label.
 - Give \`ChartContainer\` a height, such as \`h-48\`, or it takes the width's 16:9.
 - Name the chart: \`role="figure"\` and \`aria-label\` on \`ChartContainer\` (a plain \`<div>\` can't take a name), and say what it shows in text near it too.`,
       },
@@ -54,43 +56,58 @@ const DAYS = [
   { day: "Sun", visits: 149, visitors: 102 },
 ]
 
-const areaConfig = {
+const lineConfig = {
   visits: { label: "Visits", color: "var(--chart-1)" },
   visitors: { label: "Visitors", color: "var(--chart-2)" },
 } satisfies ChartConfig
 
-// The way beat uses it: one area chart with a legend and tooltips.
-export const Area_ = meta.story({
+// Straight lines and no fill: the main one in orange, the one it's compared
+// with in ink. The steps on the axis are set by hand, so none is skipped.
+export const Lines = meta.story({
   render: () => (
     <ChartContainer
-      config={areaConfig}
+      config={lineConfig}
       className="h-56 w-full"
       role="figure"
       aria-label="Visits and visitors per day, last 7 days"
     >
-      <AreaChart data={DAYS} margin={{ left: 0, right: 8 }}>
+      <LineChart data={DAYS} margin={{ left: 0, right: 8 }}>
         <CartesianGrid vertical={false} />
-        <XAxis dataKey="day" tickLine={false} axisLine={false} />
-        <YAxis width={32} tickLine={false} axisLine={false} />
+        <XAxis
+          dataKey="day"
+          tickLine={false}
+          axisLine={false}
+          padding={{ left: 24, right: 24 }}
+        />
+        <YAxis
+          width={32}
+          tickLine={false}
+          axisLine={false}
+          ticks={[0, 100, 200, 300]}
+          domain={[0, 300]}
+          interval={0}
+        />
         <ChartTooltip content={<ChartTooltipContent />} />
-        <ChartLegend content={<ChartLegendContent />} />
-        <Area
+        <ChartLegend
+          verticalAlign="top"
+          itemSorter={null}
+          content={<ChartLegendContent className="justify-start" />}
+        />
+        <Line
           dataKey="visits"
-          type="monotone"
-          fill="var(--color-visits)"
-          fillOpacity={0.1}
+          type="linear"
           stroke="var(--color-visits)"
-          strokeWidth={2}
+          strokeWidth={2.5}
+          dot={false}
         />
-        <Area
+        <Line
           dataKey="visitors"
-          type="monotone"
-          fill="var(--color-visitors)"
-          fillOpacity={0.1}
+          type="linear"
           stroke="var(--color-visitors)"
-          strokeWidth={2}
+          strokeWidth={1.5}
+          dot={false}
         />
-      </AreaChart>
+      </LineChart>
     </ChartContainer>
   ),
 })

@@ -25,6 +25,7 @@ const meta = preview.meta({
 
 - Mira's table is already compact: there's no density option to set.
 - For a sortable column, put a \`SortButton\` in the \`TableHead\` and set \`aria-sort\` on the \`TableHead\` itself (\`ARIA_SORT[direction]\`), so screen readers announce the order.
+- For a bar under each row, see Table bar.
 - Mark a selected row with \`data-state="selected"\`.
 - For a clickable row, also put a real button or link in its first cell, so keyboard users can reach it; the row's \`onClick\` is a shortcut for the mouse.
 - A \`TableCaption\`, or \`aria-label\` on the table, names it.`,
