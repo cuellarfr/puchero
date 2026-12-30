@@ -20,6 +20,8 @@ import {
   YAxis,
 } from "recharts"
 
+import { expect, waitFor } from "storybook/test"
+
 import preview from "../../../.storybook/preview"
 import {
   Card,
@@ -69,6 +71,29 @@ const meta = preview.meta({
   ],
 })
 
+// Recharts colors these labels itself, so check that the theme's color wins.
+async function expectThemedLabels({
+  canvasElement,
+}: {
+  canvasElement: HTMLElement
+}) {
+  const probe = document.createElement("span")
+  probe.style.color = "var(--muted-foreground)"
+  canvasElement.append(probe)
+  const themed = getComputedStyle(probe).color
+  probe.remove()
+
+  await waitFor(() => {
+    const labels = canvasElement.querySelectorAll(
+      ".recharts-cartesian-axis-tick-value, .recharts-polar-angle-axis-tick-value"
+    )
+    expect(labels.length).toBeGreaterThan(0)
+    for (const label of labels) {
+      expect(getComputedStyle(label).fill).toBe(themed)
+    }
+  })
+}
+
 const DAYS = [
   { day: "Mon", visits: 182, visitors: 120 },
   { day: "Tue", visits: 205, visitors: 141 },
@@ -87,6 +112,7 @@ const lineConfig = {
 // Straight lines and no fill: the main one in orange, the one it's compared
 // with in ink. The steps on the axis are set by hand, so none is skipped.
 export const Lines = meta.story({
+  play: expectThemedLabels,
   render: () => (
     <ChartContainer
       config={lineConfig}
@@ -426,6 +452,7 @@ const hoursConfig = {
 // The same few measures of two things. Like the lines: the main one is thicker,
 // with a pale fill.
 export const RadarComparison = meta.story({
+  play: expectThemedLabels,
   render: () => (
     <ChartContainer
       config={hoursConfig}

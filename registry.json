@@ -48,7 +48,7 @@
       "title": "Tailwind setup",
       "description": "Maps the theme's variables to Tailwind classes. Install it first in a React app; it brings the theme with it.",
       "registryDependencies": [
-        "cuellarfr/puchero/theme#v0.3.0"
+        "cuellarfr/puchero/theme#v0.3.1"
       ],
       "dependencies": [
         "tw-animate-css@^1.5.0",
@@ -131,7 +131,7 @@
       "description": "Recharts charts styled by the theme's chart colors.",
       "dependencies": [
         "cn@^0.5.2",
-        "recharts@^3.8.0"
+        "recharts@^3.11.3"
       ],
       "files": [
         {
@@ -162,8 +162,8 @@
       "title": "Field",
       "description": "A form field: label, control, description and error together.",
       "registryDependencies": [
-        "cuellarfr/puchero/label#v0.3.0",
-        "cuellarfr/puchero/separator#v0.3.0"
+        "cuellarfr/puchero/label#v0.3.1",
+        "cuellarfr/puchero/separator#v0.3.1"
       ],
       "dependencies": [
         "class-variance-authority@^0.7.1",
@@ -277,7 +277,7 @@
       "title": "Sheet",
       "description": "A panel that slides in from an edge, as a dialog.",
       "registryDependencies": [
-        "cuellarfr/puchero/button#v0.3.0"
+        "cuellarfr/puchero/button#v0.3.1"
       ],
       "dependencies": [
         "@base-ui/react@^1.10.0",
@@ -297,13 +297,13 @@
       "title": "Sidebar",
       "description": "The app's side menu, which folds to icons and is a sheet on phones.",
       "registryDependencies": [
-        "cuellarfr/puchero/button#v0.3.0",
-        "cuellarfr/puchero/input#v0.3.0",
-        "cuellarfr/puchero/separator#v0.3.0",
-        "cuellarfr/puchero/sheet#v0.3.0",
-        "cuellarfr/puchero/skeleton#v0.3.0",
-        "cuellarfr/puchero/tooltip#v0.3.0",
-        "cuellarfr/puchero/use-mobile#v0.3.0"
+        "cuellarfr/puchero/button#v0.3.1",
+        "cuellarfr/puchero/input#v0.3.1",
+        "cuellarfr/puchero/separator#v0.3.1",
+        "cuellarfr/puchero/sheet#v0.3.1",
+        "cuellarfr/puchero/skeleton#v0.3.1",
+        "cuellarfr/puchero/tooltip#v0.3.1",
+        "cuellarfr/puchero/use-mobile#v0.3.1"
       ],
       "dependencies": [
         "@base-ui/react@^1.10.0",
@@ -339,7 +339,7 @@
       "title": "Sort button",
       "description": "puchero's own: a table heading button that shows the sort order.",
       "registryDependencies": [
-        "cuellarfr/puchero/button#v0.3.0"
+        "cuellarfr/puchero/button#v0.3.1"
       ],
       "dependencies": [
         "cn@^0.5.2",

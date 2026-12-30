@@ -1,5 +1,11 @@
 # puchero
 
+## 0.3.1
+
+### Patch Changes
+
+- Chart axis labels and radar labels follow the theme again. Recharts 3.11 sets a fixed grey on them, which was hard to read in dark. `chart` now asks for Recharts 3.11 or newer.
+
 ## 0.3.0
 
 ### Minor Changes
