@@ -289,41 +289,46 @@ export function SpacingScale() {
   )
 }
 
-const RADII = [
-  "rounded-sm",
-  "rounded-md",
-  "rounded-lg",
-  "rounded-xl",
-  "rounded-2xl",
-  "rounded-3xl",
-  "rounded-4xl",
-] as const
-
-function RadiusBox({ className }: { className: string }) {
-  const [ref, radius] = useComputed<HTMLDivElement>("borderTopLeftRadius")
+function Corner({
+  label,
+  note,
+  children,
+}: {
+  label: string
+  note: string
+  children: React.ReactNode
+}) {
   return (
-    <div className="flex flex-col items-center gap-1">
-      <div
-        ref={ref}
-        className={`${className} size-16 border border-border bg-muted`}
-      />
-      <code className={mono}>{className}</code>
-      <code className={mono}>{radius}</code>
+    <div className="flex flex-col gap-3">
+      <div className="flex h-24 items-center">{children}</div>
+      <div className="text-xs">
+        <div className="font-medium">{label}</div>
+        <div className="text-muted-foreground">{note}</div>
+      </div>
     </div>
   )
 }
 
-export function RadiusScale() {
-  const base = useCssVar("radius")
+/* 2px is hard to see at its real size, so it's also drawn larger. */
+export function Corners() {
+  const [ref, radius] = useComputed<HTMLDivElement>("borderTopLeftRadius")
   return (
     <Unstyled>
-      <div className="my-4 rounded-lg border border-border bg-background p-4 text-foreground">
-        <div className={`${mono} mb-3`}>--radius: {base} (rounded-lg)</div>
-        <div className="flex flex-wrap gap-6">
-          {RADII.map((c) => (
-            <RadiusBox key={c} className={c} />
-          ))}
-        </div>
+      <div className="my-4 grid gap-6 rounded-lg border border-border bg-background p-4 text-foreground sm:grid-cols-3">
+        <Corner label={`The corner, ${radius}`} note="Buttons, fields, boxes">
+          <div
+            ref={ref}
+            className="size-16 rounded-md border border-foreground bg-muted"
+          />
+        </Corner>
+        <Corner label="The same, 12 times larger" note="Only to see its shape">
+          <div className="size-24 overflow-hidden">
+            <div className="size-36 rounded-[calc(var(--radius)*12)] border-12 border-foreground bg-muted" />
+          </div>
+        </Corner>
+        <Corner label="rounded-full" note="Logos, avatars, dots, switches">
+          <div className="size-16 rounded-full border border-foreground bg-muted" />
+        </Corner>
       </div>
     </Unstyled>
   )

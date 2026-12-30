@@ -1,5 +1,5 @@
 import { Meta } from "@storybook/addon-docs/blocks"
-import { RadiusScale, SpacingScale } from "./blocks"
+import { Corners, SpacingScale } from "./blocks"
 
 <Meta title="Foundations/Spacing and corners" />
 
@@ -18,13 +18,19 @@ In plain CSS, use `calc(var(--spacing) * 4)`.
 
 ## Corners
 
-There's one corner, `--radius`. Every class from `rounded-sm` to `rounded-4xl`
-gives the same one.
+Almost everything has the same small corner, `--radius`. It takes the
+sharpness off a box without making it look round. Things that are a circle or
+a pill by nature use `rounded-full`.
+
+<Corners />
+
+Every class from `rounded-sm` to `rounded-4xl` gives that same corner, so a
+component from shadcn fits in whichever one it uses. To change them all, change
+`--radius`.
 
 ## Lines, not boxes
 
-Nothing has a shadow. What floats above the page, such as a menu or the sheet,
-has an ink line. A section of a page has no box unless it needs one
+Nothing has a shadow. A menu or a popover floats over the page with an ink line
+around it. A sheet, drawer or dialog darkens the page behind it, so a thin grey
+line is enough. A section of a page has no box unless it needs one
 (`<Card variant="box">`), so leave more space between sections.
-
-<RadiusScale />
