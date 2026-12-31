@@ -61,7 +61,8 @@ If one ever is, its comment says which color fails and why.
 5. Push the commit and the tag: `git push --follow-tags`.
 
 Netlify builds Storybook from `main` and serves it at
-[puchero.cuellar.fr](https://puchero.cuellar.fr).
+[puchero.cuellar.fr](https://puchero.cuellar.fr). Its visits are counted with
+pilota: the script is at the end of `.storybook/manager-head.html`.
 
 ## Installing in Carlos's projects
 
