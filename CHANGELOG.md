@@ -1,5 +1,13 @@
 # puchero
 
+## 0.6.1
+
+### Patch Changes
+
+- d117d7a: Storybook has puchero's pot as its favicon.
+- 3f132b8: An MIT license, and a README for people new to puchero.
+- e27118d: The Brand page and the Introduction show the logo of titulares.
+
 ## 0.6.0
 
 ### Minor Changes
