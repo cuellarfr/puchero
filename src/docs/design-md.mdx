@@ -1,21 +1,40 @@
 import { Meta } from "@storybook/addon-docs/blocks"
-import { DesignActions, DesignText } from "./files"
+import { DesignActions, DesignFile } from "./files"
 
 <Meta title="Get started/DESIGN.md" />
 
 # DESIGN.md
 
 Everything about how puchero looks, in one file. Give it to an AI tool before
-asking for a new screen, so what it makes looks like the rest. It follows a
-[public format](https://github.com/google-labs-code/design.md) that several
-tools read.
+asking for a new screen, so what it makes looks like the rest.
 
 <DesignActions />
 
-To use it in a project, save it as `DESIGN.md` in the project's folder, and
-mention it in `CLAUDE.md` if there is one. For a chat, paste the text or give
-the address of the file.
+It has the values for colors, type and spacing, in light and dark, and the rules
+for using them. The values come from `theme.css`, so they always match it.
 
-The values come from `theme.css`, so they always match it.
+## Where it works
 
-<DesignText />
+It follows a [public format](https://github.com/google-labs-code/design.md) that
+Google made for its design tool, Stitch:
+
+- **[Stitch](https://stitch.withgoogle.com)** and
+  **[Replit](https://docs.replit.com/design/design-md)** can start a design
+  system from the file.
+- **[Figma Make](https://help.figma.com/hc/en-us/articles/33665861260823-Add-guidelines-to-Figma-Make)**
+  follows it once you upload it to the `guidelines` folder.
+- **[Lovable](https://docs.lovable.dev/features/knowledge)** and
+  **[v0](https://v0.app)** can use it when you attach it to a prompt.
+- **Coding tools**, such as Claude Code, Cursor, Codex and GitHub Copilot, can
+  read it from the project's folder when you tell them to.
+- **Chats**, such as Claude, ChatGPT and Gemini, can use it when you paste it or
+  attach it.
+
+## In a project
+
+Save it as `DESIGN.md` in the project's folder, and mention it in the file your coding tool always reads: `CLAUDE.md` for Claude
+Code, `AGENTS.md` for most others. Lovable reads both.
+
+## The file
+
+<DesignFile />
