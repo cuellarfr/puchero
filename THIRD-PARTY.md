@@ -62,7 +62,7 @@ SOFTWARE.
 
 ## Lucide
 
-The pot in `.storybook/pot.svg` and `public/favicon.svg`, and the search words in
+The pot in `.storybook/pot.svg` and `public/` (the icons), and the search words in
 `src/docs/icon-words.json` come from [Lucide](https://lucide.dev).
 
 ```text

@@ -59,6 +59,7 @@ npm test                             # registry and DESIGN.md checks, then every
 npm run registry                     # rewrite registry.json
 npm run design                       # rewrite DESIGN.md's values
 npm run icons                        # refresh the icon search words, after updating lucide-react
+npm run favicons                     # redraw the PNG icons, after changing public/favicon.svg
 npx tsc -b                           # type check
 npm run lint                         # ESLint
 ```

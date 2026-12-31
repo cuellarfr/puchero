@@ -17,6 +17,7 @@
     "registry": "node scripts/registry.mjs",
     "design": "node scripts/design.mjs",
     "icons": "node scripts/icon-words.mjs",
+    "favicons": "node scripts/favicons.mjs",
     "release": "changeset version && node scripts/registry.mjs"
   },
   "dependencies": {

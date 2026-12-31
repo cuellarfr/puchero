@@ -3,7 +3,7 @@ import { defineMain } from "@storybook/react-vite/node"
 export default defineMain({
   stories: ["../src/**/*.mdx", "../src/**/*.stories.@(js|jsx|mjs|ts|tsx)"],
   staticDirs: [
-    // Storybook uses the favicon.svg it finds here.
+    // The icons and the web app manifest, for manager-head.html.
     "../public",
     // The file itself, so an AI tool can be given its address. Not at
     // /DESIGN.md, which would hide the one src/docs/files.tsx imports.
