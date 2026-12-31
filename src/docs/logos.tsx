@@ -7,7 +7,14 @@ import { cn } from "cn"
 import { Logo, Mark, type App } from "../templates/logo"
 import { Measurement } from "./blocks"
 
-const APPS: App[] = ["puchero", "pilota", "fideo", "titulares", "cuellar.fr"]
+const APPS: App[] = [
+  "puchero",
+  "pilota",
+  "fideo",
+  "titulares",
+  "skills",
+  "cuellar.fr",
+]
 
 const panel =
   "flex min-h-32 items-center justify-center rounded-lg border border-border bg-background p-6 text-foreground"

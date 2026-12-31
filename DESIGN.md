@@ -264,7 +264,7 @@ something that stands apart, such as a sign-in form.
 - A button says what it does: "Add site", not "OK" or "Submit".
 - An error says what happened and what to do next, without blaming the reader.
 - An empty page says what will show there.
-- App names are lowercase: puchero, pilota, fideo, titulares, cuellar.fr.
+- App names are lowercase: puchero, pilota, fideo, titulares, skills, cuellar.fr.
 
 ## Components
 

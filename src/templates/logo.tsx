@@ -1,7 +1,13 @@
-/* The logos of puchero, pilota, fideo, titulares and cuellar.fr. The Brand page
-   explains them. */
+/* The logos of puchero, pilota, fideo, titulares, skills and cuellar.fr. The Brand
+   page explains them. */
 import * as React from "react"
-import { CookingPot, Glasses, LineSquiggle, TextInitial } from "lucide-react"
+import {
+  CookingPot,
+  Glasses,
+  LineSquiggle,
+  PocketKnife,
+  TextInitial,
+} from "lucide-react"
 
 /* pilota's own drawing, from its src/components/Logo.tsx: a circle with eight
    soft waves. */
@@ -26,6 +32,7 @@ const DRAWINGS = {
   pilota: <WavyCircle className="size-5" />,
   fideo: <LineSquiggle className="size-5" />,
   titulares: <TextInitial className="size-5" />,
+  skills: <PocketKnife className="size-4.75" />,
   "cuellar.fr": <Glasses className="size-5" />,
 }
 export type App = keyof typeof DRAWINGS
