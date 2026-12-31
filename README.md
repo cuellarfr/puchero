@@ -35,7 +35,7 @@ You need Tailwind 4 and shadcn/ui, set up to use Base UI
 (`npx shadcn@latest init`). Add the theme and its fonts first:
 
 ```sh
-npx shadcn@latest add cuellarfr/puchero/tailwind#v0.6.2
+npx shadcn@latest add cuellarfr/puchero/tailwind#v0.6.3
 ```
 
 Import it where your app starts, in place of the CSS file shadcn made. It
@@ -48,7 +48,7 @@ import "./styles/tailwind.css"
 Then add the components you want. Each one brings the others it needs:
 
 ```sh
-npx shadcn@latest add cuellarfr/puchero/button#v0.6.2 cuellarfr/puchero/sidebar#v0.6.2
+npx shadcn@latest add cuellarfr/puchero/button#v0.6.3 cuellarfr/puchero/sidebar#v0.6.3
 ```
 
 ```tsx
@@ -59,7 +59,7 @@ export function SaveButton() {
 }
 ```
 
-Keep the version (`#v0.6.2`) in the command, so you know which one you have.
+Keep the version (`#v0.6.3`) in the command, so you know which one you have.
 puchero changes as Carlos's projects need it to, and the
 [changelog](CHANGELOG.md) says what's different.
 
@@ -90,8 +90,8 @@ Look at the difference first, then overwrite. That replaces any changes you made
 to the file.
 
 ```sh
-npx shadcn@latest add cuellarfr/puchero/button#v0.6.2 --diff
-npx shadcn@latest add cuellarfr/puchero/button#v0.6.2 --overwrite
+npx shadcn@latest add cuellarfr/puchero/button#v0.6.3 --diff
+npx shadcn@latest add cuellarfr/puchero/button#v0.6.3 --overwrite
 ```
 
 ## Components

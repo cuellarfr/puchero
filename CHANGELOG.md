@@ -1,5 +1,18 @@
 # puchero
 
+## 0.6.3
+
+### Patch Changes
+
+- 95109d6: Accessibility: things that were too pale to see now reach 3:1 contrast.
+
+  - Keyboard focus is a solid orange line everywhere, including on fields with an error, tab panels and red buttons.
+  - The highlighted item in a dropdown menu, select or combobox has an ink line on its left.
+  - A selected table row has an orange line on its left.
+  - Error borders are the full red in dark.
+
+- 95109d6: Tabs: in the filled look, the current tab has a grey outline in light too, so it stands out from the strip. In dark the outline is a little lighter.
+
 ## 0.6.2
 
 ### Patch Changes

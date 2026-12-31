@@ -70,8 +70,8 @@ take only the theme, each at its own path, because a plain CSS file has no
 `components.json` alias to follow:
 
 ```sh
-npx shadcn@latest add cuellarfr/puchero/theme-fideo#v0.6.2   # src/theme.css
-npx shadcn@latest add cuellarfr/puchero/theme-blog#v0.6.2    # assets/css/theme.css
+npx shadcn@latest add cuellarfr/puchero/theme-fideo#v0.6.3   # src/theme.css
+npx shadcn@latest add cuellarfr/puchero/theme-blog#v0.6.3    # assets/css/theme.css
 ```
 
 Don't edit installed files there: change them here, release, and install again.
