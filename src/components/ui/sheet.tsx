@@ -61,14 +61,16 @@ function SheetContent({
         {...props}
       >
         {children}
+        {/* puchero: an outlined button, level with the title. shadcn's small icon
+            with no border was easy to miss. */}
         {showCloseButton && (
           <SheetPrimitive.Close
             data-slot="sheet-close"
             render={
               <Button
-                variant="ghost"
-                className="absolute top-4 right-4"
-                size="icon-sm"
+                variant="outline"
+                className="absolute top-6 right-6"
+                size="icon"
               />
             }
           >
@@ -106,8 +108,8 @@ function SheetTitle({ className, ...props }: SheetPrimitive.Title.Props) {
     <SheetPrimitive.Title
       data-slot="sheet-title"
       className={cn(
-        // puchero: the same title as a card.
-        "font-heading text-lg font-bold text-foreground",
+        // puchero: the same title as a card, with room for the close button.
+        "pr-9 font-heading text-lg font-bold text-foreground",
         className
       )}
       {...props}

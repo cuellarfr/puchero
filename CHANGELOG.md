@@ -1,5 +1,11 @@
 # puchero
 
+## 0.7.1
+
+### Patch Changes
+
+- Sheet: the close button has an outline and is easier to see, and long titles no longer run under it.
+
 ## 0.7.0
 
 ### Minor Changes

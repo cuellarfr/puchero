@@ -71,8 +71,8 @@ take only the theme, each at its own path, because a plain CSS file has no
 `components.json` alias to follow:
 
 ```sh
-npx shadcn@latest add cuellarfr/puchero/theme-fideo#v0.7.0   # src/theme.css
-npx shadcn@latest add cuellarfr/puchero/theme-blog#v0.7.0    # assets/css/theme.css
+npx shadcn@latest add cuellarfr/puchero/theme-fideo#v0.7.1   # src/theme.css
+npx shadcn@latest add cuellarfr/puchero/theme-blog#v0.7.1    # assets/css/theme.css
 ```
 
 Don't edit installed files there: change them here, release, and install again.
@@ -102,6 +102,7 @@ a newer version from shadcn, look at it with
 | `tabs.tsx`                                                                                                               | The current tab is `font-semibold`                                                                                                           | Easier to see without color                                                                                            |
 | `tabs.tsx`                                                                                                               | The current tab in the filled look has a grey outline: `--input` in light, `base-500` in dark                                                | Its background is too close to the strip's, and `--input` is under 3:1 there in dark                                   |
 | `select.tsx`, `sheet.tsx`, `chart.tsx`                                                                                   | No shadow: an ink line on the list and the tooltip, a thin grey one on the sheet                                                             | Nothing has a shadow                                                                                                   |
+| `sheet.tsx`                                                                                                              | The close button is outlined, 28px and level with the title, which leaves room for it                                                        | shadcn's small icon with no border was easy to miss, and long titles ran under it                                      |
 | `chart.tsx`                                                                                                              | The tooltip's numbers have no `font-mono`                                                                                                    | The mono font is only for code                                                                                         |
 | `sidebar.tsx`                                                                                                            | No shadow on the `floating` and `inset` variants                                                                                             | The same                                                                                                               |
 | `sidebar.tsx`                                                                                                            | `SidebarTrigger` has a 16px menu icon                                                                                                        | It sits in the menu, in line with the icons below it                                                                   |

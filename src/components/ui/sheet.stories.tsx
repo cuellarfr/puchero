@@ -113,14 +113,17 @@ export const Visit = meta.story({
   },
 })
 
-// Open, so the panel itself is checked for accessibility in both themes.
+// Open, so the panel itself is checked for accessibility in both themes. The
+// title is long, to see that it stays clear of the close button.
 export const Open = meta.story({
   render: () => (
     <Sheet defaultOpen>
       <SheetTrigger render={<Button variant="outline">Open visit</Button>} />
       <SheetContent className="data-[side=right]:w-full data-[side=right]:sm:max-w-xl">
         <SheetHeader>
-          <SheetTitle>Visit from Lyon</SheetTitle>
+          <SheetTitle>
+            Visit from Mount Pleasant, South Carolina, United States
+          </SheetTitle>
           <SheetDescription>Today at 14:32, 4 pages</SheetDescription>
         </SheetHeader>
         <VisitDetails />

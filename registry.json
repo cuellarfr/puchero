@@ -48,7 +48,7 @@
       "title": "Tailwind setup",
       "description": "Maps the theme's variables to Tailwind classes. Install it first in a React app; it brings the theme with it.",
       "registryDependencies": [
-        "cuellarfr/puchero/theme#v0.7.0"
+        "cuellarfr/puchero/theme#v0.7.1"
       ],
       "dependencies": [
         "tw-animate-css@^1.5.0",
@@ -116,7 +116,7 @@
       "title": "Alert dialog",
       "description": "A question to answer before something that can't be undone.",
       "registryDependencies": [
-        "cuellarfr/puchero/button#v0.7.0"
+        "cuellarfr/puchero/button#v0.7.1"
       ],
       "dependencies": [
         "@base-ui/react@^1.10.0",
@@ -202,7 +202,7 @@
       "title": "Button group",
       "description": "Buttons that belong together, joined in a row.",
       "registryDependencies": [
-        "cuellarfr/puchero/separator#v0.7.0"
+        "cuellarfr/puchero/separator#v0.7.1"
       ],
       "dependencies": [
         "@base-ui/react@^1.10.0",
@@ -222,7 +222,7 @@
       "title": "Calendar",
       "description": "A month to pick a day or a range of days from.",
       "registryDependencies": [
-        "cuellarfr/puchero/button#v0.7.0"
+        "cuellarfr/puchero/button#v0.7.1"
       ],
       "dependencies": [
         "cn@^0.5.2",
@@ -290,8 +290,8 @@
       "title": "Combobox",
       "description": "A list to search and pick from, one value or several.",
       "registryDependencies": [
-        "cuellarfr/puchero/button#v0.7.0",
-        "cuellarfr/puchero/input-group#v0.7.0"
+        "cuellarfr/puchero/button#v0.7.1",
+        "cuellarfr/puchero/input-group#v0.7.1"
       ],
       "dependencies": [
         "@base-ui/react@^1.10.0",
@@ -326,7 +326,7 @@
       "title": "Dialog",
       "description": "A small window over the page, for a short task.",
       "registryDependencies": [
-        "cuellarfr/puchero/button#v0.7.0"
+        "cuellarfr/puchero/button#v0.7.1"
       ],
       "dependencies": [
         "@base-ui/react@^1.10.0",
@@ -395,8 +395,8 @@
       "title": "Field",
       "description": "A form field: label, control, description and error together.",
       "registryDependencies": [
-        "cuellarfr/puchero/label#v0.7.0",
-        "cuellarfr/puchero/separator#v0.7.0"
+        "cuellarfr/puchero/label#v0.7.1",
+        "cuellarfr/puchero/separator#v0.7.1"
       ],
       "dependencies": [
         "class-variance-authority@^0.7.1",
@@ -415,7 +415,7 @@
       "title": "Filter chip",
       "description": "puchero's own: one active filter, as a button that removes it.",
       "registryDependencies": [
-        "cuellarfr/puchero/button#v0.7.0"
+        "cuellarfr/puchero/button#v0.7.1"
       ],
       "dependencies": [
         "lucide-react@^1.96.0"
@@ -449,9 +449,9 @@
       "title": "Input group",
       "description": "A text field with an icon, a word or a button inside it.",
       "registryDependencies": [
-        "cuellarfr/puchero/button#v0.7.0",
-        "cuellarfr/puchero/input#v0.7.0",
-        "cuellarfr/puchero/textarea#v0.7.0"
+        "cuellarfr/puchero/button#v0.7.1",
+        "cuellarfr/puchero/input#v0.7.1",
+        "cuellarfr/puchero/textarea#v0.7.1"
       ],
       "dependencies": [
         "class-variance-authority@^0.7.1",
@@ -518,7 +518,7 @@
       "title": "Pagination",
       "description": "Links to the pages of a long list.",
       "registryDependencies": [
-        "cuellarfr/puchero/button#v0.7.0"
+        "cuellarfr/puchero/button#v0.7.1"
       ],
       "dependencies": [
         "cn@^0.5.2",
@@ -618,7 +618,7 @@
       "title": "Sheet",
       "description": "A panel that slides in from an edge, as a dialog.",
       "registryDependencies": [
-        "cuellarfr/puchero/button#v0.7.0"
+        "cuellarfr/puchero/button#v0.7.1"
       ],
       "dependencies": [
         "@base-ui/react@^1.10.0",
@@ -638,13 +638,13 @@
       "title": "Sidebar",
       "description": "The app's side menu, which folds to icons and is a sheet on phones.",
       "registryDependencies": [
-        "cuellarfr/puchero/button#v0.7.0",
-        "cuellarfr/puchero/input#v0.7.0",
-        "cuellarfr/puchero/separator#v0.7.0",
-        "cuellarfr/puchero/sheet#v0.7.0",
-        "cuellarfr/puchero/skeleton#v0.7.0",
-        "cuellarfr/puchero/tooltip#v0.7.0",
-        "cuellarfr/puchero/use-mobile#v0.7.0"
+        "cuellarfr/puchero/button#v0.7.1",
+        "cuellarfr/puchero/input#v0.7.1",
+        "cuellarfr/puchero/separator#v0.7.1",
+        "cuellarfr/puchero/sheet#v0.7.1",
+        "cuellarfr/puchero/skeleton#v0.7.1",
+        "cuellarfr/puchero/tooltip#v0.7.1",
+        "cuellarfr/puchero/use-mobile#v0.7.1"
       ],
       "dependencies": [
         "@base-ui/react@^1.10.0",
@@ -712,7 +712,7 @@
       "title": "Sort button",
       "description": "puchero's own: a table heading button that shows the sort order.",
       "registryDependencies": [
-        "cuellarfr/puchero/button#v0.7.0"
+        "cuellarfr/puchero/button#v0.7.1"
       ],
       "dependencies": [
         "cn@^0.5.2",
@@ -869,7 +869,7 @@
       "title": "Toggle group",
       "description": "Toggles in a row, to pick one or several.",
       "registryDependencies": [
-        "cuellarfr/puchero/toggle#v0.7.0"
+        "cuellarfr/puchero/toggle#v0.7.1"
       ],
       "dependencies": [
         "@base-ui/react@^1.10.0",
