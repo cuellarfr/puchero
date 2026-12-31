@@ -35,11 +35,11 @@ const Toaster = ({ ...props }: ToasterProps) => {
         classNames: {
           // puchero: no shadow, text-xs, and a button and focus outline like ours.
           toast:
-            "cn-toast text-xs! shadow-none! focus-visible:ring-2! focus-visible:ring-ring/50!",
+            "cn-toast text-xs! shadow-none! focus-visible:ring-2! focus-visible:ring-ring!",
           title: "font-medium!",
           description: "text-muted-foreground!",
           actionButton:
-            "h-6! rounded-md! bg-primary! px-2! text-xs! font-medium! text-primary-foreground! focus-visible:ring-2! focus-visible:ring-ring/50!",
+            "h-6! rounded-md! bg-primary! px-2! text-xs! font-medium! text-primary-foreground! focus-visible:ring-2! focus-visible:ring-ring!",
         },
       }}
       {...props}

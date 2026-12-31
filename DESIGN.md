@@ -272,8 +272,11 @@ something that stands apart, such as a sign-in form.
   and a real link, styled as a button, to go to another page.
 - **Fields:** a label above, a border and no fill. Put help or an error below.
 - **Tables:** an ink line under the headings and thin lines between rows. Align
-  numbers to the right.
-- **Tabs and menus:** the current one is semibold, with an orange line.
+  numbers to the right. A selected row has a tint and an orange line on its left.
+- **Tabs and menus:** the current one is semibold, with an orange line. Filled
+  tabs have a grey outline in its place.
+- **Highlighted menu items:** a grey fill and an ink line on the left.
+- **Focus:** a solid orange line around the control, also when it has an error.
 - **Key numbers:** in one strip with thin lines between them, not in cards. Say
   what each one compares with.
 - **Icons:** Lucide, outline only, in the color of the text.

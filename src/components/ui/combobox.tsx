@@ -148,7 +148,8 @@ function ComboboxItem({
     <ComboboxPrimitive.Item
       data-slot="combobox-item"
       className={cn(
-        "relative flex min-h-7 w-full cursor-default items-center gap-2 rounded-md px-2 py-1 text-xs/relaxed outline-hidden select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground not-data-[variant=destructive]:data-highlighted:**:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-3.5",
+        // puchero: an ink line marks the highlighted item; the grey alone is too pale.
+        "relative flex min-h-7 w-full cursor-default items-center gap-2 rounded-md px-2 py-1 text-xs/relaxed outline-hidden select-none before:absolute before:inset-y-1 before:left-0.5 before:w-0.5 data-highlighted:bg-accent data-highlighted:text-accent-foreground not-data-[variant=destructive]:data-highlighted:**:text-accent-foreground data-highlighted:before:bg-foreground data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-3.5",
         className
       )}
       {...props}
@@ -230,7 +231,8 @@ function ComboboxChips({
       data-slot="combobox-chips"
       className={cn(
         // puchero: no grey fill, and a stronger focus glow, like the input.
-        "flex min-h-7 flex-wrap items-center gap-1 rounded-md border border-input bg-transparent bg-clip-padding px-2 py-0.5 text-xs/relaxed transition-colors focus-within:border-ring focus-within:ring-2 focus-within:ring-ring/50 has-aria-invalid:border-destructive has-aria-invalid:ring-2 has-aria-invalid:ring-destructive/20 has-data-[slot=combobox-chip]:px-1 dark:has-aria-invalid:border-destructive/50 dark:has-aria-invalid:ring-destructive/40",
+        // puchero: an error keeps the orange focus ring, and its border is the full red in dark too.
+        "flex min-h-7 flex-wrap items-center gap-1 rounded-md border border-input bg-transparent bg-clip-padding px-2 py-0.5 text-xs/relaxed transition-colors focus-within:border-ring focus-within:ring-2 focus-within:ring-ring/50 has-aria-invalid:border-destructive has-aria-invalid:ring-2 has-aria-invalid:ring-destructive/20 has-aria-invalid:focus-within:ring-ring has-data-[slot=combobox-chip]:px-1 dark:has-aria-invalid:ring-destructive/40 dark:has-aria-invalid:focus-within:ring-ring",
         className
       )}
       {...props}

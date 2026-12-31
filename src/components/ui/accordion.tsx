@@ -38,7 +38,7 @@ function AccordionTrigger({
         className={cn(
           // puchero: a focus outline, which shadcn doesn't have, and
           // data-disabled, because Base UI doesn't set aria-disabled here.
-          "group/accordion-trigger relative flex flex-1 items-start justify-between gap-6 rounded-md py-2 text-left text-xs/relaxed font-medium transition-all outline-none focus-visible:ring-2 focus-visible:ring-ring/50 **:data-[slot=accordion-trigger-icon]:mt-1 **:data-[slot=accordion-trigger-icon]:ml-auto **:data-[slot=accordion-trigger-icon]:size-4 **:data-[slot=accordion-trigger-icon]:text-muted-foreground hover:**:data-[slot=accordion-trigger-icon]:text-foreground data-disabled:pointer-events-none data-disabled:opacity-50",
+          "group/accordion-trigger relative flex flex-1 items-start justify-between gap-6 rounded-md py-2 text-left text-xs/relaxed font-medium transition-all outline-none focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-1 focus-visible:outline-ring focus-visible:outline-solid **:data-[slot=accordion-trigger-icon]:mt-1 **:data-[slot=accordion-trigger-icon]:ml-auto **:data-[slot=accordion-trigger-icon]:size-4 **:data-[slot=accordion-trigger-icon]:text-muted-foreground hover:**:data-[slot=accordion-trigger-icon]:text-foreground data-disabled:pointer-events-none data-disabled:opacity-50",
           className
         )}
         {...props}

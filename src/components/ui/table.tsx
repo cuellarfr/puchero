@@ -58,8 +58,9 @@ function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
     <tr
       data-slot="table-row"
       className={cn(
-        // puchero: a selected row uses --highlight, not --muted.
-        "border-b transition-colors hover:bg-muted/50 has-aria-expanded:bg-muted/50 data-[state=selected]:bg-highlight",
+        // puchero: a selected row uses --highlight, not --muted, and an orange
+        // line on its left, because the tint alone is too pale.
+        "border-b transition-colors hover:bg-muted/50 has-aria-expanded:bg-muted/50 data-[state=selected]:bg-highlight data-[state=selected]:*:first:relative data-[state=selected]:*:first:before:absolute data-[state=selected]:*:first:before:inset-y-0 data-[state=selected]:*:first:before:-left-1 data-[state=selected]:*:first:before:w-0.5 data-[state=selected]:*:first:before:bg-marker",
         className
       )}
       {...props}

@@ -12,6 +12,7 @@ import { GLOBALS_UPDATED } from "storybook/internal/core-events"
 import { TooltipProvider } from "../src/components/ui/tooltip"
 import { ComponentPage } from "../src/docs/page"
 import { DocsTheme } from "../src/docs/theme-context"
+import addonFocus from "./focus"
 import { pucheroTheme, type ThemeName } from "./theme"
 
 // The project's CSS: Tailwind, theme.css and the fonts.
@@ -59,7 +60,9 @@ function ThemedDocsContainer(
 }
 
 export default definePreview({
-  addons: [addonA11y(), addonDocs(), addonThemes()],
+  // Storybook runs the last one's checks first, so the focus check comes after
+  // axe: moving the focus can close an open menu.
+  addons: [addonFocus(), addonA11y(), addonDocs(), addonThemes()],
   decorators: [
     // Tooltips need a provider around the app, as shadcn's docs ask; pilota
     // wraps its app in one too.
