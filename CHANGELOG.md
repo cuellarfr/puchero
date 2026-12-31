@@ -1,5 +1,18 @@
 # puchero
 
+## 0.7.0
+
+### Minor Changes
+
+- 615fdc9: Support for two settings of the reader's computer.
+
+  - High contrast mode, such as Windows contrast themes: what's on, selected or current shows again, and so do menus' edges, focus, progress bars and chart legends.
+  - Less motion: nothing slides or fades, and skeletons stay still. Spinners keep turning. `tailwind.css` applies this to the whole page, so it also covers your own animations.
+
+### Patch Changes
+
+- c76d551: The DESIGN.md page says which tools can use the file, has a button to download it, and shows it as code.
+
 ## 0.6.3
 
 ### Patch Changes
