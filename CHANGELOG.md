@@ -1,5 +1,11 @@
 # puchero
 
+## 0.6.2
+
+### Patch Changes
+
+- 20c1d30: The Storybook site can be installed as an app, with larger icons, and its page titles say puchero in place of Storybook.
+
 ## 0.6.1
 
 ### Patch Changes
