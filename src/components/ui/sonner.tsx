@@ -39,7 +39,7 @@ const Toaster = ({ ...props }: ToasterProps) => {
           title: "font-medium!",
           description: "text-muted-foreground!",
           actionButton:
-            "h-6! rounded-md! bg-primary! px-2! text-xs! font-medium! text-primary-foreground! focus-visible:ring-2! focus-visible:ring-ring!",
+            "h-6! rounded-md! bg-primary! forced-color-adjust-none! px-2! text-xs! font-medium! text-primary-foreground! focus-visible:ring-2! focus-visible:ring-ring!",
         },
       }}
       {...props}

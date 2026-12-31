@@ -26,8 +26,8 @@ How puchero is built, changed and released. To use it in a project, see the
 
 ```sh
 npm run storybook                    # Storybook at http://localhost:6006
-npm test                             # registry and DESIGN.md checks, then every story in light and dark
-npx vitest run --project=storybook   # light only (storybook-dark for dark)
+npm test                             # registry and DESIGN.md checks, then every story in light, dark and high contrast
+npx vitest run --project=storybook   # light only (or storybook-dark, storybook-modes)
 npx tsc -b                           # type check
 npm run lint                         # ESLint
 npx shadcn@latest add <component>    # add a component from public shadcn
@@ -42,8 +42,8 @@ npm run release                      # turn those into a version and changelog
 The first time you run the tests on a computer, Playwright may need its browser:
 `npx playwright install chromium`.
 
-Every story is tested twice, in light and dark, with accessibility checks (axe)
-that fail the test on any violation. No story is marked `a11y: { test: "todo" }`.
+Every story is tested in light, in dark, and in high contrast mode with less
+motion, with accessibility checks (axe) that fail the test on any violation. No story is marked `a11y: { test: "todo" }`.
 If one ever is, its comment says which color fails and why.
 
 ## Releasing a version
@@ -142,6 +142,9 @@ a newer version from shadcn, look at it with
 | `tabs.tsx`                                                                                                               | A focus outline on the panel                                                                                                                 | Tab reaches it, but shadcn shows nothing                                                                               |
 | `dropdown-menu.tsx`, `select.tsx`, `combobox.tsx`                                                                        | An ink line on the left of the highlighted item                                                                                              | The grey fill alone is about 1.1:1                                                                                     |
 | `table.tsx`                                                                                                              | A `bg-marker` line on the left of a selected row                                                                                             | The tint alone is about 1.1:1                                                                                          |
+| `toggle.tsx`, `tabs.tsx`, `calendar.tsx`, `switch.tsx`, `sonner.tsx`                                                     | `forced-colors:` classes and `forced-color-adjust-none` for what's on or selected                                                            | High contrast mode drops fills, and hides text on the ones it keeps                                                    |
+| `progress.tsx`, `skeleton.tsx`, `calendar.tsx`                                                                           | An outline in high contrast mode, on the track, the skeleton and today                                                                       | Their grey fill disappears there                                                                                       |
+| `chart.tsx`                                                                                                              | The legend and tooltip squares keep their color in high contrast mode                                                                        | They disappeared                                                                                                       |
 
 ## Notes on the setup
 
@@ -156,3 +159,9 @@ a newer version from shadcn, look at it with
 - `.storybook/focus.ts` checks keyboard focus in every story, light and dark,
   as part of `npm test`: each control must show a mark with 3:1 contrast. axe
   doesn't check this.
+- High contrast mode has its colors in `theme.css` and its lines in
+  `tailwind.css`, which also turns off motion for people who ask for less. A new
+  component gets both without doing anything, as long as it uses the roles.
+  `.storybook/modes.ts` checks them in every story. To see high contrast mode in
+  Chrome, open the developer tools, Rendering, "Emulate CSS media feature
+  forced-colors".

@@ -24,7 +24,7 @@ canvas.width = canvas.height = 1
 const pen = canvas.getContext("2d", { willReadFrequently: true })!
 
 /** What a CSS color looks like on top of another one. */
-function paint(color: string, [r, g, b]: Rgb): Rgb {
+export function paint(color: string, [r, g, b]: Rgb): Rgb {
   for (const fill of [`rgb(${r} ${g} ${b})`, color]) {
     pen.fillStyle = fill
     pen.fillRect(0, 0, 1, 1)
@@ -34,7 +34,7 @@ function paint(color: string, [r, g, b]: Rgb): Rgb {
 }
 
 /** The color behind an element, from the page up to it. */
-function backdrop(element: Element | null): Rgb {
+export function backdrop(element: Element | null): Rgb {
   if (!element) return [255, 255, 255]
   return paint(
     getComputedStyle(element).backgroundColor,
@@ -50,7 +50,7 @@ function luminance(color: Rgb) {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b
 }
 
-function contrast(a: Rgb, b: Rgb) {
+export function contrast(a: Rgb, b: Rgb) {
   const [light, dark] = [luminance(a), luminance(b)].sort((x, y) => y - x)
   return (light + 0.05) / (dark + 0.05)
 }

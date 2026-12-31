@@ -234,4 +234,46 @@
   html {
     @apply font-sans;
   }
+
+  /*
+   * For people who ask their computer for less motion: everything changes at
+   * once, and a skeleton stays still. A spinner keeps turning, because a still
+   * one looks stuck. Animations aren't 0s, so code that waits for the end hears it.
+   */
+  @media (prefers-reduced-motion: reduce) {
+    *:not(.animate-spin),
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-delay: 0s !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0s !important;
+      transition-delay: 0s !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  /*
+   * High contrast mode. theme.css has its colors; this has its lines, because
+   * the browser drops shadows, and Tailwind draws rings with them.
+   */
+  @media (forced-colors: active) {
+    .ring-1 {
+      outline: 1px solid CanvasText !important;
+    }
+    /* the browser draws a box behind text, which hides text on a fill */
+    .bg-primary,
+    .bg-foreground {
+      forced-color-adjust: none;
+    }
+    :focus-visible,
+    [data-slot="slider-thumb"]:has(:focus-visible) {
+      outline: 2px solid Highlight !important;
+      outline-offset: 2px !important;
+    }
+    /* outline-hidden shows an outline in this mode, focused or not */
+    .outline-hidden:not(:focus, [data-highlighted], .ring-1) {
+      outline: none !important;
+    }
+  }
 }

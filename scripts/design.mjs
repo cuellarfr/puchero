@@ -13,6 +13,8 @@ const root = join(import.meta.dirname, "..")
 const css = readFileSync(join(root, "src/styles/theme.css"), "utf8")
   // Without comments, so a brace or a variable in one isn't read.
   .replace(/\/\*[\s\S]*?\*\//g, "")
+  // Without high contrast mode, whose colors are the reader's own.
+  .replace(/@media[^{]*\{(?:[^{}]*\{[^{}]*\})*\s*\}/g, "")
 
 // Every variable of the light theme, then the same with dark's on top.
 const light = {}

@@ -61,6 +61,9 @@ function TabsTrigger({ className, ...props }: TabsPrimitive.Tab.Props) {
         // because its background is too close to the strip's. In dark it's a step
         // lighter than --input, to reach 3:1 on the strip. No --input fill.
         "data-active:border-input data-active:bg-background data-active:font-semibold data-active:text-foreground dark:data-active:border-base-500 dark:data-active:text-foreground",
+        // puchero: in high contrast mode every tab gets a border, so the current
+        // filled one is filled with the highlight color.
+        "group-data-[variant=default]/tabs-list:data-active:forced-color-adjust-none group-data-[variant=default]/tabs-list:data-active:forced-colors:bg-[Highlight]! group-data-[variant=default]/tabs-list:data-active:forced-colors:text-[HighlightText]!",
         // puchero: the line under the current tab is orange (--marker).
         "after:absolute after:bg-marker after:opacity-0 after:transition-opacity group-data-horizontal/tabs:after:inset-x-0 group-data-horizontal/tabs:after:bottom-[-5px] group-data-horizontal/tabs:after:h-0.5 group-data-vertical/tabs:after:inset-y-0 group-data-vertical/tabs:after:-right-1 group-data-vertical/tabs:after:w-0.5 group-data-[variant=line]/tabs-list:data-active:after:opacity-100",
         className

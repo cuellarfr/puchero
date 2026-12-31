@@ -288,6 +288,8 @@ something that stands apart, such as a sign-in form.
 - Do separate sections with space and lines. Don't put each one in a card.
 - Do check every screen in light and in dark.
 - Do keep text at 4.5:1 contrast or more, and show where the focus is.
+- Do use the color names for what's on or selected, so it also shows in high
+  contrast mode. Don't add motion that ignores a wish for less of it.
 - Do say a state in words too. Don't rely on color alone.
 - Don't use shadows, gradients or larger corners.
 - Don't use Newsreader for buttons, labels or numbers, or Lilex for anything but

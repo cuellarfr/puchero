@@ -17,7 +17,15 @@ export default defineConfig({
   test: {
     // Every story runs as a test twice: once per theme, with the
     // accessibility checks. "storybook" is light, "storybook-dark" is dark.
-    projects: (["light", "dark"] as const).map((theme) => ({
+    // "storybook-modes" runs them once more in high contrast mode and with less
+    // motion, two settings of the reader's computer. See .storybook/modes.ts.
+    projects: (
+      [
+        { name: "storybook", theme: "light" },
+        { name: "storybook-dark", theme: "dark" },
+        { name: "storybook-modes", theme: "dark", modes: true },
+      ] as { name: string; theme: string; modes?: boolean }[]
+    ).map(({ name, theme, modes }) => ({
       extends: true,
       // Find what every story imports before the tests start. Without this, Vite
       // finds new packages halfway through, reloads, and tests fail at random.
@@ -37,14 +45,23 @@ export default defineConfig({
         }),
       ],
       test: {
-        name: theme === "light" ? "storybook" : "storybook-dark",
+        name,
         browser: {
           enabled: true,
           headless: true,
           // A desktop-sized window. Vitest's default is phone-sized, where the
           // sidebar turns into a sheet.
           viewport: { width: 1280, height: 800 },
-          provider: playwright({}),
+          provider: playwright(
+            modes
+              ? {
+                  contextOptions: {
+                    forcedColors: "active",
+                    reducedMotion: "reduce",
+                  },
+                }
+              : {}
+          ),
           instances: [{ browser: "chromium" as const }],
         },
       },

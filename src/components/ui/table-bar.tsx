@@ -7,7 +7,7 @@ export function TableBar({ value, max }: { value: number; max: number }) {
     <span
       data-slot="table-bar"
       aria-hidden="true"
-      className="absolute bottom-0 left-0 h-[3px] bg-foreground forced-colors:bg-[CanvasText]"
+      className="absolute bottom-0 left-0 h-[3px] bg-foreground"
       style={{ width: `${width}%` }}
     />
   )
